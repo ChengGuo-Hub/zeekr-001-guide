@@ -91,6 +91,21 @@ button, input, select {
   display: none !important;
 }
 
+.mobile-only {
+  display: none;
+}
+
+.desktop-only {
+  display: block;
+}
+
+.styled-select {
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
 code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.9em;
@@ -3120,6 +3135,269 @@ input[type="range"] {
   color: var(--accent);
 }
 
+/* ---------- 移动端专属配置竖向卡片与双车 PK ---------- */
+.mobile-specs-wrap {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 16px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.mspec-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.mspec-mode-tabs {
+  display: inline-flex;
+  background: var(--bg-alt);
+  padding: 3px;
+  border-radius: 10px;
+  gap: 3px;
+}
+
+.mspec-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+
+.mspec-mode-btn.active {
+  background: #ffffff;
+  color: var(--accent);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.mspec-tip {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.mspec-trim-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.mspec-trim-pill {
+  border: 1.5px solid var(--border-light);
+  background: #f8fafc;
+  border-radius: 10px;
+  padding: 8px 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+
+.mspec-trim-pill strong {
+  display: block;
+  font-size: 12px;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.mspec-trim-pill small {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mspec-trim-pill.active {
+  border-color: var(--accent);
+  background: #fff6f3;
+  box-shadow: 0 0 0 2px rgba(232, 78, 27, 0.12);
+}
+
+.mspec-compare-selectors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.mspec-vs {
+  font-size: 11px;
+  font-weight: 900;
+  color: #ffffff;
+  background: var(--accent);
+  padding: 4px 7px;
+  border-radius: 999px;
+}
+
+.mspec-list {
+  display: grid;
+  gap: 10px;
+}
+
+.mspec-group-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  padding: 8px 10px 4px;
+  border-bottom: 1px solid var(--border-light);
+  margin-top: 4px;
+}
+
+.mspec-row-card {
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: 11px;
+  padding: 11px 12px;
+}
+
+.mspec-row-card.is-diff {
+  background: #fffaf8;
+  border-color: rgba(232, 78, 27, 0.2);
+}
+
+.mspec-row-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.mspec-row-val {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.mspec-pk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mspec-pk-col {
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 8px 9px;
+}
+
+.mspec-pk-col small {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+
+.mspec-pk-col span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--text-primary);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+/* ---------- 移动端专属底部 Dock（预算速览 + 6格快捷导航） ---------- */
+.mobile-bottom-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 95;
+  background: rgba(10, 12, 16, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.mobile-budget-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 14px;
+  background: linear-gradient(90deg, rgba(232, 78, 27, 0.24), rgba(22, 26, 35, 0.92));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.mobile-budget-strip .msb-info {
+  min-width: 0;
+}
+
+.mobile-budget-strip .msb-info span {
+  display: block;
+  font-size: 11px;
+  color: #cbd5e1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mobile-budget-strip .msb-info strong {
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffb195;
+  font-variant-numeric: tabular-nums;
+}
+
+.msb-cta {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background: var(--accent);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mobile-tabbar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  padding: 5px 4px 6px;
+}
+
+.mtab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #94a3b8;
+  padding: 3px 0;
+  border-radius: 8px;
+  transition: color 0.15s;
+}
+
+.mtab-icon {
+  font-size: 14px;
+  line-height: 1.1;
+}
+
+.mtab-item.active {
+  color: #ff8e66;
+}
+
 /* ---------- 移动端吸底快捷栏 & Toast ---------- */
 .mobile-sticky-bar {
   display: none;
@@ -3159,6 +3437,12 @@ input[type="range"] {
 }
 
 @media (max-width: 960px) {
+  .desktop-only {
+    display: none !important;
+  }
+  .mobile-only {
+    display: block;
+  }
   .nav-links {
     display: none;
   }
@@ -3169,6 +3453,13 @@ input[type="range"] {
   .decision-grid,
   .warranty-compare-grid {
     grid-template-columns: 1fr;
+  }
+  /* 移动端首屏先看实车图，再看简介，符合手机阅读直觉 */
+  .hero-stage {
+    gap: 22px;
+  }
+  .hero-visual {
+    order: -1;
   }
   .calc-summary-col {
     position: static;
@@ -3188,14 +3479,22 @@ input[type="range"] {
     height: 14px;
     margin-left: 4px;
   }
+  body {
+    padding-bottom: 108px;
+  }
+  .toast {
+    bottom: 118px;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+  }
 }
 
 @media (max-width: 640px) {
   .container {
-    padding: 0 14px;
+    padding: 0 12px;
   }
   .header-inner {
-    height: 56px;
+    height: 52px;
     gap: 8px;
   }
   .brand-title {
@@ -3209,70 +3508,167 @@ input[type="range"] {
     gap: 6px;
   }
   .header-actions .btn-sm {
-    padding: 6px 10px;
+    padding: 6px 11px;
     font-size: 12px;
   }
   #sharePageBtn span {
     display: none;
   }
+  .hero-section {
+    padding: 16px 0 28px;
+  }
+  .hero-top-meta {
+    margin-bottom: 12px;
+    gap: 6px;
+  }
+  .date-note {
+    font-size: 11px;
+  }
+  /* 移动端双倒计时并排紧凑卡片：一屏尽览预售+上市，不拉长首屏 */
+  .countdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+  }
   .countdown-card {
-    padding: 16px 14px;
+    padding: 11px 10px;
+    border-radius: 14px;
   }
   .cd-card-header {
     flex-direction: column;
-    gap: 6px;
+    gap: 3px;
+    margin-bottom: 8px;
+  }
+  .cd-tag {
+    font-size: 9.5px;
+    padding: 2px 6px;
+    margin-bottom: 3px;
+  }
+  .cd-title {
+    font-size: 13px;
+    line-height: 1.3;
   }
   .cd-target-date {
     text-align: left;
     display: flex;
     align-items: baseline;
-    gap: 8px;
-  }
-  .cd-target-date strong {
-    font-size: 15px;
-  }
-  .cd-title {
-    font-size: 16px;
-  }
-  .cd-timer {
     gap: 5px;
   }
+  .cd-target-date strong {
+    font-size: 13px;
+  }
+  .cd-target-date span {
+    font-size: 10.5px;
+  }
+  .cd-timer {
+    gap: 3px;
+    margin: 4px 0 6px;
+  }
   .cd-unit {
-    padding: 9px 4px;
-    border-radius: 10px;
+    padding: 6px 2px;
+    border-radius: 7px;
   }
   .cd-num {
-    font-size: 22px;
-  }
-  .cd-colon {
     font-size: 16px;
   }
-  .live-pill {
-    font-size: 12px;
-    padding: 5px 11px;
+  .cd-label {
+    font-size: 9.5px;
+    margin-top: 2px;
   }
-  .section {
-    padding: 46px 0;
+  .cd-colon {
+    font-size: 12px;
+  }
+  .cd-status-bar {
+    font-size: 10.5px;
+    line-height: 1.35;
+  }
+  .live-pill {
+    font-size: 11.5px;
+    padding: 5px 10px;
+    max-width: 100%;
+  }
+  .hero-heading {
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+  .hero-desc {
+    font-size: 13.5px;
+    margin-bottom: 16px;
   }
   .hero-highlights {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .hl-item {
+    padding: 10px;
+  }
+  .hl-val {
+    font-size: 18px;
+  }
+  .hero-cta-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .hero-cta-row .btn-lg {
+    padding: 11px 10px;
+    font-size: 13.5px;
   }
   .hero-thumbs {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 6px;
   }
-  .trim-cards-grid,
+  .hero-img-caption {
+    padding: 10px 12px;
+    font-size: 11.5px;
+  }
+  .gallery-nav {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+  }
+  .section {
+    padding: 36px 0;
+  }
+  .section-header {
+    margin-bottom: 18px;
+    gap: 12px;
+  }
+  .section-title {
+    font-size: 21px;
+  }
+  .section-subtitle {
+    font-size: 13px;
+  }
+  .price-notice-pill {
+    font-size: 12px;
+    padding: 8px 11px;
+  }
+  /* 车价卡片手机端单列紧凑竖排 */
+  .trim-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .trim-card {
+    padding: 16px 14px;
+  }
   .options-grid,
   .dual-input-row,
-  .points-ways-grid,
-  .xhs-grid {
+  .points-ways-grid {
     grid-template-columns: 1fr;
   }
   .finance-plan-grid {
     grid-template-columns: 1fr;
   }
-  .year-pills {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .year-pills,
+  .year-pills-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .year-pill {
+    padding: 6px 2px;
+    font-size: 11.5px;
   }
   .exclusive-tabs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3285,11 +3681,23 @@ input[type="range"] {
   }
   .guide-module,
   .calc-block {
-    padding: 16px 14px;
+    padding: 16px 13px;
+    border-radius: 16px;
+  }
+  .summary-dashboard {
+    padding: 18px 14px;
   }
   .gm-head {
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+  }
+  .gm-head h3 {
+    font-size: 17px;
+  }
+  .gm-card {
+    padding: 14px 12px;
   }
   .warranty-toggle-card {
     flex-direction: column;
@@ -3301,36 +3709,133 @@ input[type="range"] {
   .tax-info-card {
     flex-direction: column;
     align-items: flex-start;
+    gap: 8px;
   }
   .tax-info-right {
     text-align: left;
   }
-  .mobile-sticky-bar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 80;
-    background: rgba(10, 12, 16, 0.94);
-    backdrop-filter: blur(12px);
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-    padding: 10px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  .policy-source-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .psb-link,
+  .psb-links-group {
+    margin-left: 0;
+  }
+  .readonly-calc-box {
+    height: auto;
+    min-height: 44px;
+    padding: 8px 11px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  /* 移动端小红书配件区：经典小红书双列瀑布流，专为竖向滑动打造 */
+  .xhs-toolbar {
+    padding: 12px;
     gap: 10px;
-    color: #ffffff;
   }
-  .msb-info span {
-    display: block;
+  .xhs-toolbar-row {
+    gap: 6px;
+  }
+  .xhs-tool-label {
+    font-size: 12px;
+    width: 100%;
+  }
+  .pill {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  .sort-pill {
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  .xhs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .xhs-card {
+    border-radius: 12px;
+  }
+  .xhs-badge {
+    top: 6px;
+    left: 6px;
+    font-size: 9.5px;
+    padding: 2px 6px;
+  }
+  .xhs-date-badge {
+    top: 6px;
+    right: 6px;
+    font-size: 9.5px;
+    padding: 2px 6px;
+  }
+  .xhs-hover-cta {
+    display: none;
+  }
+  .xhs-body {
+    padding: 9px 9px 10px;
+  }
+  .xhs-meta-row {
+    margin-bottom: 4px;
+    gap: 4px;
+  }
+  .xhs-cat {
+    font-size: 10px;
+    padding: 2px 5px;
+  }
+  .xhs-stars {
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .xhs-title-link {
+    font-size: 13px;
+    line-height: 1.35;
+    margin-bottom: 4px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .xhs-desc {
+    font-size: 11.5px;
+    line-height: 1.45;
+    margin-bottom: 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .xhs-pitfall {
+    display: none;
+  }
+  .xhs-stats-bar {
+    gap: 2px;
+    padding: 5px 3px;
+    margin-bottom: 7px;
+  }
+  .xhs-stat-val {
+    font-size: 10.5px;
+  }
+  .xhs-stat-lbl {
+    font-size: 9.5px;
+  }
+  .xhs-footer {
+    padding-top: 7px;
     font-size: 11px;
-    color: #94a3b8;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
   }
-  .msb-info strong {
-    font-size: 18px;
-    font-variant-numeric: tabular-nums;
+  .xhs-go-link {
+    font-size: 11px;
   }
-  body {
-    padding-bottom: 66px;
+  .btn-load-more {
+    width: 100%;
+    font-size: 13px;
+    padding: 11px 16px;
+  }
+  .footer-inner {
+    flex-direction: column;
+    gap: 14px;
   }
 }

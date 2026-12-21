@@ -6,7 +6,7 @@
   <title>极氪 001 购车全攻略｜2027款倒计时・配置对比・金融落地计算器・小红书提车秘籍</title>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta name="description" content="2027款极氪001购车全攻略：预售与正式上市双倒计时、95四驱/103后驱/103四驱/顶配/5周年纪念版深度配置对比、2026-2027购置税减半+城市车险定位+官方金融方案+6988终身延保计算器，以及小红书找销售要福利、极分返现、延保咸鱼攻略与高赞配件推荐。" />
-  <link rel="stylesheet" href="styles.css?v=2026122105" />
+  <link rel="stylesheet" href="styles.css?v=2026122106" />
 </head>
 <body>
   <!-- 顶部吸顶导航 -->
@@ -226,7 +226,8 @@
         </div>
       </div>
 
-      <div class="table-card">
+      <!-- PC端：完整六列横排对比矩阵表 -->
+      <div class="table-card desktop-only">
         <div class="table-scroll">
           <table class="spec-table" id="specTable">
             <thead>
@@ -263,6 +264,34 @@
               <!-- 由 app.js 渲染 -->
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- 移动端专属：竖向配置详情与双车竖排PK（零横向滑动） -->
+      <div class="mobile-specs-wrap mobile-only" id="mobileSpecsWrap">
+        <div class="mspec-mode-bar">
+          <div class="mspec-mode-tabs" role="tablist" aria-label="移动端配置查看模式">
+            <button type="button" class="mspec-mode-btn active" data-mspec-mode="single">单车详解</button>
+            <button type="button" class="mspec-mode-btn" data-mspec-mode="compare">双车竖排 PK</button>
+          </div>
+          <span class="mspec-tip">竖向滑动浏览 · 无横向表格</span>
+        </div>
+
+        <!-- 单车切换胶囊 -->
+        <div class="mspec-trim-pills" id="mobileSpecTrimPills">
+          <!-- 由 app.js 动态渲染 -->
+        </div>
+
+        <!-- 双车 PK 选择器（仅在双车模式显示） -->
+        <div class="mspec-compare-selectors" id="mobileSpecCompareSelectors" hidden>
+          <select id="mspecSelectA" class="styled-select" aria-label="选择对比车型A"></select>
+          <span class="mspec-vs">VS</span>
+          <select id="mspecSelectB" class="styled-select" aria-label="选择对比车型B"></select>
+        </div>
+
+        <!-- 竖向参数列表容器 -->
+        <div class="mspec-list" id="mobileSpecList">
+          <!-- 由 app.js 动态渲染 -->
         </div>
       </div>
 
@@ -1097,18 +1126,46 @@
     </div>
   </footer>
 
-  <!-- 移动端底部快捷预算悬浮条 -->
-  <div class="mobile-sticky-bar" id="mobileStickyBar" aria-hidden="true">
-    <div class="msb-info">
-      <span id="msbLabel">预估提车落地价</span>
-      <strong id="msbPrice">¥74,398</strong>
-    </div>
-    <a href="#calculator" class="btn-primary btn-sm">查看明细</a>
+  <!-- 移动端专属：顶部预算速览浮条 + 原生 App 风格底部 5 格导航栏 -->
+  <div class="mobile-bottom-dock mobile-only" id="mobileBottomDock">
+    <a href="#summaryDashboard" class="mobile-budget-strip" id="mobileStickyBar">
+      <div class="msb-info">
+        <span id="msbLabel">95四驱 Max · 首期落地（月供 ¥3,328）</span>
+        <strong id="msbPrice">¥69,464</strong>
+      </div>
+      <span class="msb-cta">看明细 ›</span>
+    </a>
+    <nav class="mobile-tabbar" aria-label="移动端快捷导航">
+      <a href="#countdown" class="mtab-item active" data-mtab="countdown">
+        <span class="mtab-icon">⏱</span>
+        <span>倒计时</span>
+      </a>
+      <a href="#prices" class="mtab-item" data-mtab="prices">
+        <span class="mtab-icon">🏷</span>
+        <span>车价</span>
+      </a>
+      <a href="#specs" class="mtab-item" data-mtab="specs">
+        <span class="mtab-icon">⚙</span>
+        <span>配置</span>
+      </a>
+      <a href="#calculator" class="mtab-item" data-mtab="calculator">
+        <span class="mtab-icon">🧮</span>
+        <span>算价</span>
+      </a>
+      <a href="#guides" class="mtab-item" data-mtab="guides">
+        <span class="mtab-icon">📖</span>
+        <span>攻略</span>
+      </a>
+      <a href="#accessories" class="mtab-item" data-mtab="accessories">
+        <span class="mtab-icon">🛍</span>
+        <span>配件</span>
+      </a>
+    </nav>
   </div>
 
   <!-- 全局 Toast 提示 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=2026122105"></script>
+  <script src="app.js?v=2026122106"></script>
 </body>
 </html>

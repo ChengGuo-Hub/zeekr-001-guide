@@ -1120,6 +1120,10 @@
     includeWarranty: false,
     specCategory: "all",
     diffOnly: false,
+    mobileSpecMode: "single", // single | compare
+    mobileSpecTrimIdx: 0,
+    mobileSpecCompareA: 0,
+    mobileSpecCompareB: 2,
     guideFilter: "all",
     accCategory: "all",
     accSort: "hot",     // hot | latest | collects
@@ -1339,6 +1343,100 @@
     }
 
     tbody.innerHTML = rowsHtml.join("");
+    renderMobileSpecs();
+  }
+
+  // 移动端专属：竖向单车配置卡 / 双车竖排 PK（彻底免横向滚动）
+  function initMobileSpecSelectors() {
+    const pillsWrap = document.getElementById("mobileSpecTrimPills");
+    const selA = document.getElementById("mspecSelectA");
+    const selB = document.getElementById("mspecSelectB");
+    if (pillsWrap) {
+      pillsWrap.innerHTML = TRIMS.map((t, idx) => `
+        <button type="button" class="mspec-trim-pill ${idx === state.mobileSpecTrimIdx ? "active" : ""}" data-mspec-trim="${idx}">
+          <strong>${t.shortName}</strong>
+          <small>${fmtWan(t.estPrice)}万</small>
+        </button>
+      `).join("");
+
+      pillsWrap.querySelectorAll("[data-mspec-trim]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.mobileSpecTrimIdx = Number(btn.dataset.mspecTrim);
+          pillsWrap.querySelectorAll(".mspec-trim-pill").forEach((b, i) => {
+            b.classList.toggle("active", i === state.mobileSpecTrimIdx);
+          });
+          renderMobileSpecs();
+        });
+      });
+    }
+
+    const optsHtml = TRIMS.map((t, idx) => `<option value="${idx}">${t.shortName}（${fmtWan(t.estPrice)}万）</option>`).join("");
+    if (selA) {
+      selA.innerHTML = optsHtml;
+      selA.value = String(state.mobileSpecCompareA);
+    }
+    if (selB) {
+      selB.innerHTML = optsHtml;
+      selB.value = String(state.mobileSpecCompareB);
+    }
+  }
+
+  function renderMobileSpecs() {
+    const listEl = document.getElementById("mobileSpecList");
+    if (!listEl) return;
+
+    const isCompare = state.mobileSpecMode === "compare";
+    const pillsWrap = document.getElementById("mobileSpecTrimPills");
+    const compSels = document.getElementById("mobileSpecCompareSelectors");
+    if (pillsWrap) pillsWrap.hidden = isCompare;
+    if (compSels) compSels.hidden = !isCompare;
+
+    const html = [];
+    const idxA = state.mobileSpecCompareA;
+    const idxB = state.mobileSpecCompareB;
+    const trimA = TRIMS[idxA] || TRIMS[0];
+    const trimB = TRIMS[idxB] || TRIMS[2];
+
+    for (const row of SPEC_ROWS) {
+      if (state.specCategory !== "all" && row.category !== state.specCategory) continue;
+      if (row.group) {
+        html.push(`<div class="mspec-group-title">${row.group}</div>`);
+        continue;
+      }
+      if (state.diffOnly && !row.diff) continue;
+
+      if (!isCompare) {
+        const val = row.values[state.mobileSpecTrimIdx] || "";
+        html.push(`
+          <div class="mspec-row-card ${row.diff ? "is-diff" : ""}">
+            <div class="mspec-row-label">${row.diff ? '<span class="diff-dot"></span>' : ""}${row.label}</div>
+            <div class="mspec-row-val">${val}</div>
+          </div>
+        `);
+      } else {
+        const valA = row.values[idxA] || "";
+        const valB = row.values[idxB] || "";
+        const pairDiff = valA !== valB;
+        if (state.diffOnly && !pairDiff) continue;
+        html.push(`
+          <div class="mspec-row-card ${pairDiff ? "is-diff" : ""}">
+            <div class="mspec-row-label">${pairDiff ? '<span class="diff-dot"></span>' : ""}${row.label}</div>
+            <div class="mspec-pk-grid">
+              <div class="mspec-pk-col">
+                <small>${trimA.shortName}</small>
+                <span>${valA}</span>
+              </div>
+              <div class="mspec-pk-col">
+                <small>${trimB.shortName}</small>
+                <span>${valB}</span>
+              </div>
+            </div>
+          </div>
+        `);
+      }
+    }
+
+    listEl.innerHTML = html.join("");
   }
 
   // ------------------------------------------------------------------
@@ -2299,6 +2397,27 @@
       renderSpecTable();
     });
 
+    // 移动端配置单车 / 双车 PK 切换
+    document.querySelectorAll("[data-mspec-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mobileSpecMode = btn.dataset.mspecMode;
+        document.querySelectorAll("[data-mspec-mode]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.mspecMode === state.mobileSpecMode);
+        });
+        renderMobileSpecs();
+      });
+    });
+
+    document.getElementById("mspecSelectA")?.addEventListener("change", (e) => {
+      state.mobileSpecCompareA = Number(e.target.value);
+      renderMobileSpecs();
+    });
+
+    document.getElementById("mspecSelectB")?.addEventListener("change", (e) => {
+      state.mobileSpecCompareB = Number(e.target.value);
+      renderMobileSpecs();
+    });
+
     // 裸车价与当前无门槛补贴（默认 -¥20,200）
     document.getElementById("customBasePrice")?.addEventListener("input", (e) => {
       const val = Number(e.target.value);
@@ -2526,11 +2645,12 @@
       loadMoreAccessories();
     });
 
-    // 滚动高亮当前导航项
+    // 滚动高亮当前导航项（同时联动 PC 顶栏与移动端底部 6 格导航栏）
     const sections = ["countdown", "prices", "specs", "calculator", "guides", "accessories"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const navAnchors = Array.from(document.querySelectorAll(".nav-links a"));
+    const mtabAnchors = Array.from(document.querySelectorAll(".mobile-tabbar .mtab-item"));
 
     if ("IntersectionObserver" in window && sections.length) {
       const obs = new IntersectionObserver(
@@ -2541,10 +2661,13 @@
               navAnchors.forEach((a) => {
                 a.classList.toggle("active", a.getAttribute("href") === `#${id}`);
               });
+              mtabAnchors.forEach((a) => {
+                a.classList.toggle("active", a.dataset.mtab === id);
+              });
             }
           });
         },
-        { rootMargin: "-30% 0px -55% 0px" }
+        { rootMargin: "-25% 0px -60% 0px" }
       );
       sections.forEach((sec) => obs.observe(sec));
     }
@@ -2582,12 +2705,28 @@
     });
     document.getElementById("galleryPrev")?.addEventListener("click", () => showSlide(current - 1));
     document.getElementById("galleryNext")?.addEventListener("click", () => showSlide(current + 1));
+
+    // 移动端实车画廊支持手指轻滑切图
+    const frame = document.getElementById("heroGallery");
+    if (frame) {
+      let touchStartX = 0;
+      frame.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0]?.clientX || 0;
+      }, { passive: true });
+      frame.addEventListener("touchend", (e) => {
+        const dx = (e.changedTouches[0]?.clientX || 0) - touchStartX;
+        if (Math.abs(dx) > 40) {
+          showSlide(dx < 0 ? current + 1 : current - 1);
+        }
+      }, { passive: true });
+    }
   }
 
   function init() {
     initHeroGallery();
     startCountdowns();
     renderTrimCards();
+    initMobileSpecSelectors();
     renderSpecTable();
     populateSubsidySelects();
     populateCitySelect();
