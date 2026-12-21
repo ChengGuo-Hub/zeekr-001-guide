@@ -6,7 +6,7 @@
   <title>极氪 001 购车全攻略｜2027款倒计时・配置对比・金融落地计算器・小红书提车秘籍</title>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta name="description" content="2027款极氪001购车全攻略：预售与正式上市双倒计时、95四驱/103后驱/103四驱/顶配/5周年纪念版深度配置对比、2026-2027购置税减半+城市车险定位+官方金融方案+6988终身延保计算器，以及小红书找销售要福利、极分返现、延保咸鱼攻略与高赞配件推荐。" />
-  <link rel="stylesheet" href="styles.css?v=2026122102" />
+  <link rel="stylesheet" href="styles.css?v=2026122103" />
 </head>
 <body>
   <!-- 顶部吸顶导航 -->
@@ -513,12 +513,23 @@
             <div class="calc-block-head">
               <span class="step-badge">04</span>
               <div>
-                <h3>选择极氪官方金融方案与分期</h3>
-                <p>参考极氪官网及吉致金融主流政策，自动换算真实年化利率（IRR），告别费率文字游戏</p>
+                <h3>选择极氪当前真实金融方案与分期</h3>
+                <p>已按极氪官网当前方案移除旧期 3年/5年全免息，主推「贷款 5 年 · 前 2 年免息」，并支持自定义利率</p>
               </div>
             </div>
-            <div class="finance-plan-grid" id="financePlanGrid">
+            <div class="finance-plan-grid finance-plan-grid-3" id="financePlanGrid">
               <!-- 由 app.js 动态渲染 -->
+            </div>
+
+            <!-- 贷5年前2年免息专属：满2年提前结清模拟开关 -->
+            <div class="early-payoff-box" id="earlyPayoffBox">
+              <label class="early-payoff-toggle" for="earlyPayoffCheckbox">
+                <input type="checkbox" id="earlyPayoffCheckbox" />
+                <div>
+                  <strong>模拟「满 2 年（第 24 期后）提前结清剩余本金」</strong>
+                  <span id="earlyPayoffHint">勾选后按“前 24 期 0 息 + 满 2 年一次性结清剩余本金”测算（签约前请向金融专员核实满 2 年提前还款违约金条款）</span>
+                </div>
+              </label>
             </div>
 
             <div class="finance-sliders" id="financeDetailControls">
@@ -528,7 +539,7 @@
                   <div class="slider-val-group">
                     <strong id="downPaymentPctDisplay">20%</strong>
                     <span class="muted-sep">·</span>
-                    <span id="downPaymentAmtInline">¥53,960</span>
+                    <span id="downPaymentAmtInline">¥49,920</span>
                   </div>
                 </div>
                 <input type="range" id="downPaymentRange" min="15" max="80" step="1" value="20" />
@@ -542,24 +553,23 @@
               </div>
 
               <div class="dual-input-row">
-                <div class="field-group">
+                <div class="field-group" id="loanYearsGroup">
                   <label>分期年份（期数）</label>
-                  <div class="year-pills" id="loanYearsSelector">
+                  <div class="year-pills year-pills-5" id="loanYearsSelector">
                     <button type="button" class="year-pill" data-years="1">1年<small>12期</small></button>
                     <button type="button" class="year-pill" data-years="2">2年<small>24期</small></button>
-                    <button type="button" class="year-pill active" data-years="3">3年<small>36期</small></button>
+                    <button type="button" class="year-pill" data-years="3">3年<small>36期</small></button>
                     <button type="button" class="year-pill" data-years="4">4年<small>48期</small></button>
-                    <button type="button" class="year-pill" data-years="5">5年<small>60期</small></button>
-                    <button type="button" class="year-pill" data-years="7">7年<small>84期</small></button>
+                    <button type="button" class="year-pill active" data-years="5">5年<small>60期</small></button>
                   </div>
                 </div>
                 <div class="field-group">
-                  <label for="annualRateInput">贷款年费率（%）<span class="irr-inline-tag" id="irrBadge">折合年化 0.00%</span></label>
+                  <label for="annualRateInput"><span id="rateFieldLabel">后 3 年贷款年费率（%）</span><span class="irr-inline-tag" id="irrBadge">折合年化 3.31%</span></label>
                   <div class="input-with-unit">
-                    <input type="number" id="annualRateInput" value="0" min="0" max="10" step="0.01" />
+                    <input type="number" id="annualRateInput" value="2.99" min="0" max="10" step="0.01" />
                     <span class="unit-suffix">% / 年</span>
                   </div>
-                  <span class="field-hint" id="financePolicyNote">极氪限时 3年0息方案，年费率 0%</span>
+                  <span class="field-hint" id="financePolicyNote">极氪当前主流「贷5年 · 前2年免息」：前24期0息，后36期按实际合同费率计息（默认参考2.99%，可按极氪App实时费率修改）</span>
                 </div>
               </div>
             </div>
@@ -640,7 +650,7 @@
                 <span class="dash-eyebrow">LIVE BUDGET SUMMARY</span>
                 <h3 id="sumTrimName">95度四驱 Max 版</h3>
               </div>
-              <span class="dash-plan-badge" id="sumPlanBadge">3年0息</span>
+              <span class="dash-plan-badge" id="sumPlanBadge">贷5年前2年免息</span>
             </div>
 
             <!-- 核心高亮：提车落地价 -->
@@ -662,14 +672,14 @@
             <!-- 月供与贷款指标 -->
             <div class="dash-metrics-pair">
               <div class="dash-mini-card">
-                <span class="dmc-label" id="sumMonthlyLabel">分期月供（36期）</span>
-                <strong class="dmc-val accent" id="sumMonthlyPay">¥5,547</strong>
-                <small id="sumLoanSub">贷款本金 ¥199,680</small>
+                <span class="dmc-label" id="sumMonthlyLabel">前 2 年免息月供（1–24期）</span>
+                <strong class="dmc-val accent" id="sumMonthlyPay">¥3,328 / 月</strong>
+                <small id="sumMonthlySub2">后 3 年（25–60期）¥3,826 / 月</small>
               </div>
               <div class="dash-mini-card">
-                <span class="dmc-label">分期总利息</span>
-                <strong class="dmc-val" id="sumTotalInterest">¥0</strong>
-                <small id="sumIrrSub">年费率 0% · 真实年化 0%</small>
+                <span class="dmc-label" id="sumInterestLabel">分期总利息（还满5年）</span>
+                <strong class="dmc-val" id="sumTotalInterest">¥17,911</strong>
+                <small id="sumIrrSub">前2年0息 · 5年综合真实年化 3.31%</small>
               </div>
             </div>
 
@@ -1039,6 +1049,6 @@
   <!-- 全局 Toast 提示 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=2026122102"></script>
+  <script src="app.js?v=2026122103"></script>
 </body>
 </html>

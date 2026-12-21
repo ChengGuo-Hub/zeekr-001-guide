@@ -405,91 +405,49 @@
     }
   ];
 
-  // 极氪官网主流金融政策方案
+  // 极氪当前真实金融政策方案（已移除过往/其他车型的 3年0息、5年0息）
   const FINANCE_PLANS = [
     {
-      id: "zero3",
-      name: "官方 3年0息",
-      tag: "最热门",
-      desc: "首付 15% 起 · 36 期 0 利息，无手续费",
-      minDownPct: 15,
-      defaultDownPct: 20,
-      years: 3,
-      flatRate: 0,
-      isCash: false,
-      note: "极氪官网常见限时贴息方案：3年（36期）年费率 0%，折合真实年化 0%（部分期次与现金立减互斥）"
-    },
-    {
-      id: "zero5",
-      name: "官方 5年0息",
-      tag: "限时贴息",
-      desc: "首付 20% 起 · 60 期 0 利息，月供压力最小",
-      minDownPct: 20,
-      defaultDownPct: 20,
-      years: 5,
-      flatRate: 0,
-      isCash: false,
-      note: "极氪大促期常推 5年0息方案（首付通常 20% 起），往往与 1 万元尾款立减二选一"
-    },
-    {
-      id: "low3",
-      name: "3年超低息",
-      tag: "费率 0.99%",
-      desc: "首付 15% 起 · 年费率 0.99%（年化约 1.91%）",
-      minDownPct: 15,
-      defaultDownPct: 15,
-      years: 3,
-      flatRate: 0.99,
-      isCash: false,
-      note: "极氪官方低息方案：年费率 0.99%，折合真实年化利率约 1.91%，常可叠加现金补贴"
-    },
-    {
-      id: "low5",
-      name: "5年超低息",
-      tag: "费率 1.99%",
-      desc: "首付 15% 起 · 年费率 1.99%（年化约 3.80%）",
-      minDownPct: 15,
-      defaultDownPct: 15,
-      years: 5,
-      flatRate: 1.99,
-      isCash: false,
-      note: "极氪官网 5年超低息方案：年费率 1.99%，折合真实年化利率约 3.80%，满1-2年通常可提前结清"
-    },
-    {
-      id: "low7",
-      name: "7年超长低息",
-      tag: "84期参考",
-      desc: "首付 20% 起 · 参考前5年免息/后2年低息（折合均费率约 0.71%）",
-      minDownPct: 20,
-      defaultDownPct: 20,
-      years: 7,
-      flatRate: 0.71,
-      isCash: false,
-      note: "参考极氪阶段性 7 年超长分期（前5年0息+后2年2.5%费率，全周期等效年费率约0.71%，具体以当月合规开放政策为准）"
-    },
-    {
-      id: "std",
-      name: "标准分期贷",
-      tag: "费率 2.99%",
-      desc: "吉致金融/合作银行 · 1-5年任选，年费率 2.99%",
+      id: "loan5_free2",
+      name: "贷款 5 年 · 前 2 年免息",
+      tag: "官网当前主推",
+      desc: "60 期分期 · 前 24 期 0 息，后 36 期计息（支持模拟满 2 年提前结清）",
       minDownPct: 15,
       defaultDownPct: 20,
       years: 5,
+      fixedYears: true,
+      flatRate: 2.99, // 后3年参考年费率，支持按极氪App实时费率修改
+      isCash: false,
+      isFree2Of5: true,
+      note: "极氪官网当前真实政策：贷款 5 年（60 期），前 2 年（24 期）年费率 0% 免息；后 3 年（36 期）按合作机构合同费率计息（默认参考 2.99%，可按极氪 App 实时值修改）。"
+    },
+    {
+      id: "custom_loan",
+      name: "标准分期贷（自定义）",
+      tag: "1–5年任选",
+      desc: "吉致金融 / 合作银行常规分期，自由调整年限与年费率",
+      minDownPct: 15,
+      defaultDownPct: 20,
+      years: 5,
+      fixedYears: false,
       flatRate: 2.99,
       isCash: false,
-      note: "极氪合作金融机构常规标准车贷：年费率 2.99%（折合年化约 5.47%~5.64%），支持自由调整期数与费率"
+      isFree2Of5: false,
+      note: "常规等额分期贷（吉致金融 / 合作银行）：支持 1–5 年自由选择与手填年费率，系统自动换算真实年化利率（IRR）。"
     },
     {
       id: "cash",
       name: "全款购车",
       tag: "0 利息",
-      desc: "一次性结清车款，无分期利息与抵押手续",
+      desc: "一次性结清车款，无分期利息与车辆抵押手续",
       minDownPct: 100,
       defaultDownPct: 100,
       years: 0,
+      fixedYears: true,
       flatRate: 0,
       isCash: true,
-      note: "全款购车无贷款利息，落地价即全车款 + 减半购置税 + 首年保险 + 可选延保/家充桩"
+      isFree2Of5: false,
+      note: "全款购车无贷款利息，落地价即折后全车款 + 减半购置税 + 首年保险 + 可选延保/家充桩。"
     }
   ];
 
@@ -702,10 +660,11 @@
     scrapManual: false,
     scrapSalvage: 0,
     selectedOptions: new Set(),
-    planId: "zero3",
+    planId: "loan5_free2",
+    earlyPayoffAt2Y: false,
     downPaymentPct: 20,
-    loanYears: 3,
-    flatRate: 0,
+    loanYears: 5,
+    flatRate: 2.99,
     cityKey: "hangzhou",
     cityDetected: false,
     cityFallback: true,
@@ -777,28 +736,27 @@
   }
 
   /**
-   * 牛顿迭代求解等额本息真实年化利率 (IRR)
-   * 给定贷款本金 P、月供 M、期数 N，反推年化利率 APR = 12 * r
+   * 二分法精确求解任意分期现金流的真实年化利率 (IRR = 月内部收益率 × 12)
+   * 支持标准等额分期，也支持「前24期免息 + 后36期计息」分段月供现金流
    */
-  function solveExactIRR(principal, monthlyPay, months) {
-    if (principal <= 0 || months <= 0) return 0;
-    if (monthlyPay * months <= principal + 0.01) return 0;
-    let r = ((monthlyPay * months - principal) / principal / (months / 12)) * 1.8 / 12;
-    if (r <= 0.00001) r = 0.001;
-    for (let i = 0; i < 40; i++) {
-      const pow = Math.pow(1 + r, months);
-      const f = principal * (r * pow) / (pow - 1) - monthlyPay;
-      const denom = pow - 1;
-      const df = principal * ((pow + months * r * Math.pow(1 + r, months - 1)) * denom - r * pow * months * Math.pow(1 + r, months - 1)) / (denom * denom);
-      if (Math.abs(df) < 1e-12) break;
-      const nextR = r - f / df;
-      if (Math.abs(nextR - r) < 1e-9) {
-        r = nextR;
-        break;
+  function solveCashflowIRR(principal, payments) {
+    if (principal <= 0 || !payments.length) return 0;
+    const totalPaid = payments.reduce((a, b) => a + b, 0);
+    if (totalPaid <= principal + 0.01) return 0;
+    let lo = 0;
+    let hi = 0.05; // 月利率上限 5%（年化 60%）
+    for (let iter = 0; iter < 60; iter++) {
+      const mid = (lo + hi) / 2;
+      let pv = 0;
+      let disc = 1;
+      for (let i = 0; i < payments.length; i++) {
+        disc *= 1 + mid;
+        pv += payments[i] / disc;
       }
-      r = Math.max(1e-7, nextR);
+      if (pv > principal) lo = mid;
+      else hi = mid;
     }
-    return r * 12 * 100; // 百分比
+    return ((lo + hi) / 2) * 12 * 100;
   }
 
   // ------------------------------------------------------------------
@@ -1056,6 +1014,14 @@
     const detailBox = document.getElementById("financeDetailControls");
     if (detailBox) detailBox.classList.toggle("is-hidden", plan.isCash);
 
+    const earlyBox = document.getElementById("earlyPayoffBox");
+    if (earlyBox) earlyBox.hidden = !plan.isFree2Of5;
+
+    const rateLabel = document.getElementById("rateFieldLabel");
+    if (rateLabel) {
+      rateLabel.textContent = plan.isFree2Of5 ? "后 3 年贷款年费率（%）" : "贷款年费率（%）";
+    }
+
     const range = document.getElementById("downPaymentRange");
     if (range && !plan.isCash) {
       range.min = String(plan.minDownPct);
@@ -1075,8 +1041,11 @@
   }
 
   function syncYearPills() {
+    const plan = getCurrentPlan();
     document.querySelectorAll("#loanYearsSelector .year-pill").forEach((btn) => {
-      btn.classList.toggle("active", Number(btn.dataset.years) === state.loanYears);
+      const y = Number(btn.dataset.years);
+      btn.classList.toggle("active", y === state.loanYears);
+      btn.disabled = Boolean(plan.fixedYears && y !== plan.years);
     });
   }
 
@@ -1405,6 +1374,8 @@
     let months = 0;
     let totalInterest = 0;
     let monthlyPay = 0;
+    let monthlyPayLater = 0; // 贷5年前2年免息的后3年月供
+    let remainingAt24 = 0;   // 满24期提前结清的剩余本金
     let exactIRR = 0;
 
     if (!plan.isCash) {
@@ -1413,9 +1384,36 @@
       loanAmount = Math.max(0, vehicleNet - downPayment);
       months = Math.max(12, state.loanYears * 12);
       const ratePct = Math.max(0, Number(state.flatRate) || 0);
-      totalInterest = Math.round(loanAmount * (ratePct / 100) * state.loanYears);
-      monthlyPay = months > 0 ? Math.round((loanAmount + totalInterest) / months) : 0;
-      exactIRR = solveExactIRR(loanAmount, monthlyPay, months);
+
+      if (plan.isFree2Of5) {
+        // 官方当前真实政策：贷款 5 年（60 期），前 2 年（24 期）0 息，后 3 年（36 期）按年费率计息
+        const baseMonthlyPrincipal = loanAmount / 60;
+        monthlyPay = Math.round(baseMonthlyPrincipal);
+        remainingAt24 = Math.round(loanAmount * (36 / 60));
+
+        if (state.earlyPayoffAt2Y) {
+          totalInterest = 0;
+          monthlyPayLater = 0;
+          exactIRR = 0;
+        } else {
+          // 后 3 年（36 期）计息
+          totalInterest = Math.round(loanAmount * (ratePct / 100) * 3);
+          const laterMonthly = baseMonthlyPrincipal + (loanAmount * (ratePct / 100) * 3) / 36;
+          monthlyPayLater = Math.round(laterMonthly);
+          const cashflows = [
+            ...Array(24).fill(baseMonthlyPrincipal),
+            ...Array(36).fill(laterMonthly)
+          ];
+          exactIRR = solveCashflowIRR(loanAmount, cashflows);
+        }
+      } else {
+        // 标准等额分期贷
+        totalInterest = Math.round(loanAmount * (ratePct / 100) * state.loanYears);
+        const exactMonthly = (loanAmount + totalInterest) / months;
+        monthlyPay = Math.round(exactMonthly);
+        monthlyPayLater = monthlyPay;
+        exactIRR = solveCashflowIRR(loanAmount, Array(months).fill(exactMonthly));
+      }
     }
 
     // 提车首期落地价（首付 + 减半购置税 + 保险 + 可选6988延保 + 可选家充桩）
@@ -1462,7 +1460,11 @@
         : `${cityInfo ? cityInfo.name : "杭州"}参考`;
 
     document.getElementById("sumTrimName").textContent = trim.fullName;
-    document.getElementById("sumPlanBadge").textContent = plan.isCash ? "全款购车" : `${state.loanYears}年分期 · ${plan.name}`;
+    document.getElementById("sumPlanBadge").textContent = plan.isCash
+      ? "全款购车"
+      : plan.isFree2Of5
+        ? (state.earlyPayoffAt2Y ? "贷5年前2年免息 · 满2年结清" : "贷5年前2年免息")
+        : `${state.loanYears}年标准分期`;
 
     const landingTitle = document.getElementById("sumLandingTitle");
     const landingFormula = document.getElementById("sumLandingFormula");
@@ -1502,18 +1504,42 @@
       ? `${trim.shortName} · ${postSubsidyTotal > 0 ? "净全款落地" : "全款落地"}`
       : `${trim.shortName} · ${postSubsidyTotal > 0 ? "净首期落地" : "首期落地"}（月供 ${fmtCurrency(monthlyPay)}）`;
 
-    document.getElementById("sumMonthlyLabel").textContent = plan.isCash
-      ? "分期月供（全款无需分期）"
-      : `分期月供（${state.loanYears}年 / ${months}期）`;
-    document.getElementById("sumMonthlyPay").textContent = plan.isCash ? "¥0 / 月" : `${fmtCurrency(monthlyPay)} / 月`;
-    document.getElementById("sumLoanSub").textContent = plan.isCash
-      ? "贷款本金 ¥0"
-      : `贷款本金 ${fmtCurrency(loanAmount)}（${100 - state.downPaymentPct}%）`;
+    const sumMonthlyLabel = document.getElementById("sumMonthlyLabel");
+    const sumMonthlyPayEl = document.getElementById("sumMonthlyPay");
+    const sumMonthlySub2 = document.getElementById("sumMonthlySub2");
+    const sumInterestLabel = document.getElementById("sumInterestLabel");
+    const sumTotalInterestEl = document.getElementById("sumTotalInterest");
+    const sumIrrSub = document.getElementById("sumIrrSub");
 
-    document.getElementById("sumTotalInterest").textContent = fmtCurrency(totalInterest);
-    document.getElementById("sumIrrSub").textContent = plan.isCash
-      ? "全款购车 · 0 金融成本"
-      : `年费率 ${Number(state.flatRate).toFixed(2)}% · 真实年化 ${exactIRR.toFixed(2)}%`;
+    if (plan.isCash) {
+      sumMonthlyLabel.textContent = "分期月供（全款无需分期）";
+      sumMonthlyPayEl.textContent = "¥0 / 月";
+      sumMonthlySub2.textContent = "贷款本金 ¥0";
+      sumInterestLabel.textContent = "分期总利息";
+      sumTotalInterestEl.textContent = "¥0";
+      sumIrrSub.textContent = "全款购车 · 0 金融成本";
+    } else if (plan.isFree2Of5) {
+      sumMonthlyLabel.textContent = "前 2 年免息月供（1–24期）";
+      sumMonthlyPayEl.textContent = `${fmtCurrency(monthlyPay)} / 月`;
+      if (state.earlyPayoffAt2Y) {
+        sumMonthlySub2.textContent = `满 2 年结清尾款 ${fmtCurrency(remainingAt24)}（总贷 ${fmtCurrency(loanAmount)}）`;
+        sumInterestLabel.textContent = "实际总利息（满2年结清）";
+        sumTotalInterestEl.textContent = "¥0";
+        sumIrrSub.textContent = "前 2 年 0 息结清 · 真实年化 0.00%";
+      } else {
+        sumMonthlySub2.textContent = `后 3 年（25–60期）${fmtCurrency(monthlyPayLater)} / 月`;
+        sumInterestLabel.textContent = "分期总利息（还满5年）";
+        sumTotalInterestEl.textContent = fmtCurrency(totalInterest);
+        sumIrrSub.textContent = `前2年0息 · 5年综合真实年化 ${exactIRR.toFixed(2)}%`;
+      }
+    } else {
+      sumMonthlyLabel.textContent = `分期月供（${state.loanYears}年 / ${months}期）`;
+      sumMonthlyPayEl.textContent = `${fmtCurrency(monthlyPay)} / 月`;
+      sumMonthlySub2.textContent = `贷款本金 ${fmtCurrency(loanAmount)}（${100 - state.downPaymentPct}%）`;
+      sumInterestLabel.textContent = "分期总利息";
+      sumTotalInterestEl.textContent = fmtCurrency(totalInterest);
+      sumIrrSub.textContent = `年费率 ${Number(state.flatRate).toFixed(2)}% · 真实年化 ${exactIRR.toFixed(2)}%`;
+    }
 
     // 逐项明细
     document.getElementById("bdVehiclePrice").textContent = fmtCurrency(vehicleGross);
@@ -1577,6 +1603,8 @@
       trimName: trim.fullName,
       planName: plan.name,
       isCash: plan.isCash,
+      isFree2Of5: Boolean(plan.isFree2Of5),
+      earlyPayoffAt2Y: state.earlyPayoffAt2Y,
       vehicleGross,
       noThresholdDiscount,
       vehicleNet,
@@ -1589,6 +1617,8 @@
       flatRate: state.flatRate,
       exactIRR,
       monthlyPay,
+      monthlyPayLater,
+      remainingAt24,
       totalInterest,
       purchaseTax,
       taxExempt: taxResult.exempt,
@@ -1612,12 +1642,27 @@
     const s = state.lastSnapshot;
     if (!s) return "";
     const opts = s.pickedOptionNames.length ? s.pickedOptionNames.join("、") : "无额外选装";
+    let financeDesc = "全款购车";
+    let monthlyDesc = null;
+    if (!s.isCash) {
+      if (s.isFree2Of5) {
+        financeDesc = s.earlyPayoffAt2Y
+          ? `贷款 5 年 · 前 2 年免息（首付 ${s.downPaymentPct}%，计划满 2 年提前结清）`
+          : `贷款 5 年 · 前 2 年免息（首付 ${s.downPaymentPct}%，后 3 年年费率 ${Number(s.flatRate).toFixed(2)}%，5年综合年化 ${s.exactIRR.toFixed(2)}%）`;
+        monthlyDesc = s.earlyPayoffAt2Y
+          ? `▶ 分期还款：前 24 期免息月供 ${fmtCurrency(s.monthlyPay)} / 月，满 2 年结清尾款 ${fmtCurrency(s.remainingAt24)}（总利息 ¥0）`
+          : `▶ 分期月供：前 24 期 ${fmtCurrency(s.monthlyPay)} / 月（0息），后 36 期 ${fmtCurrency(s.monthlyPayLater)} / 月（5年总利息 ${fmtCurrency(s.totalInterest)}）`;
+      } else {
+        financeDesc = `${s.planName}（首付 ${s.downPaymentPct}% / ${s.loanYears}年 ${s.months}期 / 年费率 ${Number(s.flatRate).toFixed(2)}% / 折合年化 ${s.exactIRR.toFixed(2)}%）`;
+        monthlyDesc = `▶ 分期月供：${fmtCurrency(s.monthlyPay)} / 月 × ${s.months}期（总利息 ${fmtCurrency(s.totalInterest)}）`;
+      }
+    }
     const lines = [
       `【极氪 001 购车预算单】`,
       `车型：${s.trimName}`,
       `选装：${opts}`,
       `车价明细：指导价含选装 ${fmtCurrency(s.vehicleGross)}${s.noThresholdDiscount > 0 ? ` - 当前无门槛补贴 ${fmtCurrency(s.noThresholdDiscount)} = 折后开票价 ${fmtCurrency(s.vehicleNet)}` : ""}`,
-      `金融方案：${s.isCash ? "全款购车" : `${s.planName}（首付 ${s.downPaymentPct}% / ${s.loanYears}年 ${s.months}期 / 年费率 ${Number(s.flatRate).toFixed(2)}% / 折合年化 ${s.exactIRR.toFixed(2)}%）`}`,
+      `金融方案：${financeDesc}`,
       `--------------------------------`,
       `・${s.isCash ? "全车款" : "车辆首付"}：${fmtCurrency(s.downPayment)}`,
       `・购置税（2026-2027减半）：${fmtCurrency(s.purchaseTax)}（已享减免 ${fmtCurrency(s.taxExempt)}）`,
@@ -1632,7 +1677,7 @@
       s.postSubsidyTotal > 0
         ? `▶ 扣区补/政策补贴/旧车残值后净支出：${s.netLandingRaw >= 0 ? fmtCurrency(s.netLandingRaw) : `¥0（盈余 ${fmtCurrency(Math.abs(s.netLandingRaw))}）`}`
         : null,
-      s.isCash ? null : `▶ 分期月供：${fmtCurrency(s.monthlyPay)} / 月 × ${s.months}期（总利息 ${fmtCurrency(s.totalInterest)}）`,
+      monthlyDesc,
       `▶ 全周期净购车总支出：${fmtCurrency(s.grandTotalNet)}`
     ].filter(Boolean);
     return lines.join("\n");
@@ -1850,9 +1895,16 @@
       });
     });
 
+    // 满 2 年提前结清切换开关
+    document.getElementById("earlyPayoffCheckbox")?.addEventListener("change", (e) => {
+      state.earlyPayoffAt2Y = e.target.checked;
+      recalculate();
+    });
+
     // 分期年份
     document.querySelectorAll("#loanYearsSelector .year-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
+        if (btn.disabled) return;
         state.loanYears = Number(btn.dataset.years);
         syncYearPills();
         recalculate();
@@ -2007,7 +2059,7 @@
     populateCitySelect();
     renderFinancePlans();
     selectTrim("95awd");
-    applyFinancePlan("zero3");
+    applyFinancePlan("loan5_free2");
     setPolicyType("none");
     renderAccessories();
     bindEvents();

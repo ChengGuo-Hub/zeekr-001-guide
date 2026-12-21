@@ -1603,6 +1603,51 @@ input[type="range"] {
   gap: 6px;
 }
 
+.year-pills-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.year-pill:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.early-payoff-box {
+  margin-bottom: 14px;
+}
+
+.early-payoff-toggle {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f0fdf4;
+  border: 1px solid rgba(15, 159, 110, 0.28);
+  cursor: pointer;
+}
+
+.early-payoff-toggle input {
+  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green);
+  flex-shrink: 0;
+}
+
+.early-payoff-toggle strong {
+  display: block;
+  font-size: 13px;
+  color: #065f46;
+}
+
+.early-payoff-toggle span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
 .year-pill {
   border: 1.5px solid var(--border-light);
   background: #f8fafc;
