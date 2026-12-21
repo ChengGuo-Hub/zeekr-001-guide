@@ -142,7 +142,7 @@
         "专属冰川银黑撞顶 + 碳纤维风刀/尾翼 + 黑曜红麂皮内饰",
         "搭载极氪赛道软件 + 4680W 音响 + 自动感应门"
       ],
-      standardOptions: ["autoDoor"],
+      standardOptions: ["autoDoor", "contrastRoof"],
       wheelStandardTop: true
     }
   ];
@@ -285,9 +285,9 @@
       category: "luxury",
       diff: true,
       values: [
-        "选装（+¥16,000）",
-        "选装（+¥16,000）",
-        "选装（+¥16,000）",
+        "选装（+¥7,500）",
+        "选装（+¥7,500）",
+        "选装（+¥7,500）",
         "原厂标配（4门无框+脚踢尾门）",
         "原厂标配（4门无框+脚踢尾门）"
       ],
@@ -368,7 +368,7 @@
     }
   ];
 
-  // 官方独立选装清单（参考极氪官网配置器）
+  // 官方独立选装清单（已逐项核对 26 款焕新极氪 001 官方选配价）
   const OPTIONS = [
     {
       id: "paint",
@@ -378,16 +378,23 @@
       taxable: true
     },
     {
+      id: "contrastRoof",
+      name: "撞色车顶",
+      desc: "运动悬浮黑色撞色车顶（5周年纪念版已标配）",
+      price: 2000,
+      taxable: true
+    },
+    {
       id: "autoDoor",
       name: "智能感应自动门套装",
       desc: "4门无框感应电动开合 + 脚踢感应尾门",
-      price: 16000,
+      price: 7500,
       taxable: true
     },
     {
       id: "skyRoof",
       name: "浩瀚星空顶套装",
-      desc: "新一代 LV 分区智能调光天幕 + 星空氛围（官方限时选装价）",
+      desc: "新一代 LV 分区智能调光天幕 + 星空氛围",
       price: 15000,
       taxable: true
     },
