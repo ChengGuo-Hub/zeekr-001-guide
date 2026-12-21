@@ -1779,6 +1779,23 @@ code {
   cursor: default;
 }
 
+.option-item.is-disabled {
+  border-color: var(--border-light);
+  background: #f3f4f6;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.option-item.is-disabled:hover {
+  border-color: var(--border-light);
+  background: #f3f4f6;
+}
+
+.option-item.is-disabled .opt-name,
+.option-item.is-disabled .opt-price {
+  color: var(--text-muted);
+}
+
 .opt-left {
   display: flex;
   align-items: flex-start;

@@ -393,63 +393,70 @@
     }
   ];
 
-  // 外观车漆清单（部分免费 / 部分付费，展开单选）
+  // 外观车漆清单（部分免费 / 部分付费，展开单选；极夜黑本身为纯黑车顶，官方不支持选装黑色撞色车顶）
   const PAINT_COLORS = [
     {
       id: "white",
       name: "极昼白",
       price: 0,
+      allowContrastRoof: true,
       swatch: "linear-gradient(135deg, #ffffff 0%, #e7ecf2 100%)",
       border: "#cbd5e1",
-      desc: "官方免费标配车漆"
+      desc: "官方免费标配车漆（可搭黑顶熊猫配色）"
     },
     {
       id: "black",
       name: "极夜黑",
       price: 0,
+      allowContrastRoof: false,
       swatch: "linear-gradient(135deg, #2d3138 0%, #0d0f12 100%)",
       border: "#1f2937",
-      desc: "官方免费标配车漆"
+      desc: "官方免费标配车漆（自带同色黑顶，不可选撞色车顶）"
     },
     {
       id: "beige",
       name: "晨雾米",
       price: 6000,
+      allowContrastRoof: true,
       swatch: "linear-gradient(135deg, #eee6d8 0%, #cfc3ae 100%)",
       border: "#b8ab96",
-      desc: "个性高定车漆"
+      desc: "个性高定车漆（支持选装黑色撞色车顶）"
     },
     {
       id: "gray",
       name: "星穹灰",
       price: 6000,
+      allowContrastRoof: true,
       swatch: "linear-gradient(135deg, #8b95a5 0%, #565f6d 100%)",
       border: "#4b5563",
-      desc: "个性高定车漆"
+      desc: "个性高定车漆（支持选装黑色撞色车顶）"
     },
     {
       id: "green",
       name: "猎装绿",
       price: 6000,
+      allowContrastRoof: true,
       swatch: "linear-gradient(135deg, #3c6e57 0%, #1c3a2d 100%)",
       border: "#14532d",
-      desc: "个性高定车漆"
+      desc: "个性高定车漆（支持选装黑色撞色车顶）"
     },
     {
       id: "purple_dark",
       name: "暗夜紫",
       price: 6000,
+      allowContrastRoof: true,
       swatch: "linear-gradient(135deg, #4b3869 0%, #241938 100%)",
       border: "#3b2c54",
-      desc: "个性高定车漆"
+      desc: "个性高定车漆（支持选装黑色撞色车顶）"
     },
     {
       id: "purple_star",
       name: "星际紫",
       price: 6000,
+      allowContrastRoof: true,
       swatch: "linear-gradient(135deg, #7c5fa8 0%, #48326b 100%)",
       border: "#5b4282",
-      desc: "个性高定车漆"
+      desc: "个性高定车漆（支持选装黑色撞色车顶）"
     }
   ];
 
@@ -2024,7 +2031,12 @@
       gridEl.querySelectorAll("[data-paint-id]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.paintId = btn.dataset.paintId;
+          const nextPaint = PAINT_COLORS.find((p) => p.id === state.paintId);
+          if (nextPaint && !nextPaint.allowContrastRoof) {
+            state.selectedOptions.delete("contrastRoof");
+          }
           renderPaintPicker();
+          renderOptionsGrid();
           recalculate();
         });
       });
@@ -2035,30 +2047,49 @@
     const container = document.getElementById("optionsGrid");
     if (!container) return;
     const trim = getCurrentTrim();
+    const currentPaint = PAINT_COLORS.find((p) => p.id === state.paintId) || PAINT_COLORS[0];
 
     // 彻底过滤掉当前车型原厂已标配的项目，不再出现在付费选配清单中
     const availableOptions = OPTIONS.filter((opt) => !trim.standardOptions.includes(opt.id));
 
     container.innerHTML = availableOptions.map((opt) => {
-      const isChecked = state.selectedOptions.has(opt.id);
-      const cls = ["option-item", isChecked ? "is-selected" : ""].filter(Boolean).join(" ");
+      const blockedByPaint =
+        opt.id === "contrastRoof" &&
+        !trim.standardOptions.includes("paint") &&
+        !currentPaint.allowContrastRoof;
+
+      if (blockedByPaint) {
+        state.selectedOptions.delete(opt.id);
+      }
+
+      const isChecked = !blockedByPaint && state.selectedOptions.has(opt.id);
+      const cls = [
+        "option-item",
+        isChecked ? "is-selected" : "",
+        blockedByPaint ? "is-disabled" : ""
+      ].filter(Boolean).join(" ");
+
+      const descText = blockedByPaint
+        ? `已选「${currentPaint.name}」车漆，原厂已为同色黑顶，不支持选装撞色车顶（切换非黑色车漆后可选）`
+        : opt.desc;
 
       return `
         <label class="${cls}">
           <div class="opt-left">
-            <input type="checkbox" data-opt-id="${opt.id}" ${isChecked ? "checked" : ""} />
+            <input type="checkbox" data-opt-id="${opt.id}" ${isChecked ? "checked" : ""} ${blockedByPaint ? "disabled" : ""} />
             <div>
               <span class="opt-name">${opt.name}</span>
-              <span class="opt-desc">${opt.desc}</span>
+              <span class="opt-desc">${descText}</span>
             </div>
           </div>
-          <span class="opt-price">+${fmtCurrency(opt.price)}</span>
+          <span class="opt-price">${blockedByPaint ? "不可选" : "+" + fmtCurrency(opt.price)}</span>
         </label>
       `;
     }).join("");
 
     container.querySelectorAll("input[data-opt-id]").forEach((cb) => {
       cb.addEventListener("change", () => {
+        if (cb.disabled) return;
         const id = cb.dataset.optId;
         if (cb.checked) state.selectedOptions.add(id);
         else state.selectedOptions.delete(id);
@@ -2475,16 +2506,17 @@
     }
 
     // 外观车漆单选（部分免费 / 部分 ¥6,000；5周年纪念版原厂冰川银不重复计费）
+    const currentPaint = PAINT_COLORS.find((p) => p.id === state.paintId) || PAINT_COLORS[0];
     if (!trim.standardOptions.includes("paint")) {
-      const paint = PAINT_COLORS.find((p) => p.id === state.paintId);
-      if (paint && paint.price > 0) {
-        taxableOptionsSum += paint.price;
-        pickedOptionNames.push(`车漆·${paint.name}(${fmtCurrency(paint.price)})`);
+      if (currentPaint && currentPaint.price > 0) {
+        taxableOptionsSum += currentPaint.price;
+        pickedOptionNames.push(`车漆·${currentPaint.name}(${fmtCurrency(currentPaint.price)})`);
       }
     }
 
     OPTIONS.forEach((opt) => {
       if (trim.standardOptions.includes(opt.id)) return;
+      if (opt.id === "contrastRoof" && !trim.standardOptions.includes("paint") && !currentPaint.allowContrastRoof) return;
       if (state.selectedOptions.has(opt.id)) {
         pickedOptionNames.push(`${opt.name}(${fmtCurrency(opt.price)})`);
         if (opt.taxable) taxableOptionsSum += opt.price;
