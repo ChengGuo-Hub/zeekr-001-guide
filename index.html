@@ -6,7 +6,7 @@
   <title>极氪 001 购车全攻略｜2027款倒计时・配置对比・金融落地计算器・小红书提车秘籍</title>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta name="description" content="2027款极氪001购车全攻略：预售与正式上市双倒计时、95四驱/103后驱/103四驱/顶配/5周年纪念版深度配置对比、2026-2027购置税减半+城市车险定位+官方金融方案+6988终身延保计算器，以及小红书找销售要福利、极分返现、延保咸鱼攻略与高赞配件推荐。" />
-  <link rel="stylesheet" href="styles.css?v=2026122106" />
+  <link rel="stylesheet" href="styles.css?v=2026122107" />
 </head>
 <body>
   <!-- 顶部吸顶导航 -->
@@ -650,23 +650,33 @@
                 <button type="button" class="btn-tiny" id="redetectCityBtn">重新定位</button>
               </div>
 
-              <div class="dual-input-row">
+              <div class="insurance-cascade-row">
                 <div class="field-group">
-                  <label for="citySelect">所在城市（含 36 城参考保费）</label>
-                  <select id="citySelect" class="styled-select">
-                    <!-- 由 app.js 填充 -->
+                  <label for="provinceSelect">第 1 步：选择省份 / 直辖市</label>
+                  <select id="provinceSelect" class="styled-select">
+                    <!-- 由 app.js 填充全国31省 -->
                   </select>
                 </div>
                 <div class="field-group">
-                  <label for="insuranceInput">首年保险费（交强险+商业全险，支持手填）</label>
+                  <label for="citySelect">第 2 步：选择具体城市（含当地参考价）</label>
+                  <select id="citySelect" class="styled-select">
+                    <!-- 由 app.js 根据省份二级联动填充 -->
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="insuranceInput">该市首年参考保费（支持手填修改）</label>
                   <div class="input-with-unit">
                     <span class="unit-prefix">¥</span>
                     <input type="number" id="insuranceInput" value="8500" min="3000" max="25000" step="100" />
                   </div>
                 </div>
               </div>
+              <div class="city-quote-strip" id="cityQuoteStrip">
+                <span class="cqs-loc" id="cityQuoteLoc">浙江省 · 杭州市</span>
+                <span class="cqs-val" id="cityQuoteVal">参考首年全险 ¥8,500</span>
+              </div>
               <p class="insurance-remark" id="insuranceRemark">
-                当前默认按 <strong>杭州参考保险价 ¥8,500</strong> 计算（含 950 元交强险 + 200万/300万三者 + 车损险，支持上方直接修改）。
+                当前默认按 <strong>浙江省·杭州市参考保险价 ¥8,500</strong> 计算（含 950 元交强险 + 200万/300万三者 + 车损险，支持上方直接修改）。
               </p>
             </div>
 
@@ -1166,6 +1176,6 @@
   <!-- 全局 Toast 提示 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=2026122106"></script>
+  <script src="app.js?v=2026122107"></script>
 </body>
 </html>

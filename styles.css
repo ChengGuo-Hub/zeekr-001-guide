@@ -2017,6 +2017,38 @@ input[type="range"] {
   color: #9a3412;
 }
 
+.insurance-cascade-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.city-quote-strip {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(232, 78, 27, 0.24);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cqs-loc {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.cqs-val {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
 /* 购置税说明盒 */
 .tax-info-card {
   display: flex;
@@ -3655,6 +3687,7 @@ input[type="range"] {
   }
   .options-grid,
   .dual-input-row,
+  .insurance-cascade-row,
   .points-ways-grid {
     grid-template-columns: 1fr;
   }

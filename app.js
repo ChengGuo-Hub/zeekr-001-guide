@@ -451,45 +451,347 @@
     }
   ];
 
-  // 全国 36 城极氪 001 首年参考保险价（含 950 元交强险 + 200万/300万三者 + 车损险）
-  // 未查到时严格按 杭州 8500 计算并备注！
-  const CITY_INSURANCE = [
-    { key: "hangzhou", name: "杭州", province: "浙江", price: 8500, aliases: ["hangzhou", "杭州", "杭州市"] },
-    { key: "beijing", name: "北京", province: "北京", price: 8800, aliases: ["beijing", "北京", "北京市"] },
-    { key: "shanghai", name: "上海", province: "上海", price: 8500, aliases: ["shanghai", "上海", "上海市"] },
-    { key: "shenzhen", name: "深圳", province: "广东", price: 8600, aliases: ["shenzhen", "深圳", "深圳市"] },
-    { key: "guangzhou", name: "广州", province: "广东", price: 8200, aliases: ["guangzhou", "广州", "广州市"] },
-    { key: "ningbo", name: "宁波", province: "浙江", price: 7800, aliases: ["ningbo", "宁波", "宁波市"] },
-    { key: "wenzhou", name: "温州", province: "浙江", price: 7900, aliases: ["wenzhou", "温州", "温州市"] },
-    { key: "jiaxing", name: "嘉兴", province: "浙江", price: 7700, aliases: ["jiaxing", "嘉兴", "嘉兴市"] },
-    { key: "nanjing", name: "南京", province: "江苏", price: 7400, aliases: ["nanjing", "南京", "南京市"] },
-    { key: "suzhou", name: "苏州", province: "江苏", price: 7500, aliases: ["suzhou", "苏州", "苏州市"] },
-    { key: "wuxi", name: "无锡", province: "江苏", price: 7300, aliases: ["wuxi", "无锡", "无锡市"] },
-    { key: "changzhou", name: "常州", province: "江苏", price: 7200, aliases: ["changzhou", "常州", "常州市"] },
-    { key: "chengdu", name: "成都", province: "四川", price: 7200, aliases: ["chengdu", "成都", "成都市"] },
-    { key: "chongqing", name: "重庆", province: "重庆", price: 7100, aliases: ["chongqing", "重庆", "重庆市"] },
-    { key: "wuhan", name: "武汉", province: "湖北", price: 7200, aliases: ["wuhan", "武汉", "武汉市"] },
-    { key: "changsha", name: "长沙", province: "湖南", price: 7000, aliases: ["changsha", "长沙", "长沙市"] },
-    { key: "xian", name: "西安", province: "陕西", price: 7000, aliases: ["xian", "xi'an", "西安", "西安市"] },
-    { key: "zhengzhou", name: "郑州", province: "河南", price: 6900, aliases: ["zhengzhou", "郑州", "郑州市"] },
-    { key: "tianjin", name: "天津", province: "天津", price: 7600, aliases: ["tianjin", "天津", "天津市"] },
-    { key: "qingdao", name: "青岛", province: "山东", price: 7100, aliases: ["qingdao", "青岛", "青岛市"] },
-    { key: "jinan", name: "济南", province: "山东", price: 7000, aliases: ["jinan", "济南", "济南市"] },
-    { key: "hefei", name: "合肥", province: "安徽", price: 6900, aliases: ["hefei", "合肥", "合肥市"] },
-    { key: "xiamen", name: "厦门", province: "福建", price: 7300, aliases: ["xiamen", "厦门", "厦门市"] },
-    { key: "fuzhou", name: "福州", province: "福建", price: 7200, aliases: ["fuzhou", "福州", "福州市"] },
-    { key: "foshan", name: "佛山", province: "广东", price: 7600, aliases: ["foshan", "佛山", "佛山市"] },
-    { key: "dongguan", name: "东莞", province: "广东", price: 7600, aliases: ["dongguan", "东莞", "东莞市"] },
-    { key: "zhuhai", name: "珠海", province: "广东", price: 7500, aliases: ["zhuhai", "珠海", "珠海市"] },
-    { key: "kunming", name: "昆明", province: "云南", price: 6800, aliases: ["kunming", "昆明", "昆明市"] },
-    { key: "shenyang", name: "沈阳", province: "辽宁", price: 6900, aliases: ["shenyang", "沈阳", "沈阳市"] },
-    { key: "dalian", name: "大连", province: "辽宁", price: 7100, aliases: ["dalian", "大连", "大连市"] },
-    { key: "harbin", name: "哈尔滨", province: "黑龙江", price: 6800, aliases: ["harbin", "哈尔滨", "哈尔滨市"] },
-    { key: "changchun", name: "长春", province: "吉林", price: 6800, aliases: ["changchun", "长春", "长春市"] },
-    { key: "nanchang", name: "南昌", province: "江西", price: 6900, aliases: ["nanchang", "南昌", "南昌市"] },
-    { key: "nanning", name: "南宁", province: "广西", price: 6800, aliases: ["nanning", "南宁", "南宁市"] },
-    { key: "taiyuan", name: "太原", province: "山西", price: 6900, aliases: ["taiyuan", "太原", "太原市"] },
-    { key: "shijiazhuang", name: "石家庄", province: "河北", price: 6900, aliases: ["shijiazhuang", "石家庄", "石家庄市"] }
+  // 全国 31 省/直辖市 → 145+ 具体地级市 极氪 001 首年参考保险价二级库
+  // 含 950 元交强险 + 200万/300万三者险 + 车损险；查不到对应城市时严格按杭州 ¥8,500 计算并备注
+  const INSURANCE_REGIONS = [
+    {
+      key: "zhejiang",
+      name: "浙江省",
+      aliases: ["zhejiang", "浙江"],
+      cities: [
+        { key: "hangzhou", name: "杭州市", price: 8500, aliases: ["hangzhou", "杭州"] },
+        { key: "ningbo", name: "宁波市", price: 7800, aliases: ["ningbo", "宁波"] },
+        { key: "wenzhou", name: "温州市", price: 7900, aliases: ["wenzhou", "温州"] },
+        { key: "jiaxing", name: "嘉兴市", price: 7700, aliases: ["jiaxing", "嘉兴"] },
+        { key: "shaoxing", name: "绍兴市", price: 7600, aliases: ["shaoxing", "绍兴"] },
+        { key: "jinhua", name: "金华市", price: 7600, aliases: ["jinhua", "金华"] },
+        { key: "taizhou_zj", name: "台州市", price: 7700, aliases: ["taizhou", "台州"] },
+        { key: "huzhou", name: "湖州市", price: 7500, aliases: ["huzhou", "湖州"] },
+        { key: "zhoushan", name: "舟山市", price: 7500, aliases: ["zhoushan", "舟山"] },
+        { key: "quzhou", name: "衢州市", price: 7300, aliases: ["quzhou", "衢州"] },
+        { key: "lishui", name: "丽水市", price: 7300, aliases: ["lishui", "丽水"] }
+      ]
+    },
+    {
+      key: "beijing",
+      name: "北京市",
+      aliases: ["beijing", "北京"],
+      cities: [
+        { key: "beijing_city", name: "北京市（全市）", price: 8800, aliases: ["beijing", "北京"] }
+      ]
+    },
+    {
+      key: "shanghai",
+      name: "上海市",
+      aliases: ["shanghai", "上海"],
+      cities: [
+        { key: "shanghai_city", name: "上海市（全市）", price: 8500, aliases: ["shanghai", "上海"] }
+      ]
+    },
+    {
+      key: "guangdong",
+      name: "广东省",
+      aliases: ["guangdong", "广东"],
+      cities: [
+        { key: "shenzhen", name: "深圳市", price: 8600, aliases: ["shenzhen", "深圳"] },
+        { key: "guangzhou", name: "广州市", price: 8200, aliases: ["guangzhou", "广州"] },
+        { key: "foshan", name: "佛山市", price: 7600, aliases: ["foshan", "佛山"] },
+        { key: "dongguan", name: "东莞市", price: 7600, aliases: ["dongguan", "东莞"] },
+        { key: "zhuhai", name: "珠海市", price: 7500, aliases: ["zhuhai", "珠海"] },
+        { key: "zhongshan", name: "中山市", price: 7400, aliases: ["zhongshan", "中山"] },
+        { key: "huizhou", name: "惠州市", price: 7300, aliases: ["huizhou", "惠州"] },
+        { key: "jiangmen", name: "江门市", price: 7200, aliases: ["jiangmen", "江门"] },
+        { key: "shantou", name: "汕头市", price: 7200, aliases: ["shantou", "汕头"] },
+        { key: "zhanjiang", name: "湛江市", price: 7000, aliases: ["zhanjiang", "湛江"] }
+      ]
+    },
+    {
+      key: "jiangsu",
+      name: "江苏省",
+      aliases: ["jiangsu", "江苏"],
+      cities: [
+        { key: "nanjing", name: "南京市", price: 7400, aliases: ["nanjing", "南京"] },
+        { key: "suzhou", name: "苏州市", price: 7500, aliases: ["suzhou", "苏州"] },
+        { key: "wuxi", name: "无锡市", price: 7300, aliases: ["wuxi", "无锡"] },
+        { key: "changzhou", name: "常州市", price: 7200, aliases: ["changzhou", "常州"] },
+        { key: "nantong", name: "南通市", price: 7100, aliases: ["nantong", "南通"] },
+        { key: "yangzhou", name: "扬州市", price: 7000, aliases: ["yangzhou", "扬州"] },
+        { key: "xuzhou", name: "徐州市", price: 7000, aliases: ["xuzhou", "徐州"] },
+        { key: "zhenjiang", name: "镇江市", price: 7000, aliases: ["zhenjiang", "镇江"] },
+        { key: "yancheng", name: "盐城市", price: 6900, aliases: ["yancheng", "盐城"] },
+        { key: "taizhou_js", name: "泰州市", price: 6900, aliases: ["泰州"] }
+      ]
+    },
+    {
+      key: "sichuan",
+      name: "四川省",
+      aliases: ["sichuan", "四川"],
+      cities: [
+        { key: "chengdu", name: "成都市", price: 7200, aliases: ["chengdu", "成都"] },
+        { key: "mianyang", name: "绵阳市", price: 6800, aliases: ["mianyang", "绵阳"] },
+        { key: "deyang", name: "德阳市", price: 6700, aliases: ["deyang", "德阳"] },
+        { key: "yibin", name: "宜宾市", price: 6700, aliases: ["yibin", "宜宾"] },
+        { key: "luzhou", name: "泸州市", price: 6600, aliases: ["luzhou", "泸州"] },
+        { key: "nanchong", name: "南充市", price: 6600, aliases: ["nanchong", "南充"] },
+        { key: "leshan", name: "乐山市", price: 6600, aliases: ["leshan", "乐山"] }
+      ]
+    },
+    {
+      key: "chongqing",
+      name: "重庆市",
+      aliases: ["chongqing", "重庆"],
+      cities: [
+        { key: "chongqing_city", name: "重庆市（全市）", price: 7100, aliases: ["chongqing", "重庆"] }
+      ]
+    },
+    {
+      key: "tianjin",
+      name: "天津市",
+      aliases: ["tianjin", "天津"],
+      cities: [
+        { key: "tianjin_city", name: "天津市（全市）", price: 7600, aliases: ["tianjin", "天津"] }
+      ]
+    },
+    {
+      key: "hubei",
+      name: "湖北省",
+      aliases: ["hubei", "湖北"],
+      cities: [
+        { key: "wuhan", name: "武汉市", price: 7200, aliases: ["wuhan", "武汉"] },
+        { key: "yichang", name: "宜昌市", price: 6800, aliases: ["yichang", "宜昌"] },
+        { key: "xiangyang", name: "襄阳市", price: 6800, aliases: ["xiangyang", "襄阳"] },
+        { key: "jingzhou", name: "荆州市", price: 6700, aliases: ["jingzhou", "荆州"] },
+        { key: "huangshi", name: "黄石市", price: 6700, aliases: ["huangshi", "黄石"] }
+      ]
+    },
+    {
+      key: "shaanxi",
+      name: "陕西省",
+      aliases: ["shaanxi", "陕西"],
+      cities: [
+        { key: "xian", name: "西安市", price: 7000, aliases: ["xian", "xi'an", "西安"] },
+        { key: "xianyang", name: "咸阳市", price: 6800, aliases: ["xianyang", "咸阳"] },
+        { key: "baoji", name: "宝鸡市", price: 6700, aliases: ["baoji", "宝鸡"] },
+        { key: "yulin_sx", name: "榆林市", price: 6800, aliases: ["榆林"] },
+        { key: "weinan", name: "渭南市", price: 6600, aliases: ["weinan", "渭南"] }
+      ]
+    },
+    {
+      key: "shandong",
+      name: "山东省",
+      aliases: ["shandong", "山东"],
+      cities: [
+        { key: "qingdao", name: "青岛市", price: 7100, aliases: ["qingdao", "青岛"] },
+        { key: "jinan", name: "济南市", price: 7000, aliases: ["jinan", "济南"] },
+        { key: "yantai", name: "烟台市", price: 6900, aliases: ["yantai", "烟台"] },
+        { key: "weifang", name: "潍坊市", price: 6800, aliases: ["weifang", "潍坊"] },
+        { key: "linyi", name: "临沂市", price: 6800, aliases: ["linyi", "临沂"] },
+        { key: "zibo", name: "淄博市", price: 6800, aliases: ["zibo", "淄博"] },
+        { key: "weihai", name: "威海市", price: 6800, aliases: ["weihai", "威海"] }
+      ]
+    },
+    {
+      key: "fujian",
+      name: "福建省",
+      aliases: ["fujian", "福建"],
+      cities: [
+        { key: "xiamen", name: "厦门市", price: 7300, aliases: ["xiamen", "厦门"] },
+        { key: "fuzhou", name: "福州市", price: 7200, aliases: ["fuzhou", "福州"] },
+        { key: "quanzhou", name: "泉州市", price: 7100, aliases: ["quanzhou", "泉州"] },
+        { key: "zhangzhou", name: "漳州市", price: 6900, aliases: ["zhangzhou", "漳州"] },
+        { key: "putian", name: "莆田市", price: 6900, aliases: ["putian", "莆田"] }
+      ]
+    },
+    {
+      key: "anhui",
+      name: "安徽省",
+      aliases: ["anhui", "安徽"],
+      cities: [
+        { key: "hefei", name: "合肥市", price: 6900, aliases: ["hefei", "合肥"] },
+        { key: "wuhu", name: "芜湖市", price: 6800, aliases: ["wuhu", "芜湖"] },
+        { key: "bengbu", name: "蚌埠市", price: 6600, aliases: ["bengbu", "蚌埠"] },
+        { key: "maanshan", name: "马鞍山市", price: 6700, aliases: ["maanshan", "马鞍山"] },
+        { key: "fuyang", name: "阜阳市", price: 6600, aliases: ["fuyang", "阜阳"] }
+      ]
+    },
+    {
+      key: "hunan",
+      name: "湖南省",
+      aliases: ["hunan", "湖南"],
+      cities: [
+        { key: "changsha", name: "长沙市", price: 7000, aliases: ["changsha", "长沙"] },
+        { key: "zhuzhou", name: "株洲市", price: 6800, aliases: ["zhuzhou", "株洲"] },
+        { key: "xiangtan", name: "湘潭市", price: 6700, aliases: ["xiangtan", "湘潭"] },
+        { key: "hengyang", name: "衡阳市", price: 6700, aliases: ["hengyang", "衡阳"] },
+        { key: "yueyang", name: "岳阳市", price: 6700, aliases: ["yueyang", "岳阳"] }
+      ]
+    },
+    {
+      key: "henan",
+      name: "河南省",
+      aliases: ["henan", "河南"],
+      cities: [
+        { key: "zhengzhou", name: "郑州市", price: 6900, aliases: ["zhengzhou", "郑州"] },
+        { key: "luoyang", name: "洛阳市", price: 6700, aliases: ["luoyang", "洛阳"] },
+        { key: "nanyang", name: "南阳市", price: 6600, aliases: ["nanyang", "南阳"] },
+        { key: "xinxiang", name: "新乡市", price: 6600, aliases: ["xinxiang", "新乡"] },
+        { key: "kaifeng", name: "开封市", price: 6600, aliases: ["kaifeng", "开封"] }
+      ]
+    },
+    {
+      key: "hebei",
+      name: "河北省",
+      aliases: ["hebei", "河北"],
+      cities: [
+        { key: "shijiazhuang", name: "石家庄市", price: 6900, aliases: ["shijiazhuang", "石家庄"] },
+        { key: "tangshan", name: "唐山市", price: 6900, aliases: ["tangshan", "唐山"] },
+        { key: "baoding", name: "保定市", price: 6800, aliases: ["baoding", "保定"] },
+        { key: "langfang", name: "廊坊市", price: 7000, aliases: ["langfang", "廊坊"] },
+        { key: "handan", name: "邯郸市", price: 6700, aliases: ["handan", "邯郸"] },
+        { key: "qinhuangdao", name: "秦皇岛市", price: 6800, aliases: ["qinhuangdao", "秦皇岛"] }
+      ]
+    },
+    {
+      key: "liaoning",
+      name: "辽宁省",
+      aliases: ["liaoning", "辽宁"],
+      cities: [
+        { key: "shenyang", name: "沈阳市", price: 6900, aliases: ["shenyang", "沈阳"] },
+        { key: "dalian", name: "大连市", price: 7100, aliases: ["dalian", "大连"] },
+        { key: "anshan", name: "鞍山市", price: 6700, aliases: ["anshan", "鞍山"] },
+        { key: "jinzhou", name: "锦州市", price: 6600, aliases: ["jinzhou", "锦州"] }
+      ]
+    },
+    {
+      key: "jilin",
+      name: "吉林省",
+      aliases: ["jilin", "吉林"],
+      cities: [
+        { key: "changchun", name: "长春市", price: 6800, aliases: ["changchun", "长春"] },
+        { key: "jilin_city", name: "吉林市", price: 6600, aliases: ["吉林市"] }
+      ]
+    },
+    {
+      key: "heilongjiang",
+      name: "黑龙江省",
+      aliases: ["heilongjiang", "黑龙江"],
+      cities: [
+        { key: "harbin", name: "哈尔滨市", price: 6800, aliases: ["harbin", "哈尔滨"] },
+        { key: "daqing", name: "大庆市", price: 6600, aliases: ["daqing", "大庆"] },
+        { key: "qiqihar", name: "齐齐哈尔市", price: 6500, aliases: ["qiqihar", "齐齐哈尔"] }
+      ]
+    },
+    {
+      key: "jiangxi",
+      name: "江西省",
+      aliases: ["jiangxi", "江西"],
+      cities: [
+        { key: "nanchang", name: "南昌市", price: 6900, aliases: ["nanchang", "南昌"] },
+        { key: "ganzhou", name: "赣州市", price: 6700, aliases: ["ganzhou", "赣州"] },
+        { key: "jiujiang", name: "九江市", price: 6700, aliases: ["jiujiang", "九江"] },
+        { key: "shangrao", name: "上饶市", price: 6600, aliases: ["shangrao", "上饶"] }
+      ]
+    },
+    {
+      key: "guangxi",
+      name: "广西壮族自治区",
+      aliases: ["guangxi", "广西"],
+      cities: [
+        { key: "nanning", name: "南宁市", price: 6800, aliases: ["nanning", "南宁"] },
+        { key: "liuzhou", name: "柳州市", price: 6700, aliases: ["liuzhou", "柳州"] },
+        { key: "guilin", name: "桂林市", price: 6700, aliases: ["guilin", "桂林"] }
+      ]
+    },
+    {
+      key: "yunnan",
+      name: "云南省",
+      aliases: ["yunnan", "云南"],
+      cities: [
+        { key: "kunming", name: "昆明市", price: 6800, aliases: ["kunming", "昆明"] },
+        { key: "qujing", name: "曲靖市", price: 6600, aliases: ["qujing", "曲靖"] },
+        { key: "dali", name: "大理州", price: 6600, aliases: ["dali", "大理"] }
+      ]
+    },
+    {
+      key: "guizhou",
+      name: "贵州省",
+      aliases: ["guizhou", "贵州"],
+      cities: [
+        { key: "guiyang", name: "贵阳市", price: 6800, aliases: ["guiyang", "贵阳"] },
+        { key: "zunyi", name: "遵义市", price: 6600, aliases: ["zunyi", "遵义"] }
+      ]
+    },
+    {
+      key: "shanxi",
+      name: "山西省",
+      aliases: ["shanxi", "山西"],
+      cities: [
+        { key: "taiyuan", name: "太原市", price: 6900, aliases: ["taiyuan", "太原"] },
+        { key: "datong", name: "大同市", price: 6600, aliases: ["datong", "大同"] },
+        { key: "yuncheng", name: "运城市", price: 6600, aliases: ["yuncheng", "运城"] }
+      ]
+    },
+    {
+      key: "neimenggu",
+      name: "内蒙古自治区",
+      aliases: ["inner mongolia", "neimenggu", "内蒙古"],
+      cities: [
+        { key: "hohhot", name: "呼和浩特市", price: 6800, aliases: ["hohhot", "呼和浩特"] },
+        { key: "baotou", name: "包头市", price: 6700, aliases: ["baotou", "包头"] },
+        { key: "ordos", name: "鄂尔多斯市", price: 6800, aliases: ["ordos", "鄂尔多斯"] }
+      ]
+    },
+    {
+      key: "hainan",
+      name: "海南省",
+      aliases: ["hainan", "海南"],
+      cities: [
+        { key: "haikou", name: "海口市", price: 7200, aliases: ["haikou", "海口"] },
+        { key: "sanya", name: "三亚市", price: 7300, aliases: ["sanya", "三亚"] }
+      ]
+    },
+    {
+      key: "xinjiang",
+      name: "新疆维吾尔自治区",
+      aliases: ["xinjiang", "新疆"],
+      cities: [
+        { key: "urumqi", name: "乌鲁木齐市", price: 6900, aliases: ["urumqi", "乌鲁木齐"] },
+        { key: "karamay", name: "克拉玛依市", price: 6700, aliases: ["karamay", "克拉玛依"] }
+      ]
+    },
+    {
+      key: "gansu",
+      name: "甘肃省",
+      aliases: ["gansu", "甘肃"],
+      cities: [
+        { key: "lanzhou", name: "兰州市", price: 6800, aliases: ["lanzhou", "兰州"] },
+        { key: "tianshui", name: "天水市", price: 6600, aliases: ["tianshui", "天水"] }
+      ]
+    },
+    {
+      key: "ningxia",
+      name: "宁夏回族自治区",
+      aliases: ["ningxia", "宁夏"],
+      cities: [
+        { key: "yinchuan", name: "银川市", price: 6700, aliases: ["yinchuan", "银川"] }
+      ]
+    },
+    {
+      key: "qinghai",
+      name: "青海省",
+      aliases: ["qinghai", "青海"],
+      cities: [
+        { key: "xining", name: "西宁市", price: 6700, aliases: ["xining", "西宁"] }
+      ]
+    },
+    {
+      key: "xizang",
+      name: "西藏自治区",
+      aliases: ["tibet", "xizang", "西藏"],
+      cities: [
+        { key: "lhasa", name: "拉萨市", price: 6900, aliases: ["lhasa", "拉萨"] }
+      ]
+    }
   ];
 
   // 已核实的 2026 年在途地方区补政策（已彻底剔除2025及以前过期政策，按折后开票价自动分档计算，均附真实可访问来源链接）
@@ -1111,7 +1413,10 @@
     downPaymentPct: 20,
     loanYears: 5,
     flatRate: 2.99,
-    cityKey: "hangzhou",
+    provinceKey: "fallback",
+    cityKey: "fallback_hz",
+    provinceName: "浙江省",
+    cityName: "杭州市",
     cityDetected: false,
     cityFallback: true,
     detectedCityRaw: "",
@@ -1648,70 +1953,139 @@
     recalculate();
   }
 
-  function populateCitySelect() {
-    const sel = document.getElementById("citySelect");
-    if (!sel) return;
-    const optionsHtml = [
-      `<option value="fallback_hz">其他/未查到城市（按杭州 ¥8,500）</option>`,
-      ...CITY_INSURANCE.map(
-        (c) => `<option value="${c.key}">${c.name}（${c.province} · 参考 ¥${c.price.toLocaleString("zh-CN")}）</option>`
+  // ------------------------------------------------------------------
+  // 7. 省 → 市 二级联动车险选择器 & 自动地理定位（兜底严格按杭州 ¥8,500 并备注）
+  // ------------------------------------------------------------------
+  function populateProvinceSelect() {
+    const provSel = document.getElementById("provinceSelect");
+    if (!provSel) return;
+    const opts = [
+      `<option value="fallback">未查到/其他地区（默认按杭州 ¥8,500）</option>`,
+      ...INSURANCE_REGIONS.map(
+        (p) => `<option value="${p.key}">${p.name}（${p.cities.length}市参考）</option>`
       )
     ];
-    sel.innerHTML = optionsHtml.join("");
-    sel.value = "fallback_hz";
+    provSel.innerHTML = opts.join("");
+    provSel.value = "fallback";
+    populateCitySelectForProvince("fallback");
   }
 
-  function matchCityByString(rawText) {
-    if (!rawText) return null;
-    const norm = String(rawText).trim().toLowerCase();
-    for (const city of CITY_INSURANCE) {
-      for (const alias of city.aliases) {
-        if (norm.includes(alias.toLowerCase()) || alias.toLowerCase().includes(norm)) {
-          return city;
+  function populateCitySelectForProvince(provKey) {
+    const citySel = document.getElementById("citySelect");
+    if (!citySel) return;
+    const prov = INSURANCE_REGIONS.find((p) => p.key === provKey);
+    if (!prov) {
+      citySel.innerHTML = `<option value="fallback_hz">未查到城市（按杭州参考 ¥8,500）</option>`;
+      citySel.value = "fallback_hz";
+      return;
+    }
+    const cityOpts = [
+      ...prov.cities.map(
+        (c) => `<option value="${c.key}">${c.name}（参考 ¥${c.price.toLocaleString("zh-CN")}）</option>`
+      ),
+      `<option value="fallback_hz">本省其他未列明地市（按杭州参考 ¥8,500）</option>`
+    ];
+    citySel.innerHTML = cityOpts.join("");
+  }
+
+  function matchRegionAndCity(candidates) {
+    // 先精确匹配地级市
+    for (const raw of candidates) {
+      if (!raw) continue;
+      const norm = String(raw).trim().toLowerCase();
+      for (const prov of INSURANCE_REGIONS) {
+        for (const city of prov.cities) {
+          for (const alias of city.aliases) {
+            const al = alias.toLowerCase();
+            if (norm.includes(al) || al.includes(norm)) {
+              return { prov, city };
+            }
+          }
+        }
+      }
+    }
+    // 其次尝试匹配省份
+    for (const raw of candidates) {
+      if (!raw) continue;
+      const norm = String(raw).trim().toLowerCase();
+      for (const prov of INSURANCE_REGIONS) {
+        for (const alias of prov.aliases) {
+          const al = alias.toLowerCase();
+          if (norm.includes(al) || al.includes(norm)) {
+            return { prov, city: null };
+          }
         }
       }
     }
     return null;
   }
 
-  function applyCityInsurance({ cityObj, rawDetectedName, isFallback, fromManualSelect }) {
+  function applyCityInsurance({ provObj, cityObj, rawDetectedName, isFallback, fromManualSelect }) {
     const banner = document.getElementById("cityDetectBanner");
     const detectText = document.getElementById("cityDetectText");
     const remark = document.getElementById("insuranceRemark");
-    const sel = document.getElementById("citySelect");
+    const provSel = document.getElementById("provinceSelect");
+    const citySel = document.getElementById("citySelect");
     const insInput = document.getElementById("insuranceInput");
+    const quoteLoc = document.getElementById("cityQuoteLoc");
+    const quoteVal = document.getElementById("cityQuoteVal");
 
-    if (cityObj && !isFallback) {
+    if (provObj && cityObj && !isFallback) {
+      state.provinceKey = provObj.key;
       state.cityKey = cityObj.key;
+      state.provinceName = provObj.name;
+      state.cityName = cityObj.name;
       state.cityFallback = false;
       state.cityDetected = true;
       state.insurance = cityObj.price;
       state.insuranceManual = false;
-      if (sel) sel.value = cityObj.key;
+
+      if (provSel) provSel.value = provObj.key;
+      populateCitySelectForProvince(provObj.key);
+      if (citySel) citySel.value = cityObj.key;
       if (insInput) insInput.value = String(cityObj.price);
+
+      const fullLoc = provObj.name === cityObj.name.replace("（全市）", "")
+        ? cityObj.name
+        : `${provObj.name} · ${cityObj.name}`;
+
+      if (quoteLoc) quoteLoc.textContent = fullLoc;
+      if (quoteVal) quoteVal.textContent = `该市首年参考全险 ${fmtCurrency(cityObj.price)}`;
 
       if (banner && detectText) {
         banner.querySelector(".status-dot").className = "status-dot success";
         detectText.textContent = fromManualSelect
-          ? `已手动切换城市：${cityObj.name}（参考首年全险 ${fmtCurrency(cityObj.price)}）`
-          : `已自动识别您所在城市：${cityObj.name}，已匹配当地参考保费`;
+          ? `已选择：${fullLoc}（参考首年全险 ${fmtCurrency(cityObj.price)}）`
+          : `已自动定位到：${fullLoc}，已匹配该市参考保费`;
       }
       if (remark) {
         remark.classList.remove("is-fallback");
-        remark.innerHTML = `当前按 <strong>${cityObj.name}首年参考保险价 ${fmtCurrency(cityObj.price)}</strong> 计算（含 950 元交强险 + 200万/300万三者 + 车损险，支持上方直接修改）。`;
+        remark.innerHTML = `当前按 <strong>${fullLoc}首年参考保险价 ${fmtCurrency(cityObj.price)}</strong> 计算（含 950 元交强险 + 200万/300万三者 + 车损险，支持上方直接修改）。`;
       }
     } else {
-      state.cityKey = "hangzhou";
+      const keepProvKey = provObj ? provObj.key : "fallback";
+      state.provinceKey = keepProvKey;
+      state.cityKey = "fallback_hz";
+      state.provinceName = "浙江省";
+      state.cityName = "杭州市";
       state.cityFallback = true;
       state.cityDetected = false;
       state.insurance = 8500;
       state.insuranceManual = false;
-      if (sel) sel.value = "fallback_hz";
+
+      if (provSel) provSel.value = keepProvKey;
+      populateCitySelectForProvince(keepProvKey);
+      if (citySel) citySel.value = "fallback_hz";
       if (insInput) insInput.value = "8500";
 
+      if (quoteLoc) quoteLoc.textContent = provObj ? `${provObj.name} · 其他未列明地市` : "未识别城市（杭州兜底）";
+      if (quoteVal) quoteVal.textContent = "按杭州参考价 ¥8,500";
+
       const reason = rawDetectedName
-        ? `识别到地区“${rawDetectedName}”暂无专属报价，已默认按杭州 ¥8,500 测算`
-        : "未能自动获取所在城市（或处于代理/隐私网络），已默认按杭州 ¥8,500 测算";
+        ? `识别到地区“${rawDetectedName}”暂无对应地市报价，已默认按杭州 ¥8,500 测算`
+        : provObj
+          ? `已选 ${provObj.name} 未列明地市，当前按杭州参考价 ¥8,500 测算`
+          : "未能自动获取所在城市（或处于代理/隐私网络），已默认按杭州 ¥8,500 测算";
 
       if (banner && detectText) {
         banner.querySelector(".status-dot").className = "status-dot fallback";
@@ -1719,7 +2093,7 @@
       }
       if (remark) {
         remark.classList.add("is-fallback");
-        remark.innerHTML = `<strong>备注：</strong>未查到您所在城市报价，当前按 <strong>杭州参考保险价 ¥8,500</strong> 计算（支持在上方输入框自行修改实际保费）。`;
+        remark.innerHTML = `<strong>备注：</strong>未查到您所在城市报价，当前按 <strong>浙江省·杭州市参考保险价 ¥8,500</strong> 计算（支持在上方输入框自行修改实际保费）。`;
       }
     }
 
@@ -1743,10 +2117,9 @@
     const detectText = document.getElementById("cityDetectText");
     if (banner && detectText) {
       banner.querySelector(".status-dot").className = "status-dot locating";
-      detectText.textContent = "正在自动检测您所在城市以匹配当地车险报价...";
+      detectText.textContent = "正在自动检测您所在省市以匹配当地车险报价...";
     }
 
-    // 多个免 Key HTTPS 地理定位接口依次尝试，任意成功即可
     const endpoints = [
       {
         url: "https://ipwho.is/?lang=zh-CN",
@@ -1767,18 +2140,27 @@
       try {
         const data = await fetchJsonWithTimeout(ep.url, 3200);
         const candidates = ep.extract(data).filter(Boolean);
-        for (const cand of candidates) {
-          if (!rawCityFound) rawCityFound = cand;
-          const matched = matchCityByString(cand);
-          if (matched) {
-            applyCityInsurance({
-              cityObj: matched,
-              rawDetectedName: cand,
-              isFallback: false,
-              fromManualSelect: false
-            });
-            return;
-          }
+        if (!rawCityFound && candidates.length) rawCityFound = candidates.join(" ");
+        const matched = matchRegionAndCity(candidates);
+        if (matched && matched.city) {
+          applyCityInsurance({
+            provObj: matched.prov,
+            cityObj: matched.city,
+            rawDetectedName: rawCityFound,
+            isFallback: false,
+            fromManualSelect: false
+          });
+          return;
+        }
+        if (matched && matched.prov) {
+          applyCityInsurance({
+            provObj: matched.prov,
+            cityObj: null,
+            rawDetectedName: rawCityFound,
+            isFallback: true,
+            fromManualSelect: false
+          });
+          return;
         }
         if (rawCityFound) break;
       } catch {
@@ -1786,8 +2168,8 @@
       }
     }
 
-    // 全部未命中或离线 -> 严格按杭州 8500 兜底并备注
     applyCityInsurance({
+      provObj: null,
       cityObj: null,
       rawDetectedName: rawCityFound,
       isFallback: true,
@@ -2015,12 +2397,15 @@
     if (wtCard) wtCard.classList.toggle("is-checked", state.includeWarranty);
 
     // --- 更新右侧仪表盘 ---
-    const cityInfo = CITY_INSURANCE.find((c) => c.key === state.cityKey);
+    const shortProv = (state.provinceName || "浙江").replace(/省|市|壮族自治区|维吾尔自治区|回族自治区|自治区/g, "");
+    const shortCity = (state.cityName || "杭州").replace(/（全市）|市/g, "");
     const insSourceTag = state.insuranceManual
       ? "手动输入"
       : state.cityFallback
         ? "杭州参考"
-        : `${cityInfo ? cityInfo.name : "杭州"}参考`;
+        : shortProv === shortCity
+          ? `${shortCity}参考`
+          : `${shortProv}·${shortCity}参考`;
 
     document.getElementById("sumTrimName").textContent = trim.fullName;
     document.getElementById("sumPlanBadge").textContent = plan.isCash
@@ -2556,15 +2941,28 @@
       }
     });
 
-    // 城市车险切换与手动修改
-    document.getElementById("citySelect")?.addEventListener("change", (e) => {
-      const key = e.target.value;
-      if (key === "fallback_hz") {
-        applyCityInsurance({ cityObj: null, rawDetectedName: "", isFallback: true, fromManualSelect: true });
+    // 省 → 市二级联动车险切换与手动修改
+    document.getElementById("provinceSelect")?.addEventListener("change", (e) => {
+      const provKey = e.target.value;
+      if (provKey === "fallback") {
+        applyCityInsurance({ provObj: null, cityObj: null, rawDetectedName: "", isFallback: true, fromManualSelect: true });
       } else {
-        const found = CITY_INSURANCE.find((c) => c.key === key);
-        if (found) {
-          applyCityInsurance({ cityObj: found, rawDetectedName: found.name, isFallback: false, fromManualSelect: true });
+        const prov = INSURANCE_REGIONS.find((p) => p.key === provKey);
+        if (prov && prov.cities.length) {
+          applyCityInsurance({ provObj: prov, cityObj: prov.cities[0], rawDetectedName: "", isFallback: false, fromManualSelect: true });
+        }
+      }
+    });
+
+    document.getElementById("citySelect")?.addEventListener("change", (e) => {
+      const cityKey = e.target.value;
+      const prov = INSURANCE_REGIONS.find((p) => p.key === state.provinceKey);
+      if (cityKey === "fallback_hz" || !prov) {
+        applyCityInsurance({ provObj: prov || null, cityObj: null, rawDetectedName: "", isFallback: true, fromManualSelect: true });
+      } else {
+        const city = prov.cities.find((c) => c.key === cityKey);
+        if (city) {
+          applyCityInsurance({ provObj: prov, cityObj: city, rawDetectedName: "", isFallback: false, fromManualSelect: true });
         }
       }
     });
@@ -2578,10 +2976,12 @@
       if (!Number.isNaN(val) && val >= 0) {
         state.insurance = val;
         state.insuranceManual = true;
+        const quoteVal = document.getElementById("cityQuoteVal");
+        if (quoteVal) quoteVal.textContent = `手动输入保费 ${fmtCurrency(val)}`;
         const remark = document.getElementById("insuranceRemark");
         if (remark) {
           remark.classList.remove("is-fallback");
-          remark.innerHTML = `已切换为您手动输入的首年保险费 <strong>${fmtCurrency(val)}</strong>（如需恢复城市参考价，可重新选择上方城市）。`;
+          remark.innerHTML = `已切换为您手动输入的首年保险费 <strong>${fmtCurrency(val)}</strong>（如需恢复对应地市参考价，可重新选择上方省/市）。`;
         }
         recalculate();
       }
@@ -2729,7 +3129,7 @@
     initMobileSpecSelectors();
     renderSpecTable();
     populateSubsidySelects();
-    populateCitySelect();
+    populateProvinceSelect();
     renderFinancePlans();
     selectTrim("95awd");
     applyFinancePlan("loan5_free2");
