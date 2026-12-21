@@ -2021,6 +2021,12 @@ input[type="range"] {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
+  align-items: end;
+}
+
+.insurance-cascade-row .field-group {
+  height: 100%;
+  justify-content: flex-end;
 }
 
 .city-quote-strip {
