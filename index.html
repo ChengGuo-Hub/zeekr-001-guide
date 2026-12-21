@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>极氪 001 购车全攻略｜2027款倒计时・配置对比・金融落地计算器・小红书提车秘籍</title>
+  <meta name="description" content="2027款极氪001购车全攻略：预售与正式上市双倒计时、95四驱/103后驱/103四驱/顶配/5周年纪念版深度配置对比、2026-2027购置税减半+城市车险定位+官方金融方案+6988终身延保计算器，以及小红书找销售要福利、极分返现、延保咸鱼攻略与高赞配件推荐。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部吸顶导航 -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="极氪001购车攻略首页">
+        <span class="brand-mark">ZEEKR</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-title">001 购车全攻略</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#countdown">倒计时</a>
+        <a href="#prices">车价预估</a>
+        <a href="#specs">配置详情</a>
+        <a href="#calculator">落地计算器</a>
+        <a href="#guides">提车攻略</a>
+        <a href="#accessories">小红书配件</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-ghost btn-sm" id="sharePageBtn" title="复制本页分享链接">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>分享攻略</span>
+        </button>
+        <a href="#calculator" class="btn-primary btn-sm">算落地价</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 顶部双倒计时 + Hero -->
+  <section class="hero-section" id="countdown">
+    <div class="hero-bg-grid" aria-hidden="true"></div>
+    <div class="container hero-container">
+      <div class="hero-top-meta">
+        <span class="live-pill">
+          <span class="live-dot"></span>
+          <span>2027款新款极氪 001 已官宣日程 · 全系 900V 兆瓦智充</span>
+        </span>
+        <span class="date-note">更新基准：2026年12月21日官方节奏</span>
+      </div>
+
+      <!-- 核心双倒计时面板 -->
+      <div class="countdown-grid" role="region" aria-label="购车关键节点倒计时">
+        <!-- 预售倒计时 -->
+        <div class="countdown-card countdown-presale">
+          <div class="cd-card-header">
+            <div>
+              <span class="cd-tag cd-tag-orange">PHASE 01 · 预售开启</span>
+              <h2 class="cd-title">2027款极氪 001 预售时间</h2>
+            </div>
+            <div class="cd-target-date">
+              <strong>2026.12.24</strong>
+              <span>展车同步到店</span>
+            </div>
+          </div>
+          <div class="cd-timer" id="presaleTimer" aria-live="polite">
+            <div class="cd-unit"><span class="cd-num" data-unit="days">--</span><span class="cd-label">天</span></div>
+            <span class="cd-colon">:</span>
+            <div class="cd-unit"><span class="cd-num" data-unit="hours">--</span><span class="cd-label">时</span></div>
+            <span class="cd-colon">:</span>
+            <div class="cd-unit"><span class="cd-num" data-unit="minutes">--</span><span class="cd-label">分</span></div>
+            <span class="cd-colon">:</span>
+            <div class="cd-unit"><span class="cd-num" data-unit="seconds">--</span><span class="cd-label">秒</span></div>
+          </div>
+          <div class="cd-status-bar">
+            <span id="presaleStatusText">官方已官宣 12月24日开启预售（默认按 10:00 计时，具体时刻以官微直播为准）</span>
+          </div>
+        </div>
+
+        <!-- 正式上市倒计时 -->
+        <div class="countdown-card countdown-launch">
+          <div class="cd-card-header">
+            <div>
+              <span class="cd-tag cd-tag-silver">PHASE 02 · 正式上市</span>
+              <h2 class="cd-title">2027款极氪 001 正式上市</h2>
+            </div>
+            <div class="cd-target-date">
+              <strong>2027.01.08</strong>
+              <span>上市即开启交付</span>
+            </div>
+          </div>
+          <div class="cd-timer" id="launchTimer" aria-live="polite">
+            <div class="cd-unit"><span class="cd-num" data-unit="days">--</span><span class="cd-label">天</span></div>
+            <span class="cd-colon">:</span>
+            <div class="cd-unit"><span class="cd-num" data-unit="hours">--</span><span class="cd-label">时</span></div>
+            <span class="cd-colon">:</span>
+            <div class="cd-unit"><span class="cd-num" data-unit="minutes">--</span><span class="cd-label">分</span></div>
+            <span class="cd-colon">:</span>
+            <div class="cd-unit"><span class="cd-num" data-unit="seconds">--</span><span class="cd-label">秒</span></div>
+          </div>
+          <div class="cd-status-bar">
+            <span id="launchStatusText">官方已官宣 2027年1月8日正式上市并同步交付（默认按 19:30 发布会计时）</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 视觉主舞台 -->
+      <div class="hero-stage">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">ZEEKR 001 BUYER'S PLAYBOOK</p>
+          <h1 class="hero-heading">全能猎装轿跑<br />一站式购车决策与落地攻略</h1>
+          <p class="hero-desc">
+            集齐 <strong>95四驱 / 103后驱 / 103四驱 / 顶配 Ultra+ / 5周年纪念版</strong> 全系配置解析、
+            <strong>2026-2027 新能源购置税减半精算</strong>、城市车险智能定位、极氪官网金融利率测算，以及小红书高赞提车省钱与配件实测清单。
+          </p>
+          <div class="hero-highlights">
+            <div class="hl-item">
+              <span class="hl-val">900V</span>
+              <span class="hl-key">全系兆瓦智充架构</span>
+            </div>
+            <div class="hl-item">
+              <span class="hl-val">5.5<small>min</small></span>
+              <span class="hl-key">10%-80% 最快补能</span>
+            </div>
+            <div class="hl-item">
+              <span class="hl-val">700<small>TOPS</small></span>
+              <span class="hl-key">Thor-U + 192线激光雷达</span>
+            </div>
+            <div class="hl-item">
+              <span class="hl-val">50%</span>
+              <span class="hl-key">购置税减半（封顶1.5万）</span>
+            </div>
+          </div>
+          <div class="hero-cta-row">
+            <a href="#calculator" class="btn-primary btn-lg">立即测算我的落地价</a>
+            <a href="#specs" class="btn-outline-light btn-lg">查看五款配置对比</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-img-frame" id="heroGallery">
+            <img id="heroMainImg" src="assets/zeekr26-5th-front.jpg" alt="2026款 极氪001 五周年纪念版 官方实拍原图" loading="eager" />
+            <button type="button" class="gallery-nav gallery-prev" id="galleryPrev" aria-label="上一张实拍图">‹</button>
+            <button type="button" class="gallery-nav gallery-next" id="galleryNext" aria-label="下一张实拍图">›</button>
+            <div class="hero-img-caption">
+              <span id="heroCaptionText">2026款 极氪 001 五周年纪念版 · 冰川银官方棚拍原图</span>
+              <span class="caption-badge" id="heroCaptionBadge">1 / 6 · 官方原图</span>
+            </div>
+          </div>
+          <div class="hero-thumbs" id="heroThumbs" role="tablist" aria-label="2026款极氪001实拍图集切换">
+            <!-- 由 app.js 渲染 6 张实拍缩略图 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 节点时间轴 -->
+      <div class="timeline-strip">
+        <div class="tl-node tl-done">
+          <span class="tl-dot"></span>
+          <div class="tl-info">
+            <strong>2026.04.10</strong>
+            <span>5周年纪念版限量上市（36.50万）</span>
+          </div>
+        </div>
+        <div class="tl-line"></div>
+        <div class="tl-node tl-active">
+          <span class="tl-dot"></span>
+          <div class="tl-info">
+            <strong>2026.12.24</strong>
+            <span>2027款预售开启 &amp; 展车到店</span>
+          </div>
+        </div>
+        <div class="tl-line"></div>
+        <div class="tl-node">
+          <span class="tl-dot"></span>
+          <div class="tl-info">
+            <strong>2027.01.08</strong>
+            <span>2027款正式上市即交付</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 车价与预估价板块 -->
+  <section class="section" id="prices">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">PRICING &amp; ESTIMATES</p>
+          <h2 class="section-title">全系车价参考：往年指导价 &amp; 2027款预估价</h2>
+        </div>
+        <div class="price-notice-pill">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span>2027款正式指导价尚未官宣，以下以 <strong>2026款官方指导价</strong> 为往年基准给出预估价（计算器内支持手动改为实价）</span>
+        </div>
+      </div>
+
+      <div class="trim-cards-grid" id="trimCardsGrid">
+        <!-- 由 app.js 动态渲染 5 款核心车型卡片 -->
+      </div>
+
+      <div class="info-strip-note">
+        <strong>补充动态：</strong>根据工信部最新申报信息，2027款极氪 001 后驱版另传将新增磷酸铁锂金砖电池入门规格（370kW 单电机），正式上市时入门门槛或有望下探至 <strong>25万级</strong>；5周年纪念版已于 2026年4月10日 以 <strong>36.50万元</strong> 限量发售，作为全系性能图腾一并纳入对比与测算。
+      </div>
+    </div>
+  </section>
+
+  <!-- 车辆配置详情对比板块 -->
+  <section class="section section-alt" id="specs">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">SPECIFICATION MATRIX</p>
+          <h2 class="section-title">五款车型配置详情对比</h2>
+          <p class="section-subtitle">覆盖 95四驱 Max、103后驱 Max、103四驱 Ultra、常规顶配 Ultra+ 及 5周年纪念版核心参数</p>
+        </div>
+        <div class="spec-controls">
+          <div class="filter-pills" id="specCategoryPills" role="tablist" aria-label="配置分类筛选">
+            <button type="button" class="pill active" data-cat="all">全部参数</button>
+            <button type="button" class="pill" data-cat="power">三电与性能</button>
+            <button type="button" class="pill" data-cat="chassis">底盘与智驾</button>
+            <button type="button" class="pill" data-cat="luxury">豪华与外观</button>
+          </div>
+          <label class="toggle-chip">
+            <input type="checkbox" id="diffOnlyToggle" />
+            <span>只看差异项</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="spec-table" id="specTable">
+            <thead>
+              <tr>
+                <th class="sticky-col">配置维度</th>
+                <th>
+                  <span class="th-badge">超快充四驱</span>
+                  <strong>95四驱 Max</strong>
+                  <small>预估 26.98万</small>
+                </th>
+                <th>
+                  <span class="th-badge">最长续航</span>
+                  <strong>103后驱 Max</strong>
+                  <small>预估 26.98万</small>
+                </th>
+                <th>
+                  <span class="th-badge th-badge-accent">均衡首选</span>
+                  <strong>103四驱 Ultra</strong>
+                  <small>预估 29.98万</small>
+                </th>
+                <th>
+                  <span class="th-badge">常规顶配</span>
+                  <strong>103四驱 Ultra+</strong>
+                  <small>预估 32.98万</small>
+                </th>
+                <th class="th-special">
+                  <span class="th-badge th-badge-gold">FR性能图腾</span>
+                  <strong>5周年纪念版</strong>
+                  <small>官方 36.50万</small>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="specTableBody">
+              <!-- 由 app.js 渲染 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 一句话选车决策卡片 -->
+      <div class="decision-grid">
+        <div class="decision-card">
+          <span class="decision-num">01</span>
+          <h3>95四驱 vs 103后驱（同价怎么选？）</h3>
+          <p><strong>95四驱 Max</strong> 赢在 925马力暴躁四驱 + 12C 7分钟极速补能，适合城市代步/家里或周边超充方便、看重操控的人；<strong>103后驱 Max</strong> 赢在 810km 全系最长续航与低电耗，适合高频跑高速长途的务实买家。</p>
+        </div>
+        <div class="decision-card">
+          <span class="decision-num">02</span>
+          <h3>Max vs Ultra（多花 3 万值不值？）</h3>
+          <p><strong>103四驱 Ultra</strong> 一步到位补齐「103度麒麟大电池 + 925马力四驱 + 闭式双腔空气悬架 + 魔毯悬架 + 21寸大轮毂」，是极氪 001 最经典、二手保值率也最均衡的“甜点版本”。</p>
+        </div>
+        <div class="decision-card">
+          <span class="decision-num">03</span>
+          <h3>Ultra+ vs 5周年纪念版（顶配怎么挑？）</h3>
+          <p>想要<strong>家用科技拉满</strong>（自动门+浩瀚星空顶+后排2K娱乐屏）选 <strong>Ultra+</strong>；追求<strong>极致操控与收藏辨识度</strong>（原厂 001 FR 同款 KW 绞牙避震 + 碳纤维套件 + Brembo 六活塞 + 冰川银撞顶）直接上 <strong>5周年纪念版</strong>。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 金融预算与落地价计算器 -->
+  <section class="section" id="calculator">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">FINANCIAL &amp; LANDING CALCULATOR</p>
+          <h2 class="section-title">极氪 001 选配与金融落地预算计算器</h2>
+          <p class="section-subtitle">
+            按 2026-2027 新能源购置税减半政策（封顶减免 1.5 万）、极氪官网金融费率与当地车险自动精算
+          </p>
+        </div>
+      </div>
+
+      <div class="calc-layout">
+        <!-- 左侧：交互配置表单 -->
+        <div class="calc-controls">
+          <!-- Step 1: 车型与裸车价 -->
+          <div class="calc-block">
+            <div class="calc-block-head">
+              <span class="step-badge">01</span>
+              <div>
+                <h3>选择车型版本与裸车价</h3>
+                <p>默认采用预估价，预售/上市出真价或有官方尾款立减时可直接修改</p>
+              </div>
+            </div>
+            <div class="trim-selector-row" id="calcTrimSelector">
+              <!-- 由 app.js 动态生成 -->
+            </div>
+            <div class="dual-input-row">
+              <div class="field-group">
+                <label for="customBasePrice">裸车指导价 / 开票基础价（元）</label>
+                <div class="input-with-unit">
+                  <span class="unit-prefix">¥</span>
+                  <input type="number" id="customBasePrice" min="150000" max="600000" step="100" />
+                </div>
+                <span class="field-hint" id="basePriceRefHint">往年官方指导价参考：¥269,800</span>
+              </div>
+              <div class="field-group">
+                <label for="cashDiscountInput">现金立减 / 置换补贴抵扣（元）</label>
+                <div class="input-with-unit">
+                  <span class="unit-prefix">-¥</span>
+                  <input type="number" id="cashDiscountInput" value="0" min="0" max="80000" step="500" />
+                </div>
+                <div class="mini-quick-btns">
+                  <button type="button" class="mini-btn" data-discount="0">无立减</button>
+                  <button type="button" class="mini-btn" data-discount="5000">-5千</button>
+                  <button type="button" class="mini-btn" data-discount="10000">-1万</button>
+                  <button type="button" class="mini-btn" data-discount="15000">-1.5万</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: 选装配置 -->
+          <div class="calc-block">
+            <div class="calc-block-head">
+              <span class="step-badge">02</span>
+              <div>
+                <h3>勾选个性化选装配置</h3>
+                <p>自动识别所选车型的原厂标配项；可勾选“限时免费车漆”模拟官方促销权益</p>
+              </div>
+            </div>
+            <div class="options-grid" id="optionsGrid">
+              <!-- 由 app.js 动态渲染 -->
+            </div>
+          </div>
+
+          <!-- Step 3: 极氪官网金融政策方案 -->
+          <div class="calc-block">
+            <div class="calc-block-head">
+              <span class="step-badge">03</span>
+              <div>
+                <h3>选择极氪官方金融方案与分期</h3>
+                <p>参考极氪官网及吉致金融主流政策，自动换算真实年化利率（IRR），告别费率文字游戏</p>
+              </div>
+            </div>
+            <div class="finance-plan-grid" id="financePlanGrid">
+              <!-- 由 app.js 动态渲染 -->
+            </div>
+
+            <div class="finance-sliders" id="financeDetailControls">
+              <div class="slider-block">
+                <div class="slider-header">
+                  <label for="downPaymentRange">首付比例</label>
+                  <div class="slider-val-group">
+                    <strong id="downPaymentPctDisplay">20%</strong>
+                    <span class="muted-sep">·</span>
+                    <span id="downPaymentAmtInline">¥53,960</span>
+                  </div>
+                </div>
+                <input type="range" id="downPaymentRange" min="15" max="80" step="1" value="20" />
+                <div class="quick-pct-row" id="downPaymentQuickBtns">
+                  <button type="button" class="mini-btn" data-pct="15">15%</button>
+                  <button type="button" class="mini-btn active" data-pct="20">20%</button>
+                  <button type="button" class="mini-btn" data-pct="30">30%</button>
+                  <button type="button" class="mini-btn" data-pct="40">40%</button>
+                  <button type="button" class="mini-btn" data-pct="50">50%</button>
+                </div>
+              </div>
+
+              <div class="dual-input-row">
+                <div class="field-group">
+                  <label>分期年份（期数）</label>
+                  <div class="year-pills" id="loanYearsSelector">
+                    <button type="button" class="year-pill" data-years="1">1年<small>12期</small></button>
+                    <button type="button" class="year-pill" data-years="2">2年<small>24期</small></button>
+                    <button type="button" class="year-pill active" data-years="3">3年<small>36期</small></button>
+                    <button type="button" class="year-pill" data-years="4">4年<small>48期</small></button>
+                    <button type="button" class="year-pill" data-years="5">5年<small>60期</small></button>
+                    <button type="button" class="year-pill" data-years="7">7年<small>84期</small></button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="annualRateInput">贷款年费率（%）<span class="irr-inline-tag" id="irrBadge">折合年化 0.00%</span></label>
+                  <div class="input-with-unit">
+                    <input type="number" id="annualRateInput" value="0" min="0" max="10" step="0.01" />
+                    <span class="unit-suffix">% / 年</span>
+                  </div>
+                  <span class="field-hint" id="financePolicyNote">极氪限时 3年0息方案，年费率 0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: 保险（城市自动定位 + 手动修改） & 购置税 & 6988终身延保 -->
+          <div class="calc-block">
+            <div class="calc-block-head">
+              <span class="step-badge">04</span>
+              <div>
+                <h3>首年车险（自动定位城市）、减半购置税与终身延保</h3>
+                <p>自动检测您所在城市的极氪 001 参考保费；查不到时默认按杭州 ¥8,500 计算并备注</p>
+              </div>
+            </div>
+
+            <!-- 车险城市定位卡片 -->
+            <div class="insurance-box">
+              <div class="insurance-top">
+                <div class="city-detect-status" id="cityDetectBanner">
+                  <span class="status-dot locating"></span>
+                  <span id="cityDetectText">正在识别您所在城市以匹配当地极氪 001 首年参考保费...</span>
+                </div>
+                <button type="button" class="btn-tiny" id="redetectCityBtn">重新定位</button>
+              </div>
+
+              <div class="dual-input-row">
+                <div class="field-group">
+                  <label for="citySelect">所在城市（含 36 城参考保费）</label>
+                  <select id="citySelect" class="styled-select">
+                    <!-- 由 app.js 填充 -->
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="insuranceInput">首年保险费（交强险+商业全险，支持手填）</label>
+                  <div class="input-with-unit">
+                    <span class="unit-prefix">¥</span>
+                    <input type="number" id="insuranceInput" value="8500" min="3000" max="25000" step="100" />
+                  </div>
+                </div>
+              </div>
+              <p class="insurance-remark" id="insuranceRemark">
+                当前默认按 <strong>杭州参考保险价 ¥8,500</strong> 计算（含 950 元交强险 + 200万/300万三者 + 车损险，支持上方直接修改）。
+              </p>
+            </div>
+
+            <!-- 购置税实时说明卡片 -->
+            <div class="tax-info-card" id="taxInfoCard">
+              <div class="tax-info-left">
+                <span class="tax-pill">2026–2027 新能源购置税减半</span>
+                <p id="taxFormulaText">开票价 ≤ 33.9万，按 <code>开票价 ÷ 1.13 × 5%</code> 征收，已享国家政策减免 <strong>¥11,938</strong></p>
+              </div>
+              <div class="tax-info-right">
+                <span class="tax-label">应缴购置税</span>
+                <strong id="taxAmountInline">¥11,938</strong>
+              </div>
+            </div>
+
+            <!-- 6988 终身延保开关 -->
+            <label class="warranty-toggle-card" for="warrantyCheckbox">
+              <div class="wt-left">
+                <div class="wt-title-row">
+                  <input type="checkbox" id="warrantyCheckbox" />
+                  <strong>计入官方终身延保（+¥6,988）</strong>
+                  <span class="wt-badge">热门可选</span>
+                </div>
+                <p>在原厂「6年/15万公里整车质保 + 首任三电终身质保」基础上，把整车核心件延长至终身保障。<a href="#guide-warranty" class="inline-link">看咸鱼返现与避坑攻略 ↓</a></p>
+              </div>
+              <div class="wt-price">+¥6,988</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- 右侧：Sticky 暗色仪表盘汇总 -->
+        <aside class="calc-summary-col">
+          <div class="summary-dashboard" id="summaryDashboard">
+            <div class="dash-header">
+              <div>
+                <span class="dash-eyebrow">LIVE BUDGET SUMMARY</span>
+                <h3 id="sumTrimName">95度四驱 Max 版</h3>
+              </div>
+              <span class="dash-plan-badge" id="sumPlanBadge">3年0息</span>
+            </div>
+
+            <!-- 核心高亮：提车落地价 -->
+            <div class="dash-hero-metric">
+              <div class="dhm-label-row">
+                <span class="dhm-label" id="sumLandingTitle">预估提车落地价</span>
+                <span class="dhm-subtag" id="sumLandingFormula">首付 + 减半购置税 + 保险</span>
+              </div>
+              <div class="dhm-value" id="sumLandingPrice">¥74,398</div>
+              <p class="dhm-note" id="sumLandingNote">
+                提车当天需准备的首期现金支出（不含后续月供；已按杭州参考保费 ¥8,500 测算）
+              </p>
+            </div>
+
+            <!-- 月供与贷款指标 -->
+            <div class="dash-metrics-pair">
+              <div class="dash-mini-card">
+                <span class="dmc-label" id="sumMonthlyLabel">分期月供（36期）</span>
+                <strong class="dmc-val accent" id="sumMonthlyPay">¥5,996</strong>
+                <small id="sumLoanSub">贷款本金 ¥215,840</small>
+              </div>
+              <div class="dash-mini-card">
+                <span class="dmc-label">分期总利息</span>
+                <strong class="dmc-val" id="sumTotalInterest">¥0</strong>
+                <small id="sumIrrSub">年费率 0% · 真实年化 0%</small>
+              </div>
+            </div>
+
+            <!-- 逐项明细清单 -->
+            <div class="dash-breakdown">
+              <div class="bd-row">
+                <span>车辆裸车价（含车体选装）</span>
+                <strong id="bdVehiclePrice">¥269,800</strong>
+              </div>
+              <div class="bd-row bd-sub" id="bdDiscountRow" hidden>
+                <span>已扣现金立减 / 置换抵扣</span>
+                <strong class="text-green" id="bdDiscount">-¥0</strong>
+              </div>
+              <div class="bd-row">
+                <span id="bdDownPayLabel">车辆首付（20%）</span>
+                <strong id="bdDownPay">¥53,960</strong>
+              </div>
+              <div class="bd-row">
+                <span>购置税（2026-2027 减半）</span>
+                <strong id="bdTax">¥11,938</strong>
+              </div>
+              <div class="bd-row">
+                <span id="bdInsLabel">首年保险（杭州参考）</span>
+                <strong id="bdInsurance">¥8,500</strong>
+              </div>
+              <div class="bd-row" id="bdWarrantyRow">
+                <span>官方终身延保</span>
+                <strong id="bdWarranty">未计入 (¥0)</strong>
+              </div>
+              <div class="bd-row" id="bdChargerRow" hidden>
+                <span>7kW 智能家充桩（不计购置税）</span>
+                <strong id="bdCharger">¥2,999</strong>
+              </div>
+              <div class="bd-divider"></div>
+              <div class="bd-row bd-total">
+                <div>
+                  <span>全周期购车总支出</span>
+                  <small>含全部车款 + 税险 + 利息 + 可选延保/家充桩</small>
+                </div>
+                <strong id="sumGrandTotal">¥290,238</strong>
+              </div>
+            </div>
+
+            <!-- 资金构成可视化条 -->
+            <div class="cost-bar-wrap">
+              <div class="cost-bar" id="costBar">
+                <span class="cb-seg cb-down" id="cbDown" style="width: 20%"></span>
+                <span class="cb-seg cb-loan" id="cbLoan" style="width: 70%"></span>
+                <span class="cb-seg cb-taxins" id="cbTaxIns" style="width: 8%"></span>
+                <span class="cb-seg cb-extra" id="cbExtra" style="width: 2%"></span>
+              </div>
+              <div class="cost-bar-legend">
+                <span><i class="dot dot-down"></i>首付</span>
+                <span><i class="dot dot-loan"></i>贷款本息</span>
+                <span><i class="dot dot-taxins"></i>税+险</span>
+                <span><i class="dot dot-extra"></i>延保/家充</span>
+              </div>
+            </div>
+
+            <div class="dash-actions">
+              <button type="button" class="btn-primary btn-block" id="copyBudgetBtn">
+                一键复制我的配置预算单
+              </button>
+              <p class="dash-disclaimer">注：具体金融审批额度、选装限时免费政策以极氪 App 锁单界面为准。</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 小红书提车攻略板块 -->
+  <section class="section section-alt" id="guides">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">XIAOHONGSHU OWNER PLAYBOOK</p>
+          <h2 class="section-title">小红书极氪 001 提车省钱与防坑实战攻略</h2>
+          <p class="section-subtitle">整理自小红书车友圈高频实操经验：找销售薅福利、极分返现套路、以及 6988 终身延保咸鱼返现全揭秘</p>
+        </div>
+        <div class="guide-tabs" role="tablist" aria-label="攻略板块切换">
+          <button type="button" class="guide-tab active" data-guide="all">全部展开</button>
+          <button type="button" class="guide-tab" data-guide="sales">找销售要福利</button>
+          <button type="button" class="guide-tab" data-guide="points">返积分与极分</button>
+          <button type="button" class="guide-tab" data-guide="warranty">6988延保与咸鱼攻略</button>
+        </div>
+      </div>
+
+      <!-- 攻略 1：找销售要福利 -->
+      <article class="guide-module" data-guide-panel="sales" id="guide-sales">
+        <div class="gm-head">
+          <span class="gm-num">GUIDE 01</span>
+          <div>
+            <h3>找销售要福利实战指南（极氪直营怎么谈最划算？）</h3>
+            <p>极氪全国统一 App 透明定价，车价本身难砍，核心羊毛全在 <strong>销售权限赠品 + 官方权益叠加 + 地方/置换补贴</strong>。</p>
+          </div>
+        </div>
+
+        <div class="gm-grid-2">
+          <div class="gm-card">
+            <h4>高成功率赠品清单（按容易程度排序）</h4>
+            <ul class="perk-list">
+              <li>
+                <span class="perk-tier tier-easy">必开口</span>
+                <div>
+                  <strong>基础车品礼包</strong>
+                  <p>全包围脚垫、后备箱垫、行车记录仪专用高速 U 盘、遮阳帘、挪车牌、极氪保温杯/定制雨伞。</p>
+                </div>
+              </li>
+              <li>
+                <span class="perk-tier tier-mid">多磨几句</span>
+                <div>
+                  <strong>高价值实用精品</strong>
+                  <p>原厂/品牌外放电枪、极氪户外露营车、折叠收纳箱、商城满减券、免费首次基础保养或漆面修补券。</p>
+                </div>
+              </li>
+              <li>
+                <span class="perk-tier tier-hard">月底冲量谈</span>
+                <div>
+                  <strong>保险/金融/展车隐藏福利</strong>
+                  <p>月末/季末冲交付业绩时，询问店内投保能否反赠极分/保养包，或叠加区域购车消费券（区补常有 2,000–6,000 元，需提前在对应区开票！）。</p>
+                </div>
+              </li>
+            </ul>
+            <div class="rule-callout">
+              <strong>铁律提醒：</strong>销售口头答应的所有赠品、返现或权益，<strong>必须白纸黑字写在订单备注或微信聊天明确确认</strong>，避免交付时换人对接或离职不认账！
+            </div>
+          </div>
+
+          <div class="gm-card">
+            <h4>实战沟通话术（点击直接复制给销售）</h4>
+            <div class="script-box">
+              <div class="script-top">
+                <span class="script-tag">话术 1 · 意向试探要赠品</span>
+                <button type="button" class="copy-script-btn" data-copy="我是诚心准备近期下定极氪001的，配置基本看好了。我看车友群提车除了基础交车礼，销售都有给配脚垫、后备箱垫、放电枪和U盘，你这边月底冲量能帮我申请哪些实用礼遇？合适我就在你这直接锁单。">复制话术</button>
+              </div>
+              <p>“我是诚心准备近期下定极氪001的，配置基本看好了。我看车友群提车除了基础交车礼，销售都有给配脚垫、后备箱垫、放电枪和U盘，你这边月底冲量能帮我申请哪些实用礼遇？合适我就在你这直接锁单。”</p>
+            </div>
+            <div class="script-box">
+              <div class="script-top">
+                <span class="script-tag">话术 2 · 核对开票地抢地方区补</span>
+                <button type="button" class="copy-script-btn" data-copy="请问咱们门店目前对应哪个区的购车消费券/区补？开票主体能不能配合开在有区补或置换补贴更高的门店，另外老带新推荐码我自己下定前填，麻烦帮我留好权益。">复制话术</button>
+              </div>
+              <p>“请问咱们门店目前对应哪个区的购车消费券/区补？开票主体能不能配合开在有区补或置换补贴更高的门店，另外老带新推荐码我自己下定前填，麻烦帮我留好权益。”</p>
+            </div>
+
+            <h4 class="mt-sm">提车当天 6 步验车自查清单（可勾选）</h4>
+            <div class="checklist-grid" id="deliveryChecklist">
+              <label><input type="checkbox" /> <span>核对 B 柱铭牌生产日期（超 3 个月留意库存车）</span></label>
+              <label><input type="checkbox" /> <span>室外 45° 逆光环检全车漆面、钣金接缝与玻璃日期</span></label>
+              <label><input type="checkbox" /> <span>测试无框自动门/电吸门、电动尾门与天幕调光</span></label>
+              <label><input type="checkbox" /> <span>测试空悬升降（Ultra及以上）、座椅按摩通风加热</span></label>
+              <label><input type="checkbox" /> <span>检查 4 条轮胎生产周期、轮毂划痕与车机 360 影像</span></label>
+              <label><input type="checkbox" /> <span>点清随车附件（三角牌/反光背心/充气泵/承诺赠品）</span></label>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 攻略 2：返积分与极分获取方式 -->
+      <article class="guide-module" data-guide-panel="points" id="guide-points">
+        <div class="gm-head">
+          <span class="gm-num">GUIDE 02</span>
+          <div>
+            <h3>老带新返积分 &amp; 极分（极氪积分）获取全攻略</h3>
+            <p>极分在极氪生态内≈真金白银（<strong>10 极分 = ¥1 元</strong>），可在极物商城买配件、极充站抵扣充电费、售后保养甚至极氪酒旅全额抵扣。</p>
+          </div>
+        </div>
+
+        <div class="gm-grid-2">
+          <div class="gm-card">
+            <h4>「老带新」推荐码与小红书“极分全返”揭秘</h4>
+            <ol class="step-list">
+              <li>
+                <strong>怎么触发？</strong>
+                <span>在你<strong>下大定前</strong>（切记不要先乱点下定！）通过老车主邀请链接或填写推荐码下单，提车生效后：新车主通常可获官方礼包/抵扣券，老车主会获得数千极分奖励。</span>
+              </li>
+              <li>
+                <strong>小红书“全返”是什么？</strong>
+                <span>很多老车主用不完积分，会在小红书发帖：“填我推荐码，我拿到积分后按 85–95 折折现（或全额返现红包/闲鱼拍下担保）给你”。</span>
+              </li>
+              <li>
+                <strong>⚠️ 三条防骗保命红线：</strong>
+                <span>① <strong>严防销售偷码！</strong>绝对不要把手机交给销售代操作登录下定，有不诚信销售会偷偷填自己或熟人的码；② 推荐码<strong>只能绑定一次</strong>极难更改；③ 尽量找熟人/认证车友群老车主，警惕小红书高价承诺“100%全返”的新号提完车拉黑跑路。</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="gm-card">
+            <h4>提车后 6 大官方极分日常获取途径</h4>
+            <div class="points-ways-grid">
+              <div class="pw-item">
+                <strong>01 · App 连续签到</strong>
+                <p>极氪 App 每日签到，连续满 30 天 / 100 天有额外大额极分阶梯奖励。</p>
+              </div>
+              <div class="pw-item">
+                <strong>02 · 发提车/改色精华帖</strong>
+                <p>在极氪 App 社区发布高质量提车作业、改装分享，被选为精华帖单篇可得数百至上千极分。</p>
+              </div>
+              <div class="pw-item">
+                <strong>03 · 官方话题与征文</strong>
+                <p>关注极氪社区月度摄影/露营/能耗挑战活动，中奖率高，是老车主主要“白嫖充电费”来源。</p>
+              </div>
+              <div class="pw-item">
+                <strong>04 · 极充站充电任务</strong>
+                <p>在极氪自营极充站/超充站充电并完成阶段任务或评价，可获极分/极值回馈。</p>
+              </div>
+              <div class="pw-item">
+                <strong>05 · 商城与售后消费返分</strong>
+                <p>在极物商城买车品、在极氪官方渠道续保、贴官方膜或买保养服务包均可累计极分。</p>
+              </div>
+              <div class="pw-item">
+                <strong>06 · 成为老车主邀请新人</strong>
+                <p>提车后你也可以发真实用车笔记，用自己的邀请码带朋友试驾/下定赚取官方邀请极分。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 攻略 3：6988 终身延保与咸鱼返现攻略 -->
+      <article class="guide-module" data-guide-panel="warranty" id="guide-warranty">
+        <div class="gm-head">
+          <span class="gm-num">GUIDE 03</span>
+          <div>
+            <h3>6988 终身延保值不值？咸鱼购买返现操作与防坑全解析</h3>
+            <p>先搞清底账：极氪 001 首任非营运车主自带<strong>「三电终身质保 + 6年/15万公里整车质保」</strong>；<strong>¥6,988 终身延保</strong>买的是 6 年之后的整车非三电核心件保障（空悬/激光雷达/自动门/车机等）。</p>
+          </div>
+        </div>
+
+        <div class="warranty-compare-grid">
+          <div class="wc-card wc-recommended">
+            <span class="wc-badge">推荐度 ★★★★★ · 最稳妥</span>
+            <h4>途径 1：找自己销售 / 极氪家售后经理谈业绩返现</h4>
+            <p><strong>不要直接在 App 里原价裸点下单！</strong>交付顾问和极氪家售后都有延保/保险销售 KPI。直接开口问：“我想买 6988 官方终身延保，听车友说走店里业绩能给返现或送极分/保养券，你这边能支持多少？”</p>
+            <div class="wc-meta">常规实省：约 ¥300–800（现金红包 / 等值极分 / 精品）｜风险极低，100%官方系统开单</div>
+          </div>
+
+          <div class="wc-card">
+            <span class="wc-badge">推荐度 ★★★★☆ · 口碑校验</span>
+            <h4>途径 2：本地车友群对接认证极氪家顾问</h4>
+            <p>在活跃的本地极氪车友群里问已买过延保的老车主，往往有口碑极好、专门冲延保销量的极氪家售后顾问，直接走官方门店系统绑定车架号，返佣透明、可开发票。</p>
+            <div class="wc-meta">常规实省：约 ¥400–900｜有真实门店与车友口碑背书</div>
+          </div>
+
+          <div class="wc-card wc-caution">
+            <span class="wc-badge wc-badge-warn">推荐度 ★★☆☆☆ · 水深慎入</span>
+            <h4>途径 3：闲鱼「延保代下单 / 返现」怎么操作的？</h4>
+            <p>闲鱼卖家主要有两类：一是<strong>极氪家内部员工/渠道</strong>挂咸鱼拉延保业绩分出提成；二是手握大额<strong>极分/内部券</strong>的黄牛按 8.5–9 折帮你商城代付变现（官方商城支持极分抵扣）。</p>
+            <div class="wc-meta">市场合理折扣约 8.5–9.2 折（返 ¥500–1,000）；低于 ¥5,000 几乎必是黑卡/诈骗！</div>
+          </div>
+        </div>
+
+        <!-- 咸鱼操作5步法 + 红色防坑警告 -->
+        <div class="gm-grid-2 mt-md">
+          <div class="gm-card">
+            <h4>如果一定要看闲鱼渠道，标准 5 步安全流程</h4>
+            <ol class="step-list compact">
+              <li><strong>搜关键词比价：</strong>闲鱼搜「极氪 延保 6988」「极氪家 延保返现」，优先筛选芝麻信用极好、历史评价真实带图、长期在售的极氪家售后账号。</li>
+              <li><strong>核验官方身份：</strong>要求对方出示极氪家工牌或企业微信名片，问清楚<strong>是极氪官方整车延保还是第三方商业延保</strong>（野鸡商业延保绝对不要买！）。</li>
+              <li><strong>坚持闲鱼担保交易：</strong>拒绝脱离闲鱼去微信/支付宝直接大额转账，也不要为了“极分代付”把自己的极氪 App 账号密码交给陌生人远程登录。</li>
+              <li><strong>唯一验真标准：</strong>下单后，在<strong>本人极氪 App → 爱车 → 车辆权益/质保服务</strong>中查看电子合同生效，并拨打极氪官方客服 <code>400-003-6036</code> 报车架号核实官方系统已录入。</li>
+              <li><strong>过犹豫期再确认收货：</strong>官方延保通常有约 15 天可退犹豫期，务必确认权益稳定、无风控撤单后，再在闲鱼点击确认收货并结算返现。</li>
+            </ol>
+          </div>
+
+          <div class="gm-card danger-card">
+            <h4>⚠️ 延保与返现 4 条生死避坑红线</h4>
+            <ul class="danger-list">
+              <li>
+                <strong>离谱低价（3000–4500元）= 99% 诈骗或黑卡盗刷：</strong>
+                <span>官方延保成本透明，正常返佣或极分折现也就省 500–1,000 元。用盗刷卡或黑灰产积分代付一旦被极氪风控稽核，官方有权直接作废延保，钱保两空。</span>
+              </li>
+              <li>
+                <strong>严防「第三方商业延保」偷梁换柱：</strong>
+                <span>某些线下店或闲鱼卖家卖的“6988 延保”其实是第三方小保险公司兜底，后期修空悬/传感器推诿扯皮，必须确认合同主体是极氪官方！</span>
+              </li>
+              <li>
+                <strong>绝不外泄极氪 App 账号与控车权限：</strong>
+                <span>智能电车 App 绑定了定位、蓝牙钥匙和远程控车权限，任何要求扫码登录你账号的“代下低价”都存在极大安全与隐私隐患。</span>
+              </li>
+              <li>
+                <strong>先算清自己打算开几年再决定买不买：</strong>
+                <span>如果你是 Ultra / Ultra+（带双腔空悬+自动门）且计划开 <strong>6–10 年</strong>，6988 买个长期兜底很有性价比；若计划 <strong>3–5 年换车</strong>，自带 6 年整车质保已足够覆盖，大可省下这 6988 元。</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 小红书高推荐度配件清单 -->
+  <section class="section" id="accessories">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">CURATED XIAOHONGSHU ACCESSORIES</p>
+          <h2 class="section-title">小红书高推荐度极氪 001 必备配件清单</h2>
+          <p class="section-subtitle">精选车友圈实测闭眼入好物 · <strong>点击任意配件实拍图即可直接跳转小红书查看车主原帖与测评</strong></p>
+        </div>
+        <div class="filter-pills" id="accCategoryPills" role="tablist" aria-label="配件分类筛选">
+          <button type="button" class="pill active" data-acc-cat="all">全部推荐 (8)</button>
+          <button type="button" class="pill" data-acc-cat="protect">实用防护</button>
+          <button type="button" class="pill" data-acc-cat="sun">防晒隔热</button>
+          <button type="button" class="pill" data-acc-cat="storage">收纳舒适</button>
+          <button type="button" class="pill" data-acc-cat="outdoor">露营拓展</button>
+        </div>
+      </div>
+
+      <div class="xhs-grid" id="accessoriesGrid">
+        <!-- 由 app.js 动态渲染 8 张小红书风格可点击图片卡片 -->
+      </div>
+
+      <div class="info-strip-note">
+        <strong>小红书老车主忠告：</strong>提车前先收藏清单、<strong>别一口气买齐一堆智商税装饰件</strong>！优先入手「TPE 脚垫 + 遮阳帘/隔热膜 + 中控膜/扶手箱收纳」三大刚需，开满两周再按真实痛点补齐；车内加装件尽量选卡扣/植绒/无痕安装，拒绝强力胶损伤原车翻毛皮内饰。
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <div class="brand footer-brand">
+          <span class="brand-mark">ZEEKR</span>
+          <span class="brand-sep">/</span>
+          <span class="brand-title">001 购车全攻略</span>
+        </div>
+        <p class="footer-note">
+          本页面数据综合整理自极氪官方公告（2026年12月21日官宣 2027款 12.24 预售 / 1.8 上市）、2026款焕新极氪 001 配置价目表、财政部/税务总局《2026-2027 新能源汽车购置税减半征收公告》及小红书车友圈公开实操经验。最终指导价、金融贴息与限时权益请以极氪官网与官方 App 锁单页面为准。
+        </p>
+      </div>
+      <div class="footer-right">
+        <a href="https://www.zeekrlife.com/" target="_blank" rel="noopener noreferrer" class="footer-link">极氪汽车官网 ↗</a>
+        <a href="https://www.xiaohongshu.com/search_result?keyword=%E6%9E%81%E6%B0%AA001%E6%8F%90%E8%BD%A6%E6%94%BB%E7%95%A5" target="_blank" rel="noopener noreferrer" class="footer-link">小红书极氪001攻略 ↗</a>
+        <a href="#top" class="footer-link">返回顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 移动端底部快捷预算悬浮条 -->
+  <div class="mobile-sticky-bar" id="mobileStickyBar" aria-hidden="true">
+    <div class="msb-info">
+      <span id="msbLabel">预估提车落地价</span>
+      <strong id="msbPrice">¥74,398</strong>
+    </div>
+    <a href="#calculator" class="btn-primary btn-sm">查看明细</a>
+  </div>
+
+  <!-- 全局 Toast 提示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
