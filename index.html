@@ -316,7 +316,7 @@
             </div>
             <div class="dual-input-row">
               <div class="field-group">
-                <label for="customBasePrice">裸车指导价 / 开票基础价（元）</label>
+                <label for="customBasePrice">裸车指导价 / 基础价（元）</label>
                 <div class="input-with-unit">
                   <span class="unit-prefix">¥</span>
                   <input type="number" id="customBasePrice" min="150000" max="600000" step="100" />
@@ -324,25 +324,179 @@
                 <span class="field-hint" id="basePriceRefHint">往年官方指导价参考：¥269,800</span>
               </div>
               <div class="field-group">
-                <label for="cashDiscountInput">现金立减 / 置换补贴抵扣（元）</label>
+                <label for="noThresholdInput">当前无门槛补贴（官方直减）<span class="policy-live-tag">默认 -¥20,200</span></label>
                 <div class="input-with-unit">
                   <span class="unit-prefix">-¥</span>
-                  <input type="number" id="cashDiscountInput" value="0" min="0" max="80000" step="500" />
+                  <input type="number" id="noThresholdInput" value="20200" min="0" max="100000" step="100" />
                 </div>
                 <div class="mini-quick-btns">
-                  <button type="button" class="mini-btn" data-discount="0">无立减</button>
-                  <button type="button" class="mini-btn" data-discount="5000">-5千</button>
-                  <button type="button" class="mini-btn" data-discount="10000">-1万</button>
-                  <button type="button" class="mini-btn" data-discount="15000">-1.5万</button>
+                  <label class="inline-switch-chip">
+                    <input type="checkbox" id="noThresholdToggle" checked />
+                    <span>计入无门槛减 20,200</span>
+                  </label>
+                  <button type="button" class="mini-btn" id="resetNoThresholdBtn">恢复 ¥20,200</button>
                 </div>
+                <span class="field-hint">当前无门槛直减 ¥20,200（直接降低开票价），后续正式上市按正式政策为准</span>
               </div>
             </div>
           </div>
 
-          <!-- Step 2: 选装配置 -->
+          <!-- Step 1.5 -> 补贴政策专区：区补 + 三选一（新购 / 置换 / 报废） -->
           <div class="calc-block">
             <div class="calc-block-head">
               <span class="step-badge">02</span>
+              <div>
+                <h3>地方区补 &amp; 国家/地方补贴政策（新购 / 置换 / 报废 三选一）</h3>
+                <p>区补可下拉选择或手填；新购、置换、报废三大政策严格互斥，仅展示并计入当前选中项</p>
+              </div>
+            </div>
+
+            <!-- 额外区补政策（类似保险的下拉+手填） -->
+            <div class="subsidy-panel">
+              <div class="sp-head">
+                <strong>A. 区域额外补贴（区补消费券）</strong>
+                <span class="sp-sub">如西安高新/经开/灞桥等区补参考 ¥6,000，支持下拉选择或直接修改</span>
+              </div>
+              <div class="dual-input-row">
+                <div class="field-group">
+                  <label for="districtSubsidySelect">选择区补地区（部分重点区域参考）</label>
+                  <select id="districtSubsidySelect" class="styled-select">
+                    <!-- 由 app.js 填充 -->
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="districtSubsidyInput">区补减免金额（元，支持手填）</label>
+                  <div class="input-with-unit">
+                    <span class="unit-prefix">-¥</span>
+                    <input type="number" id="districtSubsidyInput" value="0" min="0" max="30000" step="500" />
+                  </div>
+                </div>
+              </div>
+              <p class="subsidy-remark" id="districtSubsidyRemark">
+                当前未计入区补（¥0）。如购车开票地有额外区补消费券（例如西安部分区域最高参考 ¥6,000），可在上方直接选择或手填。
+              </p>
+            </div>
+
+            <!-- 三选一补贴：新购 / 置换 / 报废 -->
+            <div class="subsidy-panel subsidy-exclusive-panel">
+              <div class="sp-head">
+                <strong>B. 购车政策补贴（新购 / 置换 / 报废 仅三选一）</strong>
+                <span class="sp-sub">按 2026 政策规则：三者互斥，不可叠加</span>
+              </div>
+
+              <div class="exclusive-tabs" id="policySubsidyTabs" role="tablist" aria-label="购车补贴三选一">
+                <button type="button" class="exc-tab active" data-policy="none">
+                  <strong>暂不适用</strong>
+                  <small>¥0</small>
+                </button>
+                <button type="button" class="exc-tab" data-policy="newbuy">
+                  <strong>新购补贴</strong>
+                  <small>按地区查询</small>
+                </button>
+                <button type="button" class="exc-tab" data-policy="tradein">
+                  <strong>置换补贴</strong>
+                  <small>国补至高 ¥15,000</small>
+                </button>
+                <button type="button" class="exc-tab" data-policy="scrap">
+                  <strong>报废补贴</strong>
+                  <small>国补至高 ¥20,000</small>
+                </button>
+              </div>
+
+              <!-- 面板 0：无 -->
+              <div class="policy-pane" data-policy-pane="none">
+                <p class="policy-pane-tip">当前未选择新购、置换或报废补贴（补贴金额 ¥0）。如符合任意一项条件，点击上方对应标签即可展开测算。</p>
+              </div>
+
+              <!-- 面板 1：新购补贴（按地区下拉，无补贴地区明确注明） -->
+              <div class="policy-pane" data-policy-pane="newbuy" hidden>
+                <div class="dual-input-row">
+                  <div class="field-group">
+                    <label for="newBuyRegionSelect">选择购车地区（不同地区新购补贴不同）</label>
+                    <select id="newBuyRegionSelect" class="styled-select">
+                      <!-- 由 app.js 填充 -->
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="newBuySubsidyInput">新购补贴金额（元，支持手填）</label>
+                    <div class="input-with-unit">
+                      <span class="unit-prefix">-¥</span>
+                      <input type="number" id="newBuySubsidyInput" value="0" min="0" max="30000" step="500" />
+                    </div>
+                  </div>
+                </div>
+                <p class="subsidy-remark" id="newBuyRemark">
+                  请选择购车所在地区查看当地新购补贴；无新购补贴的地区会在下拉菜单中明确标注“该地区无新购补贴”。
+                </p>
+              </div>
+
+              <!-- 面板 2：置换补贴（国补至高 15000 + 旧车残值输入） -->
+              <div class="policy-pane" data-policy-pane="tradein" hidden>
+                <div class="dual-input-row">
+                  <div class="field-group">
+                    <label for="tradeInSubsidyInput">国家置换更新补贴（2026标准：车价8%，最高 ¥15,000）</label>
+                    <div class="input-with-unit">
+                      <span class="unit-prefix">-¥</span>
+                      <input type="number" id="tradeInSubsidyInput" value="15000" min="0" max="30000" step="500" />
+                    </div>
+                    <span class="field-hint" id="tradeInAutoHint">当前开票价 × 8% 已达 2026 国补封顶 ¥15,000</span>
+                  </div>
+                  <div class="field-group">
+                    <label for="oldCarValueInput">旧车残值 / 卖车回血金额（元）</label>
+                    <div class="input-with-unit">
+                      <span class="unit-prefix">-¥</span>
+                      <input type="number" id="oldCarValueInput" value="0" min="0" max="500000" step="1000" />
+                    </div>
+                    <div class="mini-quick-btns">
+                      <button type="button" class="mini-btn" data-oldcar="0">¥0</button>
+                      <button type="button" class="mini-btn" data-oldcar="30000">3万</button>
+                      <button type="button" class="mini-btn" data-oldcar="50000">5万</button>
+                      <button type="button" class="mini-btn" data-oldcar="80000">8万</button>
+                      <button type="button" class="mini-btn" data-oldcar="100000">10万</button>
+                    </div>
+                  </div>
+                </div>
+                <p class="subsidy-remark">
+                  <strong>2026 置换国补说明：</strong>转让本人名下（2025年1月8日前登记）旧车并购新能源车，按新车开票价 8% 补贴，上限 <strong>¥15,000</strong>；下方预算汇总会同步扣除置换国补与您输入的旧车残值。
+                </p>
+              </div>
+
+              <!-- 面板 3：报废补贴（国补至高 20000 + 可选报废回收残值） -->
+              <div class="policy-pane" data-policy-pane="scrap" hidden>
+                <div class="dual-input-row">
+                  <div class="field-group">
+                    <label for="scrapSubsidyInput">国家报废更新补贴（2026标准：车价12%，最高 ¥20,000）</label>
+                    <div class="input-with-unit">
+                      <span class="unit-prefix">-¥</span>
+                      <input type="number" id="scrapSubsidyInput" value="20000" min="0" max="30000" step="500" />
+                    </div>
+                    <span class="field-hint" id="scrapAutoHint">当前开票价 × 12% 已达 2026 国补封顶 ¥20,000</span>
+                  </div>
+                  <div class="field-group">
+                    <label for="scrapSalvageInput">旧车报废回收残值（选填，通常约 2,000–4,000 元）</label>
+                    <div class="input-with-unit">
+                      <span class="unit-prefix">-¥</span>
+                      <input type="number" id="scrapSalvageInput" value="0" min="0" max="30000" step="500" />
+                    </div>
+                    <div class="mini-quick-btns">
+                      <button type="button" class="mini-btn" data-salvage="0">¥0</button>
+                      <button type="button" class="mini-btn" data-salvage="2000">2千</button>
+                      <button type="button" class="mini-btn" data-salvage="3000">3千</button>
+                      <button type="button" class="mini-btn" data-salvage="4000">4千</button>
+                    </div>
+                  </div>
+                </div>
+                <p class="subsidy-remark">
+                  <strong>2026 报废国补说明：</strong>按规定报废本人名下符合年限要求的旧车并购买新能源车，按新车开票价 12% 补贴，最高 <strong>¥20,000</strong>（与置换/新购补贴互斥）。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: 选装配置 -->
+          <div class="calc-block">
+            <div class="calc-block-head">
+              <span class="step-badge">03</span>
               <div>
                 <h3>勾选个性化选装配置</h3>
                 <p>自动识别所选车型的原厂标配项；可勾选“限时免费车漆”模拟官方促销权益</p>
@@ -353,10 +507,10 @@
             </div>
           </div>
 
-          <!-- Step 3: 极氪官网金融政策方案 -->
+          <!-- Step 4: 极氪官网金融政策方案 -->
           <div class="calc-block">
             <div class="calc-block-head">
-              <span class="step-badge">03</span>
+              <span class="step-badge">04</span>
               <div>
                 <h3>选择极氪官方金融方案与分期</h3>
                 <p>参考极氪官网及吉致金融主流政策，自动换算真实年化利率（IRR），告别费率文字游戏</p>
@@ -410,10 +564,10 @@
             </div>
           </div>
 
-          <!-- Step 4: 保险（城市自动定位 + 手动修改） & 购置税 & 6988终身延保 -->
+          <!-- Step 5: 保险（城市自动定位 + 手动修改） & 购置税 & 6988终身延保 -->
           <div class="calc-block">
             <div class="calc-block-head">
-              <span class="step-badge">04</span>
+              <span class="step-badge">05</span>
               <div>
                 <h3>首年车险（自动定位城市）、减半购置税与终身延保</h3>
                 <p>自动检测您所在城市的极氪 001 参考保费；查不到时默认按杭州 ¥8,500 计算并备注</p>
@@ -494,18 +648,22 @@
                 <span class="dhm-label" id="sumLandingTitle">预估提车落地价</span>
                 <span class="dhm-subtag" id="sumLandingFormula">首付 + 减半购置税 + 保险</span>
               </div>
-              <div class="dhm-value" id="sumLandingPrice">¥74,398</div>
+              <div class="dhm-value" id="sumLandingPrice">¥70,358</div>
               <p class="dhm-note" id="sumLandingNote">
-                提车当天需准备的首期现金支出（不含后续月供；已按杭州参考保费 ¥8,500 测算）
+                提车当天需准备的首期现金支出（已直减无门槛补贴 ¥20,200，不含后续月供）
               </p>
+              <div class="dhm-net-strip" id="sumNetLandingStrip" hidden>
+                <span id="sumNetLandingLabel">扣除区补 / 国补 / 旧车残值后净支出</span>
+                <strong id="sumNetLandingValue">¥55,358</strong>
+              </div>
             </div>
 
             <!-- 月供与贷款指标 -->
             <div class="dash-metrics-pair">
               <div class="dash-mini-card">
                 <span class="dmc-label" id="sumMonthlyLabel">分期月供（36期）</span>
-                <strong class="dmc-val accent" id="sumMonthlyPay">¥5,996</strong>
-                <small id="sumLoanSub">贷款本金 ¥215,840</small>
+                <strong class="dmc-val accent" id="sumMonthlyPay">¥5,547</strong>
+                <small id="sumLoanSub">贷款本金 ¥199,680</small>
               </div>
               <div class="dash-mini-card">
                 <span class="dmc-label">分期总利息</span>
@@ -517,20 +675,24 @@
             <!-- 逐项明细清单 -->
             <div class="dash-breakdown">
               <div class="bd-row">
-                <span>车辆裸车价（含车体选装）</span>
+                <span>车辆指导价（含车体选装）</span>
                 <strong id="bdVehiclePrice">¥269,800</strong>
               </div>
-              <div class="bd-row bd-sub" id="bdDiscountRow" hidden>
-                <span>已扣现金立减 / 置换抵扣</span>
-                <strong class="text-green" id="bdDiscount">-¥0</strong>
+              <div class="bd-row bd-sub" id="bdNoThresholdRow">
+                <span>当前无门槛补贴（直减开票价）</span>
+                <strong class="text-green" id="bdNoThreshold">-¥20,200</strong>
+              </div>
+              <div class="bd-row">
+                <span>折后开票车价</span>
+                <strong id="bdInvoicePrice">¥249,600</strong>
               </div>
               <div class="bd-row">
                 <span id="bdDownPayLabel">车辆首付（20%）</span>
-                <strong id="bdDownPay">¥53,960</strong>
+                <strong id="bdDownPay">¥49,920</strong>
               </div>
               <div class="bd-row">
                 <span>购置税（2026-2027 减半）</span>
-                <strong id="bdTax">¥11,938</strong>
+                <strong id="bdTax">¥11,044</strong>
               </div>
               <div class="bd-row">
                 <span id="bdInsLabel">首年保险（杭州参考）</span>
@@ -544,13 +706,25 @@
                 <span>7kW 智能家充桩（不计购置税）</span>
                 <strong id="bdCharger">¥2,999</strong>
               </div>
+              <div class="bd-row bd-sub" id="bdDistrictRow" hidden>
+                <span id="bdDistrictLabel">地方区补减免</span>
+                <strong class="text-green" id="bdDistrict">-¥0</strong>
+              </div>
+              <div class="bd-row bd-sub" id="bdPolicyRow" hidden>
+                <span id="bdPolicyLabel">政策补贴（三选一）</span>
+                <strong class="text-green" id="bdPolicy">-¥0</strong>
+              </div>
+              <div class="bd-row bd-sub" id="bdOldCarRow" hidden>
+                <span id="bdOldCarLabel">旧车残值回血</span>
+                <strong class="text-green" id="bdOldCar">-¥0</strong>
+              </div>
               <div class="bd-divider"></div>
               <div class="bd-row bd-total">
                 <div>
-                  <span>全周期购车总支出</span>
-                  <small>含全部车款 + 税险 + 利息 + 可选延保/家充桩</small>
+                  <span id="sumGrandTotalLabel">全周期净购车总支出</span>
+                  <small id="sumGrandTotalSub">已扣无门槛/区补/政策补贴与旧车残值，含税险与利息</small>
                 </div>
-                <strong id="sumGrandTotal">¥290,238</strong>
+                <strong id="sumGrandTotal">¥269,144</strong>
               </div>
             </div>
 

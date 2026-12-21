@@ -534,6 +534,50 @@
     { key: "shijiazhuang", name: "石家庄", province: "河北", price: 6900, aliases: ["shijiazhuang", "石家庄", "石家庄市"] }
   ];
 
+  // 地方区补参考配置（国内部分区域额外区级购车消费券/补贴，如西安6000）
+  const DISTRICT_SUBSIDIES = [
+    { key: "none", label: "暂不计入 / 当地无额外区补（¥0）", amount: 0, note: "当前未计入区补（¥0）。如购车开票地有额外区补消费券（例如西安部分区域参考 ¥6,000），可在上方直接选择或手填。" },
+    { key: "xian_6000", label: "西安（高新/经开/灞桥等区补参考 · -¥6,000）", amount: 6000, note: "西安部分辖区阶段性汽车消费券/区补最高档参考 ¥6,000（需在指定纳税车企开票，具体以 i西安/区商务局当期名额为准，支持手改）。" },
+    { key: "shenzhen_5000", label: "深圳（南山/宝安/龙华区补参考 · -¥5,000）", amount: 5000, note: "深圳部分区节点购车消费补贴参考 ¥5,000（通常分档发放、先到先得，支持按实际档位手改）。" },
+    { key: "hangzhou_4000", label: "杭州（滨江/余杭/萧山区补参考 · -¥4,000）", amount: 4000, note: "杭州部分辖区新能源购车消费券/区补参考 ¥4,000（通过亲橙发/云闪付申领，支持手改）。" },
+    { key: "chengdu_4000", label: "成都（双流/龙泉驿区补参考 · -¥4,000）", amount: 4000, note: "成都多区汽车消费券 25万+ 档位参考 ¥4,000（完成上牌后申领，支持手改）。" },
+    { key: "wuhan_4000", label: "武汉（光谷/车谷区补参考 · -¥4,000）", amount: 4000, note: "武汉东湖高新/经开区汽车促销区补参考 ¥4,000（支持手改）。" },
+    { key: "guangzhou_4000", label: "广州（黄埔/番禺区补参考 · -¥4,000）", amount: 4000, note: "广州部分区域汽车促消费补贴参考 ¥4,000（支持手改）。" },
+    { key: "shanghai_3000", label: "上海（嘉定/松江区补参考 · -¥3,000）", amount: 3000, note: "上海部分郊区购车消费补贴/大礼包参考 ¥3,000（支持手改）。" },
+    { key: "beijing_3000", label: "北京（朝阳/大兴/亦庄区补参考 · -¥3,000）", amount: 3000, note: "北京部分区阶段性消费券参考 ¥3,000（支持手改）。" },
+    { key: "nanjing_3000", label: "南京（江宁/浦口区补参考 · -¥3,000）", amount: 3000, note: "南京汽车产业集聚区购车区补参考 ¥3,000（支持手改）。" },
+    { key: "suzhou_3000", label: "苏州（工业园区/姑苏区补参考 · -¥3,000）", amount: 3000, note: "苏州部分辖区购车消费券参考 ¥3,000（支持手改）。" },
+    { key: "hefei_3000", label: "合肥（包河/蜀山区补参考 · -¥3,000）", amount: 3000, note: "合肥新能源促消费区补参考 ¥3,000（支持手改）。" },
+    { key: "ningbo_3000", label: "宁波（鄞州/海曙区补参考 · -¥3,000）", amount: 3000, note: "宁波部分辖区汽车消费券参考 ¥3,000（支持手改）。" },
+    { key: "chongqing_3000", label: "重庆（两江新区等区补参考 · -¥3,000）", amount: 3000, note: "重庆部分辖区消费补贴参考 ¥3,000（支持手改）。" }
+  ];
+
+  // 各地区新购补贴参考表（无新购补贴地区在下拉菜单明确标注「该地区无新购补贴」）
+  const NEW_BUY_REGIONS = [
+    { key: "xian", name: "西安市", hasSubsidy: true, rate: 0.02, cap: 10000, fixed: null, label: "西安市 — 新能源市级新购补贴（开票价 2%，约 ¥5,000）", note: "西安市新能源新购补贴按发票价 2% 计发（最高 ¥10,000），已按当前开票价自动测算，支持手动修改。" },
+    { key: "shenzhen", name: "深圳市", hasSubsidy: true, fixed: 4000, label: "深圳市 — 新能源新购补贴参考（-¥4,000）", note: "深圳市阶段性新能源新购消费补贴参考 ¥4,000（25万+ 档位，以深圳商务当期公告为准，支持手改）。" },
+    { key: "chengdu", name: "成都市", hasSubsidy: true, fixed: 4000, label: "成都市 — 新能源新购补贴参考（-¥4,000）", note: "成都市新能源新购汽车消费奖励参考 ¥4,000（25万+ 档位，支持手改）。" },
+    { key: "hangzhou", name: "杭州市", hasSubsidy: true, fixed: 3000, label: "杭州市 — 新能源新购补贴参考（-¥3,000）", note: "杭州市新能源新购消费券参考 ¥3,000（20万+ 档位，支持手改）。" },
+    { key: "guangzhou", name: "广州市", hasSubsidy: true, fixed: 3000, label: "广州市 — 新能源新购补贴参考（-¥3,000）", note: "广州市新能源新购补贴参考 ¥3,000（支持手改）。" },
+    { key: "wuhan", name: "武汉市", hasSubsidy: true, fixed: 3000, label: "武汉市 — 新能源新购补贴参考（-¥3,000）", note: "武汉市新能源新购消费券参考 ¥3,000（支持手改）。" },
+    { key: "nanjing", name: "南京市", hasSubsidy: true, fixed: 3000, label: "南京市 — 新能源新购补贴参考（-¥3,000）", note: "南京市新能源新购补贴参考 ¥3,000（支持手改）。" },
+    { key: "hefei", name: "合肥市", hasSubsidy: true, fixed: 3000, label: "合肥市 — 新能源新购补贴参考（-¥3,000）", note: "合肥市新能源新购消费补贴参考 ¥3,000（支持手改）。" },
+    { key: "ningbo", name: "宁波市", hasSubsidy: true, fixed: 3000, label: "宁波市 — 新能源新购补贴参考（-¥3,000）", note: "宁波市新能源新购补贴参考 ¥3,000（支持手改）。" },
+    { key: "xiamen", name: "厦门市", hasSubsidy: true, fixed: 3000, label: "厦门市 — 新能源新购补贴参考（-¥3,000）", note: "厦门市新能源新购补贴参考 ¥3,000（支持手改）。" },
+    { key: "beijing", name: "北京市", hasSubsidy: false, fixed: 0, label: "北京市 — 该地区无新购补贴（¥0）", note: "北京市当前以报废/置换以旧换新政策为主，常规无市级普惠新购补贴（若恰逢某区临时发券可手动填写金额）。" },
+    { key: "shanghai", name: "上海市", hasSubsidy: false, fixed: 0, label: "上海市 — 该地区无新购补贴（¥0）", note: "上海市当前以免费绿牌及置换/报废国补为主，无普惠现金新购补贴（可留意郊区消费券或手动输入）。" },
+    { key: "suzhou", name: "苏州市", hasSubsidy: false, fixed: 0, label: "苏州市 — 该地区无新购补贴（¥0）", note: "苏州市当前重点执行国补以旧换新，暂未设统一市级新购现金补贴（支持手填临时活动金额）。" },
+    { key: "chongqing", name: "重庆市", hasSubsidy: false, fixed: 0, label: "重庆市 — 该地区无新购补贴（¥0）", note: "重庆市当前以置换/报废补贴为主，该地区无统一市级新购补贴（支持手填）。" },
+    { key: "tianjin", name: "天津市", hasSubsidy: false, fixed: 0, label: "天津市 — 该地区无新购补贴（¥0）", note: "天津市当前以以旧换新为主，该地区无统一新购补贴（支持手填）。" },
+    { key: "changsha", name: "长沙市", hasSubsidy: false, fixed: 0, label: "长沙市 — 该地区无新购补贴（¥0）", note: "长沙市当前该地区无统一新购补贴，如遇车展临时补贴可手动输入。" },
+    { key: "zhengzhou", name: "郑州市", hasSubsidy: false, fixed: 0, label: "郑州市 — 该地区无新购补贴（¥0）", note: "郑州市当前该地区无统一新购补贴（支持手动输入）。" },
+    { key: "qingdao", name: "青岛市", hasSubsidy: false, fixed: 0, label: "青岛市 — 该地区无新购补贴（¥0）", note: "青岛市当前该地区无统一新购补贴（支持手动输入）。" },
+    { key: "jinan", name: "济南市", hasSubsidy: false, fixed: 0, label: "济南市 — 该地区无新购补贴（¥0）", note: "济南市当前该地区无统一新购补贴（支持手动输入）。" },
+    { key: "shenyang", name: "沈阳市", hasSubsidy: false, fixed: 0, label: "沈阳市 — 该地区无新购补贴（¥0）", note: "沈阳市当前该地区无统一新购补贴（支持手动输入）。" },
+    { key: "kunming", name: "昆明市", hasSubsidy: false, fixed: 0, label: "昆明市 — 该地区无新购补贴（¥0）", note: "昆明市当前该地区无统一新购补贴（支持手动输入）。" },
+    { key: "other_none", name: "其他未列明地区", hasSubsidy: false, fixed: 0, label: "其他地区 — 该地区无新购补贴（¥0）", note: "该地区暂无收录新购补贴，默认按 ¥0 计算；如当地有临时消费券可直接在右侧输入框填写。" }
+  ];
+
   // 小红书高赞推荐配件清单（图片本身为超链接，直达小红书对应实拍原帖搜索）
   const ACCESSORIES = [
     {
@@ -637,10 +681,26 @@
   // ------------------------------------------------------------------
   // 2. 应用状态
   // ------------------------------------------------------------------
+  const DEFAULT_NO_THRESHOLD = 20200;
+
   const state = {
     trimId: "95awd",
     basePrice: 269800,
-    cashDiscount: 0,
+    noThresholdEnabled: true,
+    noThresholdAmount: DEFAULT_NO_THRESHOLD,
+    districtKey: "none",
+    districtSubsidy: 0,
+    districtManual: false,
+    policyType: "none", // none | newbuy | tradein | scrap（三选一互斥）
+    newBuyRegionKey: "xian",
+    newBuySubsidy: 5000,
+    newBuyManual: false,
+    tradeInSubsidy: 15000,
+    tradeInManual: false,
+    oldCarValue: 0,
+    scrapSubsidy: 20000,
+    scrapManual: false,
+    scrapSalvage: 0,
     selectedOptions: new Set(),
     planId: "zero3",
     downPaymentPct: 20,
@@ -1033,6 +1093,72 @@
   // ------------------------------------------------------------------
   // 7. 城市车险下拉菜单 & 自动地理定位（兜底严格按杭州 8500 并备注）
   // ------------------------------------------------------------------
+  function populateSubsidySelects() {
+    const distSel = document.getElementById("districtSubsidySelect");
+    if (distSel) {
+      distSel.innerHTML = DISTRICT_SUBSIDIES.map(
+        (d) => `<option value="${d.key}">${d.label}</option>`
+      ).join("");
+      distSel.value = state.districtKey;
+    }
+
+    const nbSel = document.getElementById("newBuyRegionSelect");
+    if (nbSel) {
+      nbSel.innerHTML = NEW_BUY_REGIONS.map(
+        (r) => `<option value="${r.key}">${r.label}</option>`
+      ).join("");
+      nbSel.value = state.newBuyRegionKey;
+    }
+  }
+
+  function setPolicyType(policy) {
+    state.policyType = policy;
+    document.querySelectorAll("#policySubsidyTabs .exc-tab").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.policy === policy);
+    });
+    document.querySelectorAll("[data-policy-pane]").forEach((pane) => {
+      pane.hidden = pane.dataset.policyPane !== policy;
+    });
+    if (policy === "newbuy" && !state.newBuyManual) {
+      applyNewBuyRegion(state.newBuyRegionKey, false);
+    }
+    recalculate();
+  }
+
+  function applyDistrictSubsidy(key) {
+    const item = DISTRICT_SUBSIDIES.find((d) => d.key === key) || DISTRICT_SUBSIDIES[0];
+    state.districtKey = item.key;
+    state.districtSubsidy = item.amount;
+    state.districtManual = false;
+    const inp = document.getElementById("districtSubsidyInput");
+    if (inp) inp.value = String(item.amount);
+    const remark = document.getElementById("districtSubsidyRemark");
+    if (remark) remark.textContent = item.note;
+    recalculate();
+  }
+
+  function applyNewBuyRegion(key, triggerRecalc = true) {
+    const reg = NEW_BUY_REGIONS.find((r) => r.key === key) || NEW_BUY_REGIONS[0];
+    state.newBuyRegionKey = reg.key;
+    state.newBuyManual = false;
+    const estInvoice = Math.max(
+      0,
+      state.basePrice - (state.noThresholdEnabled ? state.noThresholdAmount : 0)
+    );
+    const amount = reg.rate
+      ? Math.min(Math.round(estInvoice * reg.rate), reg.cap)
+      : (reg.fixed || 0);
+    state.newBuySubsidy = amount;
+    const inp = document.getElementById("newBuySubsidyInput");
+    if (inp) inp.value = String(amount);
+    const remark = document.getElementById("newBuyRemark");
+    if (remark) {
+      remark.classList.toggle("is-none", !reg.hasSubsidy);
+      remark.textContent = reg.note;
+    }
+    if (triggerRecalc) recalculate();
+  }
+
   function populateCitySelect() {
     const sel = document.getElementById("citySelect");
     if (!sel) return;
@@ -1201,17 +1327,79 @@
     });
 
     const vehicleGross = Math.max(0, state.basePrice + taxableOptionsSum);
-    const vehicleNet = Math.max(0, vehicleGross - state.cashDiscount);
+    const noThresholdDiscount = state.noThresholdEnabled
+      ? Math.max(0, Number(state.noThresholdAmount) || 0)
+      : 0;
+    const vehicleNet = Math.max(0, vehicleGross - noThresholdDiscount);
 
-    // 2026-2027 减半购置税
+    // 2026-2027 减半购置税（按折后开票车价算）
     const taxResult = calcPurchaseTax(vehicleNet);
     const purchaseTax = taxResult.payable;
+
+    // 2026 国补三选一自动随开票价更新（未手改时）
+    const autoTradeIn = Math.min(Math.round(vehicleNet * 0.08), 15000);
+    const autoScrap = Math.min(Math.round(vehicleNet * 0.12), 20000);
+    if (!state.tradeInManual) {
+      state.tradeInSubsidy = autoTradeIn;
+      const tiInp = document.getElementById("tradeInSubsidyInput");
+      if (tiInp && document.activeElement !== tiInp) tiInp.value = String(autoTradeIn);
+    }
+    if (!state.scrapManual) {
+      state.scrapSubsidy = autoScrap;
+      const scInp = document.getElementById("scrapSubsidyInput");
+      if (scInp && document.activeElement !== scInp) scInp.value = String(autoScrap);
+    }
+    const nbReg = NEW_BUY_REGIONS.find((r) => r.key === state.newBuyRegionKey);
+    if (nbReg && nbReg.rate && !state.newBuyManual) {
+      state.newBuySubsidy = Math.min(Math.round(vehicleNet * nbReg.rate), nbReg.cap);
+      const nbInp = document.getElementById("newBuySubsidyInput");
+      if (nbInp && document.activeElement !== nbInp) nbInp.value = String(state.newBuySubsidy);
+    }
+
+    const tiHint = document.getElementById("tradeInAutoHint");
+    if (tiHint) {
+      tiHint.textContent =
+        vehicleNet * 0.08 >= 15000
+          ? `当前开票价 ${fmtCurrency(vehicleNet)} × 8% 已达 2026 置换国补封顶 ¥15,000`
+          : `按当前开票价 × 8% 计算为 ${fmtCurrency(autoTradeIn)}（未满封顶）`;
+    }
+    const scHint = document.getElementById("scrapAutoHint");
+    if (scHint) {
+      scHint.textContent =
+        vehicleNet * 0.12 >= 20000
+          ? `当前开票价 ${fmtCurrency(vehicleNet)} × 12% 已达 2026 报废国补封顶 ¥20,000`
+          : `按当前开票价 × 12% 计算为 ${fmtCurrency(autoScrap)}（未满封顶）`;
+    }
+
+    // 额外区补 & 三选一政策补贴 & 旧车残值回血
+    const districtSubsidy = Math.max(0, Number(state.districtSubsidy) || 0);
+    let policySubsidy = 0;
+    let policyLabel = "";
+    let oldCarCredit = 0;
+    let oldCarLabel = "";
+
+    if (state.policyType === "newbuy") {
+      policySubsidy = Math.max(0, Number(state.newBuySubsidy) || 0);
+      policyLabel = `新购补贴（${nbReg ? nbReg.name : "自定义"}）`;
+    } else if (state.policyType === "tradein") {
+      policySubsidy = Math.max(0, Number(state.tradeInSubsidy) || 0);
+      policyLabel = "国家置换更新补贴";
+      oldCarCredit = Math.max(0, Number(state.oldCarValue) || 0);
+      oldCarLabel = "置换旧车残值回血";
+    } else if (state.policyType === "scrap") {
+      policySubsidy = Math.max(0, Number(state.scrapSubsidy) || 0);
+      policyLabel = "国家报废更新补贴";
+      oldCarCredit = Math.max(0, Number(state.scrapSalvage) || 0);
+      oldCarLabel = "旧车报废回收残值";
+    }
+
+    const postSubsidyTotal = districtSubsidy + policySubsidy + oldCarCredit;
 
     // 保险与延保
     const insurance = Math.max(0, Number(state.insurance) || 0);
     const warranty = state.includeWarranty ? WARRANTY_PRICE : 0;
 
-    // 首付与贷款计算
+    // 首付与贷款计算（基于直减无门槛补贴后的开票价）
     let downPayment = vehicleNet;
     let loanAmount = 0;
     let months = 0;
@@ -1230,10 +1418,13 @@
       exactIRR = solveExactIRR(loanAmount, monthlyPay, months);
     }
 
-    // 提车落地价（按用户明确公式：首付 + 减半购置税 + 保险 + [可选]终身延保6988 + [可选]家充桩）
+    // 提车首期落地价（首付 + 减半购置税 + 保险 + 可选6988延保 + 可选家充桩）
     const landingPrice = downPayment + purchaseTax + insurance + warranty + nonTaxableOptionsSum;
-    // 全周期总支出（含贷款本息）
-    const grandTotal = vehicleNet + purchaseTax + insurance + warranty + nonTaxableOptionsSum + totalInterest;
+    // 扣除区补 + 三选一政策补贴 + 旧车残值后的净落地支出
+    const netLandingRaw = landingPrice - postSubsidyTotal;
+    // 全周期净购车总支出（扣除全部补贴与旧车残值）
+    const grandTotalGross = vehicleNet + purchaseTax + insurance + warranty + nonTaxableOptionsSum + totalInterest;
+    const grandTotalNet = Math.max(0, grandTotalGross - postSubsidyTotal);
 
     // --- 更新表单内联显示 ---
     const pctDisplay = document.getElementById("downPaymentPctDisplay");
@@ -1252,9 +1443,9 @@
     if (taxCard) taxCard.classList.toggle("over-cap", taxResult.overCap);
     if (taxFormulaText) {
       if (taxResult.overCap) {
-        taxFormulaText.innerHTML = `当前开票价 ${fmtCurrency(vehicleNet)} 已超过 <strong>33.9万</strong> 封顶线：享受最高减税 <strong>¥15,000</strong>，超出部分按 10% 征收（<code>开票价÷1.13×10% - 15,000</code>）`;
+        taxFormulaText.innerHTML = `折后开票价 ${fmtCurrency(vehicleNet)} 已超过 <strong>33.9万</strong> 封顶线：享受最高减税 <strong>¥15,000</strong>，超出部分按 10% 征收（<code>开票价÷1.13×10% - 15,000</code>）`;
       } else {
-        taxFormulaText.innerHTML = `开票价 ${fmtCurrency(vehicleNet)} ≤ 33.9万：直接减半按 5% 征收（<code>开票价÷1.13×5%</code>），已享国家减免 <strong>${fmtCurrency(taxResult.exempt)}</strong>`;
+        taxFormulaText.innerHTML = `折后开票价 ${fmtCurrency(vehicleNet)} ≤ 33.9万：直接减半按 5% 征收（<code>开票价÷1.13×5%</code>），已享国家减免 <strong>${fmtCurrency(taxResult.exempt)}</strong>`;
       }
     }
 
@@ -1276,22 +1467,40 @@
     const landingTitle = document.getElementById("sumLandingTitle");
     const landingFormula = document.getElementById("sumLandingFormula");
     const landingNote = document.getElementById("sumLandingNote");
+    const noThrNote = noThresholdDiscount > 0 ? `已含无门槛补贴 -${fmtCurrency(noThresholdDiscount)}` : "未计入无门槛补贴";
 
     if (plan.isCash) {
-      landingTitle.textContent = "预估全款落地价";
+      landingTitle.textContent = "预估全款落地价（补贴发放前）";
       landingFormula.textContent = `全车款 + 减半购置税 + 保险${state.includeWarranty ? " + 终身延保" : ""}`;
-      landingNote.textContent = `全款一次性落地总支出（已含${insSourceTag}保费 ${fmtCurrency(insurance)}${state.includeWarranty ? " + 6988终身延保" : ""}）`;
+      landingNote.textContent = `${noThrNote}；含${insSourceTag}保费 ${fmtCurrency(insurance)}${state.includeWarranty ? " + 6988终身延保" : ""}`;
     } else {
       landingTitle.textContent = "预估提车落地价（首期支出）";
       landingFormula.textContent = `首付 + 减半购置税 + 保险${state.includeWarranty ? " + 终身延保" : ""}`;
-      landingNote.textContent = `提车需准备的首期落地资金（不含后续月供；已按${insSourceTag}保费 ${fmtCurrency(insurance)}${state.cityFallback && !state.insuranceManual ? " · 备注：杭州参考价" : ""}测算）`;
+      landingNote.textContent = `${noThrNote}；提车当天首期支出（不含后续月供；${insSourceTag}保费 ${fmtCurrency(insurance)}${state.cityFallback && !state.insuranceManual ? " · 备注：杭州参考价" : ""}）`;
     }
 
     document.getElementById("sumLandingPrice").textContent = fmtCurrency(landingPrice);
-    document.getElementById("msbPrice").textContent = fmtCurrency(landingPrice);
+
+    // 扣除区补/三选一补贴/旧车残值后的净落地支出条
+    const netStrip = document.getElementById("sumNetLandingStrip");
+    const netVal = document.getElementById("sumNetLandingValue");
+    const netLabel = document.getElementById("sumNetLandingLabel");
+    if (netStrip && netVal && netLabel) {
+      netStrip.hidden = postSubsidyTotal <= 0;
+      if (postSubsidyTotal > 0) {
+        netLabel.textContent = `扣区补/政策补贴/旧车回血（-${fmtCurrency(postSubsidyTotal)}）后净支出`;
+        netVal.textContent =
+          netLandingRaw >= 0
+            ? fmtCurrency(netLandingRaw)
+            : `¥0（盈余 ${fmtCurrency(Math.abs(netLandingRaw))}）`;
+      }
+    }
+
+    const shownMobilePrice = postSubsidyTotal > 0 ? Math.max(0, netLandingRaw) : landingPrice;
+    document.getElementById("msbPrice").textContent = fmtCurrency(shownMobilePrice);
     document.getElementById("msbLabel").textContent = plan.isCash
-      ? `${trim.shortName} · 全款落地`
-      : `${trim.shortName} · 首期落地（月供 ${fmtCurrency(monthlyPay)}）`;
+      ? `${trim.shortName} · ${postSubsidyTotal > 0 ? "净全款落地" : "全款落地"}`
+      : `${trim.shortName} · ${postSubsidyTotal > 0 ? "净首期落地" : "首期落地"}（月供 ${fmtCurrency(monthlyPay)}）`;
 
     document.getElementById("sumMonthlyLabel").textContent = plan.isCash
       ? "分期月供（全款无需分期）"
@@ -1308,9 +1517,10 @@
 
     // 逐项明细
     document.getElementById("bdVehiclePrice").textContent = fmtCurrency(vehicleGross);
-    const discRow = document.getElementById("bdDiscountRow");
-    discRow.hidden = state.cashDiscount <= 0;
-    document.getElementById("bdDiscount").textContent = `-${fmtCurrency(state.cashDiscount)}`;
+    const noThrRow = document.getElementById("bdNoThresholdRow");
+    noThrRow.hidden = noThresholdDiscount <= 0;
+    document.getElementById("bdNoThreshold").textContent = `-${fmtCurrency(noThresholdDiscount)}`;
+    document.getElementById("bdInvoicePrice").textContent = fmtCurrency(vehicleNet);
 
     document.getElementById("bdDownPayLabel").textContent = plan.isCash
       ? "全款车价（100%）"
@@ -1325,10 +1535,34 @@
     chRow.hidden = nonTaxableOptionsSum <= 0;
     document.getElementById("bdCharger").textContent = fmtCurrency(nonTaxableOptionsSum);
 
-    document.getElementById("sumGrandTotal").textContent = fmtCurrency(grandTotal);
+    const distRow = document.getElementById("bdDistrictRow");
+    distRow.hidden = districtSubsidy <= 0;
+    const distItem = DISTRICT_SUBSIDIES.find((d) => d.key === state.districtKey);
+    document.getElementById("bdDistrictLabel").textContent = state.districtManual
+      ? "地方区补减免（手填）"
+      : `地方区补（${distItem ? distItem.label.split("（")[0] : "自定义"}）`;
+    document.getElementById("bdDistrict").textContent = `-${fmtCurrency(districtSubsidy)}`;
+
+    const polRow = document.getElementById("bdPolicyRow");
+    polRow.hidden = policySubsidy <= 0;
+    document.getElementById("bdPolicyLabel").textContent = policyLabel || "政策补贴（三选一）";
+    document.getElementById("bdPolicy").textContent = `-${fmtCurrency(policySubsidy)}`;
+
+    const oldRow = document.getElementById("bdOldCarRow");
+    oldRow.hidden = oldCarCredit <= 0;
+    document.getElementById("bdOldCarLabel").textContent = oldCarLabel || "旧车残值回血";
+    document.getElementById("bdOldCar").textContent = `-${fmtCurrency(oldCarCredit)}`;
+
+    document.getElementById("sumGrandTotal").textContent = fmtCurrency(grandTotalNet);
+    document.getElementById("sumGrandTotalLabel").textContent =
+      postSubsidyTotal > 0 ? "全周期净购车总支出" : "全周期购车总支出";
+    document.getElementById("sumGrandTotalSub").textContent =
+      postSubsidyTotal > 0
+        ? `原总支出 ${fmtCurrency(grandTotalGross)}，已扣除补贴与旧车回血 ${fmtCurrency(postSubsidyTotal)}`
+        : "含折后全车款 + 减半税险 + 利息 + 可选延保/家充桩";
 
     // 构成条
-    const denom = Math.max(1, grandTotal);
+    const denom = Math.max(1, grandTotalGross);
     const downW = (downPayment / denom) * 100;
     const loanW = ((loanAmount + totalInterest) / denom) * 100;
     const taxInsW = ((purchaseTax + insurance) / denom) * 100;
@@ -1343,6 +1577,8 @@
       trimName: trim.fullName,
       planName: plan.name,
       isCash: plan.isCash,
+      vehicleGross,
+      noThresholdDiscount,
       vehicleNet,
       pickedOptionNames,
       downPayment,
@@ -1360,8 +1596,15 @@
       insSourceTag,
       warranty,
       nonTaxableOptionsSum,
+      districtSubsidy,
+      policySubsidy,
+      policyLabel,
+      oldCarCredit,
+      oldCarLabel,
+      postSubsidyTotal,
       landingPrice,
-      grandTotal
+      netLandingRaw,
+      grandTotalNet
     };
   }
 
@@ -1373,7 +1616,7 @@
       `【极氪 001 购车预算单】`,
       `车型：${s.trimName}`,
       `选装：${opts}`,
-      `开票车价：${fmtCurrency(s.vehicleNet)}`,
+      `车价明细：指导价含选装 ${fmtCurrency(s.vehicleGross)}${s.noThresholdDiscount > 0 ? ` - 当前无门槛补贴 ${fmtCurrency(s.noThresholdDiscount)} = 折后开票价 ${fmtCurrency(s.vehicleNet)}` : ""}`,
       `金融方案：${s.isCash ? "全款购车" : `${s.planName}（首付 ${s.downPaymentPct}% / ${s.loanYears}年 ${s.months}期 / 年费率 ${Number(s.flatRate).toFixed(2)}% / 折合年化 ${s.exactIRR.toFixed(2)}%）`}`,
       `--------------------------------`,
       `・${s.isCash ? "全车款" : "车辆首付"}：${fmtCurrency(s.downPayment)}`,
@@ -1381,10 +1624,16 @@
       `・首年车险（${s.insSourceTag}）：${fmtCurrency(s.insurance)}`,
       `・官方终身延保：${s.warranty > 0 ? fmtCurrency(s.warranty) : "未计入"}`,
       s.nonTaxableOptionsSum > 0 ? `・7kW家充桩：${fmtCurrency(s.nonTaxableOptionsSum)}` : null,
+      s.districtSubsidy > 0 ? `・地方区补减免：-${fmtCurrency(s.districtSubsidy)}` : null,
+      s.policySubsidy > 0 ? `・${s.policyLabel}：-${fmtCurrency(s.policySubsidy)}` : null,
+      s.oldCarCredit > 0 ? `・${s.oldCarLabel}：-${fmtCurrency(s.oldCarCredit)}` : null,
       `--------------------------------`,
-      `▶ 预估提车落地价：${fmtCurrency(s.landingPrice)}`,
+      `▶ 提车首期落地价：${fmtCurrency(s.landingPrice)}`,
+      s.postSubsidyTotal > 0
+        ? `▶ 扣区补/政策补贴/旧车残值后净支出：${s.netLandingRaw >= 0 ? fmtCurrency(s.netLandingRaw) : `¥0（盈余 ${fmtCurrency(Math.abs(s.netLandingRaw))}）`}`
+        : null,
       s.isCash ? null : `▶ 分期月供：${fmtCurrency(s.monthlyPay)} / 月 × ${s.months}期（总利息 ${fmtCurrency(s.totalInterest)}）`,
-      `▶ 全周期总支出：${fmtCurrency(s.grandTotal)}`
+      `▶ 全周期净购车总支出：${fmtCurrency(s.grandTotalNet)}`
     ].filter(Boolean);
     return lines.join("\n");
   }
@@ -1448,7 +1697,7 @@
       renderSpecTable();
     });
 
-    // 裸车价与立减输入
+    // 裸车价与当前无门槛补贴（默认 -¥20,200）
     document.getElementById("customBasePrice")?.addEventListener("input", (e) => {
       const val = Number(e.target.value);
       if (!Number.isNaN(val) && val >= 0) {
@@ -1457,20 +1706,126 @@
       }
     });
 
-    document.getElementById("cashDiscountInput")?.addEventListener("input", (e) => {
+    document.getElementById("noThresholdToggle")?.addEventListener("change", (e) => {
+      state.noThresholdEnabled = e.target.checked;
+      const inp = document.getElementById("noThresholdInput");
+      if (inp) inp.disabled = !state.noThresholdEnabled;
+      recalculate();
+    });
+
+    document.getElementById("noThresholdInput")?.addEventListener("input", (e) => {
       const val = Number(e.target.value);
       if (!Number.isNaN(val) && val >= 0) {
-        state.cashDiscount = val;
+        state.noThresholdAmount = val;
+        state.noThresholdEnabled = val > 0;
+        const cb = document.getElementById("noThresholdToggle");
+        if (cb) cb.checked = state.noThresholdEnabled;
         recalculate();
       }
     });
 
-    document.querySelectorAll("[data-discount]").forEach((btn) => {
+    document.getElementById("resetNoThresholdBtn")?.addEventListener("click", () => {
+      state.noThresholdEnabled = true;
+      state.noThresholdAmount = DEFAULT_NO_THRESHOLD;
+      const cb = document.getElementById("noThresholdToggle");
+      const inp = document.getElementById("noThresholdInput");
+      if (cb) cb.checked = true;
+      if (inp) {
+        inp.disabled = false;
+        inp.value = String(DEFAULT_NO_THRESHOLD);
+      }
+      recalculate();
+    });
+
+    // 地方区补下拉与手填
+    document.getElementById("districtSubsidySelect")?.addEventListener("change", (e) => {
+      applyDistrictSubsidy(e.target.value);
+    });
+
+    document.getElementById("districtSubsidyInput")?.addEventListener("input", (e) => {
+      const val = Number(e.target.value);
+      if (!Number.isNaN(val) && val >= 0) {
+        state.districtSubsidy = val;
+        state.districtManual = true;
+        const remark = document.getElementById("districtSubsidyRemark");
+        if (remark) {
+          remark.textContent = `已切换为您手动输入的区补金额：-${fmtCurrency(val)}（可在上方重新选择地区参考）。`;
+        }
+        recalculate();
+      }
+    });
+
+    // 三选一政策补贴 Tab 切换（不适用 / 新购 / 置换 / 报废）
+    document.querySelectorAll("#policySubsidyTabs .exc-tab").forEach((btn) => {
+      btn.addEventListener("click", () => setPolicyType(btn.dataset.policy));
+    });
+
+    // ① 新购补贴地区切换与手填
+    document.getElementById("newBuyRegionSelect")?.addEventListener("change", (e) => {
+      applyNewBuyRegion(e.target.value, true);
+    });
+
+    document.getElementById("newBuySubsidyInput")?.addEventListener("input", (e) => {
+      const val = Number(e.target.value);
+      if (!Number.isNaN(val) && val >= 0) {
+        state.newBuySubsidy = val;
+        state.newBuyManual = true;
+        recalculate();
+      }
+    });
+
+    // ② 置换补贴与旧车残值
+    document.getElementById("tradeInSubsidyInput")?.addEventListener("input", (e) => {
+      const val = Number(e.target.value);
+      if (!Number.isNaN(val) && val >= 0) {
+        state.tradeInSubsidy = val;
+        state.tradeInManual = true;
+        recalculate();
+      }
+    });
+
+    document.getElementById("oldCarValueInput")?.addEventListener("input", (e) => {
+      const val = Number(e.target.value);
+      if (!Number.isNaN(val) && val >= 0) {
+        state.oldCarValue = val;
+        recalculate();
+      }
+    });
+
+    document.querySelectorAll("[data-oldcar]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const d = Number(btn.dataset.discount);
-        state.cashDiscount = d;
-        const inp = document.getElementById("cashDiscountInput");
-        if (inp) inp.value = String(d);
+        const v = Number(btn.dataset.oldcar);
+        state.oldCarValue = v;
+        const inp = document.getElementById("oldCarValueInput");
+        if (inp) inp.value = String(v);
+        recalculate();
+      });
+    });
+
+    // ③ 报废补贴与旧车报废回收残值
+    document.getElementById("scrapSubsidyInput")?.addEventListener("input", (e) => {
+      const val = Number(e.target.value);
+      if (!Number.isNaN(val) && val >= 0) {
+        state.scrapSubsidy = val;
+        state.scrapManual = true;
+        recalculate();
+      }
+    });
+
+    document.getElementById("scrapSalvageInput")?.addEventListener("input", (e) => {
+      const val = Number(e.target.value);
+      if (!Number.isNaN(val) && val >= 0) {
+        state.scrapSalvage = val;
+        recalculate();
+      }
+    });
+
+    document.querySelectorAll("[data-salvage]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const v = Number(btn.dataset.salvage);
+        state.scrapSalvage = v;
+        const inp = document.getElementById("scrapSalvageInput");
+        if (inp) inp.value = String(v);
         recalculate();
       });
     });
@@ -1648,10 +2003,12 @@
     startCountdowns();
     renderTrimCards();
     renderSpecTable();
+    populateSubsidySelects();
     populateCitySelect();
     renderFinancePlans();
     selectTrim("95awd");
     applyFinancePlan("zero3");
+    setPolicyType("none");
     renderAccessories();
     bindEvents();
     detectVisitorCity();

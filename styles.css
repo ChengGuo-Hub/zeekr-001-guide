@@ -1642,6 +1642,159 @@ input[type="range"] {
   color: #1d4ed8;
 }
 
+.policy-live-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.inline-switch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green);
+  background: var(--green-soft);
+  border: 1px solid rgba(15, 159, 110, 0.28);
+  padding: 4px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.inline-switch-chip input {
+  accent-color: var(--green);
+  margin: 0;
+}
+
+/* 补贴政策面板（区补 + 三选一） */
+.subsidy-panel {
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.subsidy-exclusive-panel {
+  margin-top: 14px;
+}
+
+.sp-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sp-head strong {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.sp-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.subsidy-remark {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  background: #ffffff;
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.subsidy-remark.is-none {
+  background: #fffbeb;
+  border-color: rgba(217, 119, 6, 0.35);
+  color: #92400e;
+}
+
+.exclusive-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.exc-tab {
+  border: 1.5px solid var(--border-light);
+  background: #ffffff;
+  border-radius: 11px;
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.exc-tab:hover {
+  border-color: var(--border-strong);
+}
+
+.exc-tab strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--text-primary);
+}
+
+.exc-tab small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.exc-tab.active {
+  border-color: var(--accent);
+  background: #fff6f3;
+  box-shadow: 0 0 0 3px rgba(232, 78, 27, 0.12);
+}
+
+.exc-tab.active strong {
+  color: var(--accent);
+}
+
+.policy-pane {
+  padding-top: 4px;
+}
+
+.policy-pane-tip {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  background: #ffffff;
+  border: 1px dashed var(--border-light);
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+
+.dhm-net-strip {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.18);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 12.5px;
+  color: #a7f3d0;
+}
+
+.dhm-net-strip strong {
+  font-size: 18px;
+  font-weight: 800;
+  color: #34d399;
+  font-variant-numeric: tabular-nums;
+}
+
 /* 车险定位盒 */
 .insurance-box {
   background: #f8fafc;
@@ -2803,6 +2956,9 @@ input[type="range"] {
   }
   .year-pills {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .exclusive-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .dhm-value {
     font-size: 28px;
