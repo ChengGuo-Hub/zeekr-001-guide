@@ -1434,6 +1434,82 @@ code {
   color: #ffffff;
 }
 
+/* 轮毂+卡钳官方打包单选区 */
+.wheel-bundle-section {
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--border-light);
+}
+
+.wbs-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.wheel-bundle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wheel-bundle-card {
+  border: 1.5px solid var(--border-light);
+  border-radius: 12px;
+  padding: 11px 12px;
+  background: #fafbfc;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.18s;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.wheel-bundle-card:hover {
+  border-color: var(--border-strong);
+  background: #ffffff;
+}
+
+.wheel-bundle-card.active {
+  border-color: var(--accent);
+  background: #fff6f3;
+  box-shadow: 0 0 0 3px rgba(232, 78, 27, 0.1);
+}
+
+.wheel-bundle-card.is-standard {
+  border-color: rgba(15, 159, 110, 0.35);
+  background: var(--green-soft);
+  cursor: default;
+}
+
+.wheel-bundle-card strong {
+  display: block;
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.wheel-bundle-card span.wb-desc {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.wheel-bundle-card span.wb-price {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.wheel-bundle-card.is-standard span.wb-price {
+  color: var(--green);
+}
+
 /* 选装网格 */
 .options-grid {
   display: grid;
@@ -3692,6 +3768,7 @@ input[type="range"] {
     padding: 16px 14px;
   }
   .options-grid,
+  .wheel-bundle-grid,
   .dual-input-row,
   .insurance-cascade-row,
   .points-ways-grid {

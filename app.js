@@ -142,7 +142,8 @@
         "专属冰川银黑撞顶 + 碳纤维风刀/尾翼 + 黑曜红麂皮内饰",
         "搭载极氪赛道软件 + 4680W 音响 + 自动感应门"
       ],
-      standardOptions: ["wheel22", "caliper", "autoDoor"]
+      standardOptions: ["autoDoor"],
+      wheelStandardTop: true
     }
   ];
 
@@ -244,11 +245,11 @@
       category: "chassis",
       diff: true,
       values: [
-        "标配 19/21 寸（可选 22 寸 + 卡钳）",
-        "标配 19/21 寸（可选 22 寸 + 卡钳）",
-        "标配 21 寸大轮毂（可选 22 寸）",
-        "标配 21 寸运动轮毂（可选 22 寸）",
-        "标配 22 寸暗影黑锻造轮毂 + P ZERO + Brembo 六活塞红卡钳"
+        "标配 19 寸（打包选装：21寸+四活塞 ¥16,000 / 22寸+六活塞 ¥20,000）",
+        "标配 19 寸（打包选装：21寸+四活塞 ¥16,000 / 22寸+六活塞 ¥20,000）",
+        "标配 19/21 寸（打包选装：21寸+四活塞 ¥16,000 / 22寸+六活塞 ¥20,000）",
+        "限时权益常赠 22寸星辉锻造+Brembo六活塞（常规选装 ¥20,000）",
+        "原厂标配 22 寸暗影黑锻造轮毂 + P ZERO + Brembo 六活塞红卡钳"
       ],
       goldIdx: [4]
     },
@@ -345,27 +346,35 @@
     }
   ];
 
-  // 官方选装清单（参考极氪官网配置器）
+  // 轮毂 + Brembo 制动卡钳（极氪官方打包单选，不拆分）
+  const WHEEL_BUNDLES = [
+    {
+      id: "std",
+      name: "原厂标配轮毂",
+      desc: "标配轮毂与制动（若享限时免费赠送轮毂权益请选此项）",
+      price: 0
+    },
+    {
+      id: "w21_brembo4",
+      name: "21英寸轮毂 + Brembo四活塞卡钳",
+      desc: "21寸大轮毂与 Brembo 四活塞通风制动盘官方打包套装",
+      price: 16000
+    },
+    {
+      id: "w22_brembo6",
+      name: "22英寸星辉锻造轮毂 + Brembo六活塞卡钳",
+      desc: "22寸锻造运动轮毂 + 六活塞高性能制动官方打包套装",
+      price: 20000
+    }
+  ];
+
+  // 官方独立选装清单（参考极氪官网配置器）
   const OPTIONS = [
     {
       id: "paint",
       name: "个性化高定车漆",
-      desc: "猎装绿/哑光岩灰/晨雾米等（限时活动常免费）",
+      desc: "晨雾米/星穹灰/猎装绿/暗夜紫/星际紫（限时权益常免费）",
       price: 6000,
-      taxable: true
-    },
-    {
-      id: "wheel22",
-      name: "22英寸锻造运动轮毂",
-      desc: "含高性能宽胎，操控与视觉张力显著提升",
-      price: 14000,
-      taxable: true
-    },
-    {
-      id: "caliper",
-      name: "Brembo 高性能制动卡钳",
-      desc: "四活塞/六活塞性能卡钳与制动盘升级",
-      price: 5000,
       taxable: true
     },
     {
@@ -1407,6 +1416,7 @@
     newBuyRegionKey: "xian",
     oldCarValue: 0,
     scrapSalvage: 0,
+    wheelBundleId: "std",
     selectedOptions: new Set(),
     planId: "loan5_free2",
     earlyPayoffAt2Y: false,
@@ -1763,6 +1773,9 @@
 
     // 清除已变更为原厂标配的选装
     trim.standardOptions.forEach((optId) => state.selectedOptions.delete(optId));
+    if (trim.wheelStandardTop) {
+      state.wheelBundleId = "std";
+    }
 
     const baseInput = document.getElementById("customBasePrice");
     if (baseInput) baseInput.value = String(state.basePrice);
@@ -1775,8 +1788,53 @@
     }
 
     renderCalcTrimSelector();
+    renderWheelBundleGrid();
     renderOptionsGrid();
     recalculate();
+  }
+
+  function renderWheelBundleGrid() {
+    const container = document.getElementById("wheelBundleGrid");
+    if (!container) return;
+    const trim = getCurrentTrim();
+
+    if (trim.wheelStandardTop) {
+      container.innerHTML = `
+        <div class="wheel-bundle-card is-standard" style="grid-column: 1 / -1;">
+          <div>
+            <strong>已原厂标配：22英寸暗影黑锻造轮毂 + P ZERO + Brembo 六活塞红色卡钳</strong>
+            <span class="wb-desc">5周年纪念版自带旗舰轮毂制动套装，无需额外选装</span>
+          </div>
+          <span class="wb-price">原厂标配 ¥0</span>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = WHEEL_BUNDLES.map((wb) => {
+      const active = state.wheelBundleId === wb.id;
+      const extraDesc =
+        trim.id === "103ultraplus" && wb.id === "w22_brembo6"
+          ? `${wb.desc}（Ultra+ 限时权益常享免费，享免时请选标配 ¥0）`
+          : wb.desc;
+      return `
+        <button type="button" class="wheel-bundle-card ${active ? "active" : ""}" data-wheel-bundle="${wb.id}">
+          <div>
+            <strong>${wb.name}</strong>
+            <span class="wb-desc">${extraDesc}</span>
+          </div>
+          <span class="wb-price">${wb.price === 0 ? "¥0" : "+" + fmtCurrency(wb.price)}</span>
+        </button>
+      `;
+    }).join("");
+
+    container.querySelectorAll("[data-wheel-bundle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.wheelBundleId = btn.dataset.wheelBundle;
+        renderWheelBundleGrid();
+        recalculate();
+      });
+    });
   }
 
   function renderCalcTrimSelector() {
@@ -2187,6 +2245,15 @@
     let taxableOptionsSum = 0;
     let nonTaxableOptionsSum = 0; // 如 7kW 家充桩
     const pickedOptionNames = [];
+
+    // 轮毂 + 卡钳官方打包单选
+    if (!trim.wheelStandardTop) {
+      const wb = WHEEL_BUNDLES.find((b) => b.id === state.wheelBundleId);
+      if (wb && wb.price > 0) {
+        taxableOptionsSum += wb.price;
+        pickedOptionNames.push(`${wb.name}(${fmtCurrency(wb.price)})`);
+      }
+    }
 
     OPTIONS.forEach((opt) => {
       if (trim.standardOptions.includes(opt.id)) return;
