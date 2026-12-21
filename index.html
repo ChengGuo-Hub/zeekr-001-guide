@@ -6,7 +6,7 @@
   <title>极氪 001 购车全攻略｜2027款倒计时・配置对比・金融落地计算器・小红书提车秘籍</title>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta name="description" content="2027款极氪001购车全攻略：预售与正式上市双倒计时、95四驱/103后驱/103四驱/顶配/5周年纪念版深度配置对比、2026-2027购置税减半+城市车险定位+官方金融方案+6988终身延保计算器，以及小红书找销售要福利、极分返现、延保咸鱼攻略与高赞配件推荐。" />
-  <link rel="stylesheet" href="styles.css?v=2026122112" />
+  <link rel="stylesheet" href="styles.css?v=2026122113" />
 </head>
 <body>
   <!-- 顶部吸顶导航 -->
@@ -555,17 +555,22 @@
               <span class="step-badge">03</span>
               <div>
                 <h3>勾选个性化选装配置</h3>
-                <p>标配 21 寸轮毂，轮毂与卡钳官方打包单选（+四活塞 ¥5,000 / 22寸+六活塞 ¥14,000），自动门 ¥7,500、星空顶 ¥15,000、拖车钩 ¥7,000；自动识别高配标配项</p>
+                <p>已根据所选版本自动隐藏原厂自带配置，下方仅显示当前版本仍需额外付费选装的项目</p>
               </div>
             </div>
-            <!-- 轮毂 + 卡钳打包单选区 -->
-            <div class="wheel-bundle-section">
+            <!-- 当前版本自带高阶标配摘要条（Ultra+ / 5周年等高配自动显示） -->
+            <div class="trim-included-bar" id="trimIncludedBar" hidden>
+              <span class="tib-title" id="trimIncludedTitle">当前版本原厂已标配（已从下方付费选配中移除，无需重复花钱）：</span>
+              <div class="tib-tags" id="trimIncludedTags"></div>
+            </div>
+            <!-- 轮毂 + 卡钳打包单选区（仅未标配22寸+六活塞的车型显示） -->
+            <div class="wheel-bundle-section" id="wheelBundleSection">
               <div class="wbs-title">轮毂 + Brembo 制动卡钳套装（官方打包三选一）</div>
               <div class="wheel-bundle-grid" id="wheelBundleGrid">
                 <!-- 由 app.js 动态渲染 -->
               </div>
             </div>
-            <!-- 其他独立选装项 -->
+            <!-- 其他独立选装项（自动过滤当前车型已标配项） -->
             <div class="options-grid" id="optionsGrid">
               <!-- 由 app.js 动态渲染 -->
             </div>
@@ -1184,6 +1189,6 @@
   <!-- 全局 Toast 提示 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=2026122112"></script>
+  <script src="app.js?v=2026122113"></script>
 </body>
 </html>

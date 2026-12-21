@@ -1434,6 +1434,39 @@ code {
   color: #ffffff;
 }
 
+/* 当前版本自带高阶标配摘要条 */
+.trim-included-bar {
+  background: #f0fdf4;
+  border: 1px solid rgba(15, 159, 110, 0.28);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.tib-title {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: #065f46;
+  margin-bottom: 8px;
+}
+
+.tib-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tib-tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #047857;
+  background: #ffffff;
+  border: 1px solid rgba(15, 159, 110, 0.25);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
 /* 轮毂+卡钳官方打包单选区 */
 .wheel-bundle-section {
   margin-bottom: 14px;

@@ -66,7 +66,9 @@
         "CLTC 续航 710km · 标配 CCD 电磁减振",
         "192线激光雷达 + Thor-U 700TOPS 智驾"
       ],
-      standardOptions: []
+      standardOptions: [],
+      wheelStandardTop: false,
+      includedBadges: []
     },
     {
       id: "103rwd",
@@ -85,7 +87,9 @@
         "CLTC 续航 810km（全系最长）",
         "2027款申报另传推磷酸铁锂后驱下探25万级"
       ],
-      standardOptions: []
+      standardOptions: [],
+      wheelStandardTop: false,
+      includedBadges: []
     },
     {
       id: "103awd",
@@ -104,7 +108,12 @@
         "标配闭式双腔空气悬架 + CCD + 魔毯悬架",
         "标配 21 英寸运动大轮毂与高阶舒适配置"
       ],
-      standardOptions: []
+      standardOptions: [],
+      wheelStandardTop: false,
+      includedBadges: [
+        "闭式双腔空气悬架 + CCD 电磁减振 + 智能魔毯",
+        "21英寸运动轮毂（仍可选升级四活塞 / 22寸六活塞）"
+      ]
     },
     {
       id: "103ultraplus",
@@ -116,14 +125,22 @@
       oldPrice: 329800,
       estPrice: 329800,
       estRange: "31.98 – 32.98万",
-      summary: "标配自动门 + 浩瀚星空顶 + 后排 2K 娱乐屏",
+      summary: "标配 22寸+六活塞 + 自动门 + 浩瀚星空顶",
       highlights: [
         "103kWh 麒麟三元锂 + 双腔空悬魔毯 + 2.83s 四驱",
-        "标配智能感应自动门（4门无框 + 脚踢尾门）",
-        "标配浩瀚星空顶（LV 分区调光天幕）",
-        "标配 8 英寸 2K 后排娱乐控制屏与旗舰音响"
+        "原厂标配 22英寸星辉锻造轮毂 + Brembo 六活塞卡钳",
+        "原厂标配智能感应自动门（4门无框 + 脚踢尾门）",
+        "原厂标配浩瀚星空顶（LV 分区调光天幕）+ 后排 2K 屏"
       ],
-      standardOptions: ["autoDoor", "skyRoof"]
+      standardOptions: ["autoDoor", "skyRoof"],
+      wheelStandardTop: true,
+      includedBadges: [
+        "22英寸星辉锻造轮毂 + Brembo六活塞卡钳",
+        "智能感应自动门套装（4门无框+脚踢尾门）",
+        "浩瀚星空顶 + LV分区调光天幕",
+        "碳纤维外后视镜壳",
+        "闭式双腔空气悬架 + 智能魔毯"
+      ]
     },
     {
       id: "anniv5",
@@ -135,15 +152,22 @@
       oldPrice: 365000,
       estPrice: 365000,
       estRange: "官方限量价 36.50万",
-      summary: "原厂 KW 绞牙避震 + 碳纤维套件 + Brembo 六活塞",
+      summary: "原厂 KW 绞牙 + 碳纤维套件 + 六活塞 + 星空顶/自动门全标配",
       highlights: [
         "原厂标配 001 FR 同款 KW 高性能可调绞牙避震",
-        "22英寸暗影黑锻造轮毂 + P ZERO + Brembo 六活塞红卡钳",
-        "专属冰川银黑撞顶 + 碳纤维风刀/尾翼 + 黑曜红麂皮内饰",
-        "搭载极氪赛道软件 + 4680W 音响 + 自动感应门"
+        "标配 22英寸暗影黑锻造轮毂 + P ZERO + Brembo 六活塞红卡钳",
+        "标配专属冰川银黑撞顶 + 碳纤维风刀/尾翼 + 黑曜红麂皮内饰",
+        "标配浩瀚星空顶 + 自动感应门 + 4680W 音响 + 极氪赛道软件"
       ],
-      standardOptions: ["autoDoor", "contrastRoof"],
-      wheelStandardTop: true
+      standardOptions: ["paint", "contrastRoof", "autoDoor", "skyRoof"],
+      wheelStandardTop: true,
+      includedBadges: [
+        "专属冰川银高定车漆 + 黑色撞色车顶",
+        "22英寸暗影黑锻造轮毂 + P ZERO + Brembo六活塞红卡钳",
+        "智能感应自动门套装（4门无框+脚踢尾门）",
+        "浩瀚星空顶 + 水墨色LV分区调光天幕",
+        "原厂 KW 绞牙避震 + 碳纤维风刀/尾翼/后视镜"
+      ]
     }
   ];
 
@@ -248,9 +272,10 @@
         "标配 21 寸轮毂（打包选装：+四活塞卡钳 ¥5,000 / 22寸+六活塞 ¥14,000）",
         "标配 21 寸轮毂（打包选装：+四活塞卡钳 ¥5,000 / 22寸+六活塞 ¥14,000）",
         "标配 21 寸轮毂（打包选装：+四活塞卡钳 ¥5,000 / 22寸+六活塞 ¥14,000）",
-        "限时权益常赠 22寸星辉锻造+六活塞（常规选装 ¥14,000）",
+        "原厂标配 22 寸星辉锻造轮毂 + Brembo 六活塞卡钳",
         "原厂标配 22 寸暗影黑锻造轮毂 + P ZERO + Brembo 六活塞红卡钳"
       ],
+      highlightIdx: [3],
       goldIdx: [4]
     },
     {
@@ -301,10 +326,10 @@
         "选装（+¥15,000）",
         "选装（+¥15,000）",
         "选装（+¥15,000）",
-        "原厂标配（LV 分区调光星空顶）",
-        "专属运动全景天幕（性能减重取向）"
+        "原厂标配（浩瀚星空顶 + LV 分区调光天幕）",
+        "原厂标配（浩瀚星空顶 + 水墨色 LV 分区调光天幕）"
       ],
-      highlightIdx: [3]
+      highlightIdx: [3, 4]
     },
     {
       label: "座舱音响与按摩",
@@ -380,7 +405,7 @@
     {
       id: "contrastRoof",
       name: "撞色车顶",
-      desc: "运动悬浮黑色撞色车顶（5周年纪念版已标配）",
+      desc: "运动悬浮黑色撞色车顶（个性化撞色外观）",
       price: 2000,
       taxable: true
     },
@@ -1802,34 +1827,49 @@
   }
 
   function renderWheelBundleGrid() {
+    const includedBar = document.getElementById("trimIncludedBar");
+    const includedTitle = document.getElementById("trimIncludedTitle");
+    const includedTags = document.getElementById("trimIncludedTags");
+    const wheelSection = document.getElementById("wheelBundleSection");
     const container = document.getElementById("wheelBundleGrid");
-    if (!container) return;
     const trim = getCurrentTrim();
 
-    if (trim.wheelStandardTop) {
-      container.innerHTML = `
-        <div class="wheel-bundle-card is-standard" style="grid-column: 1 / -1;">
-          <div>
-            <strong>已原厂标配：22英寸暗影黑锻造轮毂 + P ZERO + Brembo 六活塞红色卡钳</strong>
-            <span class="wb-desc">5周年纪念版自带旗舰轮毂制动套装，无需额外选装</span>
-          </div>
-          <span class="wb-price">原厂标配 ¥0</span>
-        </div>
-      `;
+    // 1) 渲染当前版本原厂已标配的高阶配置摘要条（Ultra / Ultra+ / 5周年自动显示）
+    if (includedBar && includedTags) {
+      const badges = trim.includedBadges || [];
+      if (badges.length > 0) {
+        includedBar.hidden = false;
+        if (includedTitle) {
+          const hasRemovedPaidOpts = trim.wheelStandardTop || (trim.standardOptions && trim.standardOptions.length > 0);
+          includedTitle.textContent = hasRemovedPaidOpts
+            ? "当前版本原厂已标配（已从下方付费选配中移除，无需重复花钱）："
+            : "当前版本原厂自带高阶核心配置（无需加装）：";
+        }
+        includedTags.innerHTML = badges
+          .map((txt) => `<span class="tib-tag">✓ ${txt}</span>`)
+          .join("");
+      } else {
+        includedBar.hidden = true;
+        includedTags.innerHTML = "";
+      }
+    }
+
+    // 2) 若当前版本已原厂标配 22寸锻造轮毂 + 六活塞卡钳（如 Ultra+、5周年），整块隐藏付费轮毂选配区
+    if (wheelSection) {
+      wheelSection.hidden = Boolean(trim.wheelStandardTop);
+    }
+    if (!container || trim.wheelStandardTop) {
+      if (container) container.innerHTML = "";
       return;
     }
 
     container.innerHTML = WHEEL_BUNDLES.map((wb) => {
       const active = state.wheelBundleId === wb.id;
-      const extraDesc =
-        trim.id === "103ultraplus" && wb.id === "w22_brembo6"
-          ? `${wb.desc}（Ultra+ 限时权益常享免费，享免时请选标配 ¥0）`
-          : wb.desc;
       return `
         <button type="button" class="wheel-bundle-card ${active ? "active" : ""}" data-wheel-bundle="${wb.id}">
           <div>
             <strong>${wb.name}</strong>
-            <span class="wb-desc">${extraDesc}</span>
+            <span class="wb-desc">${wb.desc}</span>
           </div>
           <span class="wb-price">${wb.price === 0 ? "¥0" : "+" + fmtCurrency(wb.price)}</span>
         </button>
@@ -1865,25 +1905,23 @@
     if (!container) return;
     const trim = getCurrentTrim();
 
-    container.innerHTML = OPTIONS.map((opt) => {
-      const isStd = trim.standardOptions.includes(opt.id);
-      const isChecked = isStd || state.selectedOptions.has(opt.id);
-      const cls = [
-        "option-item",
-        isStd ? "is-standard" : "",
-        !isStd && isChecked ? "is-selected" : ""
-      ].filter(Boolean).join(" ");
+    // 彻底过滤掉当前车型原厂已标配的项目，不再出现在付费选配清单中
+    const availableOptions = OPTIONS.filter((opt) => !trim.standardOptions.includes(opt.id));
+
+    container.innerHTML = availableOptions.map((opt) => {
+      const isChecked = state.selectedOptions.has(opt.id);
+      const cls = ["option-item", isChecked ? "is-selected" : ""].filter(Boolean).join(" ");
 
       return `
         <label class="${cls}">
           <div class="opt-left">
-            <input type="checkbox" data-opt-id="${opt.id}" ${isChecked ? "checked" : ""} ${isStd ? "disabled" : ""} />
+            <input type="checkbox" data-opt-id="${opt.id}" ${isChecked ? "checked" : ""} />
             <div>
               <span class="opt-name">${opt.name}</span>
               <span class="opt-desc">${opt.desc}</span>
             </div>
           </div>
-          <span class="opt-price">${isStd ? "已标配 ¥0" : "+" + fmtCurrency(opt.price)}</span>
+          <span class="opt-price">+${fmtCurrency(opt.price)}</span>
         </label>
       `;
     }).join("");
