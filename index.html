@@ -6,7 +6,7 @@
   <title>极氪 001 购车全攻略｜2027款倒计时・配置对比・金融落地计算器・小红书提车秘籍</title>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta name="description" content="2027款极氪001购车全攻略：预售与正式上市双倒计时、95四驱/103后驱/103四驱/顶配/5周年纪念版深度配置对比、2026-2027购置税减半+城市车险定位+官方金融方案+6988终身延保计算器，以及小红书找销售要福利、极分返现、延保咸鱼攻略与高赞配件推荐。" />
-  <link rel="stylesheet" href="styles.css?v=2026122113" />
+  <link rel="stylesheet" href="styles.css?v=2026122114" />
 </head>
 <body>
   <!-- 顶部吸顶导航 -->
@@ -568,6 +568,28 @@
               <div class="wbs-title">轮毂 + Brembo 制动卡钳套装（官方打包三选一）</div>
               <div class="wheel-bundle-grid" id="wheelBundleGrid">
                 <!-- 由 app.js 动态渲染 -->
+              </div>
+            </div>
+            <!-- 外观车漆可展开选配按钮（部分免费 / 部分付费，点击展开选择具体车漆并写明价格） -->
+            <div class="paint-picker-section" id="paintPickerSection">
+              <button type="button" class="paint-toggle-btn" id="paintToggleBtn" aria-expanded="false">
+                <div class="ptb-left">
+                  <span class="paint-swatch-dot" id="paintCurrentSwatch"></span>
+                  <div>
+                    <span class="ptb-title">外观车漆选择 <span class="ptb-badge" id="paintCurrentName">极昼白</span></span>
+                    <span class="ptb-desc" id="paintCurrentDesc">部分车漆免费 · 点击展开选择 7 款官方车漆并查看价格</span>
+                  </div>
+                </div>
+                <div class="ptb-right">
+                  <span class="ptb-price is-free" id="paintCurrentPrice">免费 ¥0</span>
+                  <span class="ptb-chevron" id="paintChevron">展开 ▾</span>
+                </div>
+              </button>
+              <div class="paint-drawer" id="paintDrawer" hidden>
+                <div class="paint-options-grid" id="paintOptionsGrid">
+                  <!-- 由 app.js 动态渲染 -->
+                </div>
+                <p class="paint-note">说明：极昼白、极夜黑为官方免费标配（¥0）；晨雾米/星穹灰/猎装绿/暗夜紫/星际紫常规选装价 ¥6,000（如遇官方限时大定免选装费权益，请直接选免费色按 ¥0 试算）。</p>
               </div>
             </div>
             <!-- 其他独立选装项（自动过滤当前车型已标配项） -->
@@ -1189,6 +1211,6 @@
   <!-- 全局 Toast 提示 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=2026122113"></script>
+  <script src="app.js?v=2026122114"></script>
 </body>
 </html>

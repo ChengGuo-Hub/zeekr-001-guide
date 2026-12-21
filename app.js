@@ -393,15 +393,68 @@
     }
   ];
 
-  // 官方独立选装清单（已逐项核对 26 款焕新极氪 001 官方选配价）
-  const OPTIONS = [
+  // 外观车漆清单（部分免费 / 部分付费，展开单选）
+  const PAINT_COLORS = [
     {
-      id: "paint",
-      name: "个性化高定车漆",
-      desc: "晨雾米/星穹灰/猎装绿/暗夜紫/星际紫（限时权益常免费）",
-      price: 6000,
-      taxable: true
+      id: "white",
+      name: "极昼白",
+      price: 0,
+      swatch: "linear-gradient(135deg, #ffffff 0%, #e7ecf2 100%)",
+      border: "#cbd5e1",
+      desc: "官方免费标配车漆"
     },
+    {
+      id: "black",
+      name: "极夜黑",
+      price: 0,
+      swatch: "linear-gradient(135deg, #2d3138 0%, #0d0f12 100%)",
+      border: "#1f2937",
+      desc: "官方免费标配车漆"
+    },
+    {
+      id: "beige",
+      name: "晨雾米",
+      price: 6000,
+      swatch: "linear-gradient(135deg, #eee6d8 0%, #cfc3ae 100%)",
+      border: "#b8ab96",
+      desc: "个性高定车漆"
+    },
+    {
+      id: "gray",
+      name: "星穹灰",
+      price: 6000,
+      swatch: "linear-gradient(135deg, #8b95a5 0%, #565f6d 100%)",
+      border: "#4b5563",
+      desc: "个性高定车漆"
+    },
+    {
+      id: "green",
+      name: "猎装绿",
+      price: 6000,
+      swatch: "linear-gradient(135deg, #3c6e57 0%, #1c3a2d 100%)",
+      border: "#14532d",
+      desc: "个性高定车漆"
+    },
+    {
+      id: "purple_dark",
+      name: "暗夜紫",
+      price: 6000,
+      swatch: "linear-gradient(135deg, #4b3869 0%, #241938 100%)",
+      border: "#3b2c54",
+      desc: "个性高定车漆"
+    },
+    {
+      id: "purple_star",
+      name: "星际紫",
+      price: 6000,
+      swatch: "linear-gradient(135deg, #7c5fa8 0%, #48326b 100%)",
+      border: "#5b4282",
+      desc: "个性高定车漆"
+    }
+  ];
+
+  // 官方独立选装清单（已逐项核对 26 款焕新极氪 001 官方选配价；外观车漆见上方 PAINT_COLORS 可展开单选）
+  const OPTIONS = [
     {
       id: "contrastRoof",
       name: "撞色车顶",
@@ -1450,6 +1503,8 @@
     oldCarValue: 0,
     scrapSalvage: 0,
     wheelBundleId: "std",
+    paintId: "white",
+    paintDrawerOpen: false,
     selectedOptions: new Set(),
     planId: "loan5_free2",
     earlyPayoffAt2Y: false,
@@ -1806,6 +1861,10 @@
 
     // 清除已变更为原厂标配的选装
     trim.standardOptions.forEach((optId) => state.selectedOptions.delete(optId));
+    if (trim.standardOptions.includes("paint")) {
+      state.paintId = "white";
+      state.paintDrawerOpen = false;
+    }
     if (trim.wheelStandardTop) {
       state.wheelBundleId = "std";
     }
@@ -1822,6 +1881,7 @@
 
     renderCalcTrimSelector();
     renderWheelBundleGrid();
+    renderPaintPicker();
     renderOptionsGrid();
     recalculate();
   }
@@ -1898,6 +1958,77 @@
     container.querySelectorAll("[data-calc-trim]").forEach((btn) => {
       btn.addEventListener("click", () => selectTrim(btn.dataset.calcTrim));
     });
+  }
+
+  function renderPaintPicker() {
+    const section = document.getElementById("paintPickerSection");
+    const toggleBtn = document.getElementById("paintToggleBtn");
+    const swatchEl = document.getElementById("paintCurrentSwatch");
+    const nameEl = document.getElementById("paintCurrentName");
+    const descEl = document.getElementById("paintCurrentDesc");
+    const priceEl = document.getElementById("paintCurrentPrice");
+    const chevronEl = document.getElementById("paintChevron");
+    const drawerEl = document.getElementById("paintDrawer");
+    const gridEl = document.getElementById("paintOptionsGrid");
+    if (!section) return;
+
+    const trim = getCurrentTrim();
+    const isExclusiveStd = trim.standardOptions.includes("paint");
+    section.hidden = isExclusiveStd;
+    if (isExclusiveStd) return;
+
+    const currentPaint = PAINT_COLORS.find((p) => p.id === state.paintId) || PAINT_COLORS[0];
+    const isFree = currentPaint.price === 0;
+
+    if (swatchEl) {
+      swatchEl.style.background = currentPaint.swatch;
+      swatchEl.style.borderColor = currentPaint.border;
+    }
+    if (nameEl) nameEl.textContent = currentPaint.name;
+    if (descEl) {
+      descEl.textContent = state.paintDrawerOpen
+        ? "请在下方选择心仪车漆（极昼白/极夜黑免费，其余 5 款 +¥6,000）"
+        : `${currentPaint.desc} · 点击展开查看 7 款官方车漆与对应价格`;
+    }
+    if (priceEl) {
+      priceEl.textContent = isFree ? "免费 ¥0" : `+${fmtCurrency(currentPaint.price)}`;
+      priceEl.classList.toggle("is-free", isFree);
+    }
+    if (chevronEl) {
+      chevronEl.textContent = state.paintDrawerOpen ? "收起 ▴" : "展开 ▾";
+    }
+    if (toggleBtn) {
+      toggleBtn.setAttribute("aria-expanded", String(state.paintDrawerOpen));
+      toggleBtn.classList.toggle("is-open", state.paintDrawerOpen);
+      toggleBtn.classList.toggle("is-paid", !isFree);
+    }
+    if (drawerEl) {
+      drawerEl.hidden = !state.paintDrawerOpen;
+    }
+
+    if (gridEl) {
+      gridEl.innerHTML = PAINT_COLORS.map((p) => {
+        const active = p.id === currentPaint.id;
+        const freeOpt = p.price === 0;
+        return `
+          <button type="button" class="paint-option-btn ${active ? "active" : ""} ${freeOpt ? "is-free-opt" : ""}" data-paint-id="${p.id}">
+            <span class="pob-left">
+              <span class="pob-swatch" style="background:${p.swatch};border-color:${p.border};"></span>
+              <span class="pob-name">${p.name}</span>
+            </span>
+            <span class="pob-price ${freeOpt ? "is-free" : ""}">${freeOpt ? "免费 ¥0" : "+" + fmtCurrency(p.price)}</span>
+          </button>
+        `;
+      }).join("");
+
+      gridEl.querySelectorAll("[data-paint-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.paintId = btn.dataset.paintId;
+          renderPaintPicker();
+          recalculate();
+        });
+      });
+    }
   }
 
   function renderOptionsGrid() {
@@ -2340,6 +2471,15 @@
       if (wb && wb.price > 0) {
         taxableOptionsSum += wb.price;
         pickedOptionNames.push(`${wb.name}(${fmtCurrency(wb.price)})`);
+      }
+    }
+
+    // 外观车漆单选（部分免费 / 部分 ¥6,000；5周年纪念版原厂冰川银不重复计费）
+    if (!trim.standardOptions.includes("paint")) {
+      const paint = PAINT_COLORS.find((p) => p.id === state.paintId);
+      if (paint && paint.price > 0) {
+        taxableOptionsSum += paint.price;
+        pickedOptionNames.push(`车漆·${paint.name}(${fmtCurrency(paint.price)})`);
       }
     }
 
@@ -2924,6 +3064,12 @@
     // 分享本页
     document.getElementById("sharePageBtn")?.addEventListener("click", () => {
       copyText(window.location.href, "已复制本攻略网页链接，可直接发给车友浏览！");
+    });
+
+    // 外观车漆可展开按钮
+    document.getElementById("paintToggleBtn")?.addEventListener("click", () => {
+      state.paintDrawerOpen = !state.paintDrawerOpen;
+      renderPaintPicker();
     });
 
     // 配置表分类筛选与“只看差异项”
