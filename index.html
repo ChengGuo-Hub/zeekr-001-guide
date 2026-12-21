@@ -6,7 +6,7 @@
   <title>极氪 001 购车全攻略｜2027款倒计时・配置对比・金融落地计算器・小红书提车秘籍</title>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta name="description" content="2027款极氪001购车全攻略：预售与正式上市双倒计时、95四驱/103后驱/103四驱/顶配/5周年纪念版深度配置对比、2026-2027购置税减半+城市车险定位+官方金融方案+6988终身延保计算器，以及小红书找销售要福利、极分返现、延保咸鱼攻略与高赞配件推荐。" />
-  <link rel="stylesheet" href="styles.css?v=2026122104" />
+  <link rel="stylesheet" href="styles.css?v=2026122105" />
 </head>
 <body>
   <!-- 顶部吸顶导航 -->
@@ -1021,19 +1021,53 @@
         <div>
           <p class="section-eyebrow">CURATED XIAOHONGSHU ACCESSORIES</p>
           <h2 class="section-title">小红书高推荐度极氪 001 必备配件清单</h2>
-          <p class="section-subtitle">精选车友圈实测闭眼入好物 · <strong>点击任意配件实拍图即可直接跳转小红书查看车主原帖与测评</strong></p>
+          <p class="section-subtitle">精选 20 篇车友圈实测好物 · 支持按物品类型筛选、按最新/最热/收藏多排序与往下刷加载更多 · <strong>点击图片直达小红书看实拍原帖</strong></p>
         </div>
-        <div class="filter-pills" id="accCategoryPills" role="tablist" aria-label="配件分类筛选">
-          <button type="button" class="pill active" data-acc-cat="all">全部推荐 (8)</button>
-          <button type="button" class="pill" data-acc-cat="protect">实用防护</button>
-          <button type="button" class="pill" data-acc-cat="sun">防晒隔热</button>
-          <button type="button" class="pill" data-acc-cat="storage">收纳舒适</button>
-          <button type="button" class="pill" data-acc-cat="outdoor">露营拓展</button>
+      </div>
+
+      <!-- 物品类型筛选 + 排序控制条 -->
+      <div class="xhs-toolbar">
+        <div class="xhs-toolbar-row">
+          <span class="xhs-tool-label">物品类型：</span>
+          <div class="filter-pills" id="accCategoryPills" role="tablist" aria-label="按物品类型筛选配件帖子">
+            <button type="button" class="pill active" data-acc-cat="all">全部物品 (20)</button>
+            <button type="button" class="pill" data-acc-cat="mat">脚垫/后备箱垫</button>
+            <button type="button" class="pill" data-acc-cat="sun">遮阳帘/太阳膜</button>
+            <button type="button" class="pill" data-acc-cat="storage">储物/收纳盒</button>
+            <button type="button" class="pill" data-acc-cat="protect">中控膜/防踢护板</button>
+            <button type="button" class="pill" data-acc-cat="comfort">头枕/舒适内饰</button>
+            <button type="button" class="pill" data-acc-cat="outdoor">放电枪/露营装备</button>
+            <button type="button" class="pill" data-acc-cat="tech">车载数码/拓展</button>
+          </div>
+        </div>
+
+        <div class="xhs-toolbar-row xhs-sort-row">
+          <div class="xhs-sort-left">
+            <span class="xhs-tool-label">帖子排序：</span>
+            <div class="sort-pills" id="accSortPills" role="tablist" aria-label="帖子排序方式">
+              <button type="button" class="sort-pill active" data-sort="hot">🔥 最热（点赞浏览最多）</button>
+              <button type="button" class="sort-pill" data-sort="latest">🕒 最新</button>
+              <button type="button" class="sort-pill" data-sort="collects">⭐ 收藏多</button>
+            </div>
+          </div>
+          <span class="xhs-count-status" id="xhsCountStatus">共 20 篇推荐帖 · 当前已展示 8 篇</span>
         </div>
       </div>
 
       <div class="xhs-grid" id="accessoriesGrid">
-        <!-- 由 app.js 动态渲染 8 张小红书风格可点击图片卡片 -->
+        <!-- 由 app.js 动态渲染支持往下刷加载更多的小红书卡片 -->
+      </div>
+
+      <!-- 往下刷自动加载哨兵与底部控制栏 -->
+      <div class="xhs-feed-footer" id="xhsLoadSentinel">
+        <button type="button" class="btn-load-more" id="xhsLoadMoreBtn">
+          <span id="xhsLoadMoreText">继续往下刷 · 加载更多小红书推荐帖</span>
+        </button>
+        <p class="xhs-feed-note" id="xhsFeedEndNote" hidden>
+          已刷完当前筛选条件下的全部推荐帖 ·
+          <a href="https://www.xiaohongshu.com/search_result?keyword=%E6%9E%81%E6%B0%AA001%E9%85%8D%E4%BB%B6%E6%8E%A8%E8%8D%90" target="_blank" rel="noopener noreferrer" class="inline-link">去小红书搜索更多极氪 001 配件 ↗</a>
+        </p>
+        <p class="xhs-data-footnote">说明：帖子浏览、点赞、收藏与发布时间为基于小红书车友圈高赞实测笔记整理的参考热度快照，点击卡片图片即可直达小红书查看实时原帖。</p>
       </div>
 
       <div class="info-strip-note">
@@ -1075,6 +1109,6 @@
   <!-- 全局 Toast 提示 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=2026122104"></script>
+  <script src="app.js?v=2026122105"></script>
 </body>
 </html>

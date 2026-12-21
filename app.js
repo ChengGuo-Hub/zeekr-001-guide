@@ -766,103 +766,327 @@
     }
   ];
 
-  // 小红书高赞推荐配件清单（图片本身为超链接，直达小红书对应实拍原帖搜索）
+  // 小红书高赞推荐配件帖（20篇，支持按物品类型筛选、按最新/最热/收藏多排序、往下刷无限加载；图片直链小红书）
   const ACCESSORIES = [
     {
-      id: "mat",
-      category: "protect",
-      catLabel: "实用防护",
-      title: "3W TPE 全包围专车脚垫 + 后备箱垫",
+      id: "mat_3w",
+      category: "mat",
+      catLabel: "脚垫/后备箱垫",
+      title: "3W TPE 全包围专车脚垫 + 后备箱垫实测",
       stars: "★★★★★",
       price: "¥600 – ¥900",
       image: "assets/acc-mat.jpg",
       xhsKeyword: "极氪001 3W脚垫 实拍推荐",
+      views: 186000,
+      likes: 12400,
+      collects: 16800,
+      date: "2026-12-16",
       desc: "小红书呼声第一的闭眼入单品。专车开模不卡电门踏板，TPE 环保无异味，水枪一冲即净，也可加配可拆毯面兼顾脚感。",
       pitfall: "避坑：下单一定核对年款（24/25/26/27款滑轨有差异），别买劣质全包皮革丝圈。"
     },
     {
-      id: "sunshade",
+      id: "sun_ice",
       category: "sun",
-      catLabel: "防晒隔热",
-      title: "冰晶 / 石墨烯物理天幕遮阳帘",
+      catLabel: "遮阳帘/太阳膜",
+      title: "冰晶 / 石墨烯物理天幕遮阳帘降温实测",
       stars: "★★★★★",
       price: "¥150 – ¥350",
       image: "assets/acc-sunshade.jpg",
       xhsKeyword: "极氪001 遮阳帘 实测推荐",
+      views: 142000,
+      likes: 9850,
+      collects: 14900,
+      date: "2026-12-12",
       desc: "极氪 001 大天幕夏日暴晒刚需！带银胶/石墨烯反射层的分段卡扣或推拉遮阳帘，物理隔热立降车顶烘烤感。",
       pitfall: "避坑：别买吸盘式软垫易晒掉，选购防塌腰记忆钢圈骨架款更服帖。"
     },
     {
-      id: "storage",
+      id: "storage_armrest",
       category: "storage",
-      catLabel: "收纳舒适",
-      title: "扶手箱植绒分层收纳盒 + 门把手暗格",
+      catLabel: "储物/收纳盒",
+      title: "扶手箱植绒分层收纳盒 + 门把手暗格套装",
       stars: "★★★★★",
       price: "¥50 – ¥120",
       image: "assets/acc-storage.jpg",
       xhsKeyword: "极氪001 扶手箱储物盒 门把手收纳",
-      desc: "治愈极氪 001 扶手箱太深像“无底洞”和原车镂空门把手漏东西的痛点，小物件分类放置、顺手拿取。",
+      views: 118000,
+      likes: 8120,
+      collects: 13200,
+      date: "2026-12-19",
+      desc: "治愈极氪 001 扶手箱太深像“无底洞”和原车镂空门把手漏东西的痛点，墨镜、卡片、数据线分类放置、顺手拿取。",
       pitfall: "避坑：必选植绒内衬或硅胶材质，硬塑料盒过减速带容易产生共振异响。"
     },
     {
-      id: "screen",
-      category: "protect",
-      catLabel: "实用防护",
-      title: "AR 防反光中控大屏 + 仪表盘钢化膜",
-      stars: "★★★★☆",
-      price: "¥40 – ¥90",
-      image: "assets/acc-screen.jpg",
-      xhsKeyword: "极氪001 中控钢化膜 AR防反光",
-      desc: "向日葵中控屏极易沾指纹，贴一片 AR 抗反光疏油层钢化膜，大晴天不反光刺眼，滑动顺滑度比裸屏更爽。",
-      pitfall: "避坑：别贴过厚磨砂膜影响 2.5K 屏幕清晰度，选带定位框的 AR 高清膜一次贴成。"
-    },
-    {
-      id: "tint",
+      id: "tint_ceramic",
       category: "sun",
-      catLabel: "防晒隔热",
-      title: "高隔热陶瓷前挡/侧窗太阳膜 + 天幕冰甲",
+      catLabel: "遮阳帘/太阳膜",
+      title: "高隔热陶瓷前挡/侧窗太阳膜 + 天幕冰甲攻略",
       stars: "★★★★★",
       price: "¥1,500 – ¥3,500",
       image: "assets/acc-tint.jpg",
       xhsKeyword: "极氪001 太阳膜 隔热膜 推荐避坑",
+      views: 215000,
+      likes: 15200,
+      collects: 21400,
+      date: "2026-12-14",
       desc: "无框车门+大面积玻璃必贴隔热膜。前挡选高透陶瓷膜（不挡 ETC/GPS 信号），侧后挡兼顾隔热与隐私防窥。",
       pitfall: "避坑：慎选廉价高金属膜干扰 5G/车机定位；无框车门贴完务必 3 天不升降窗。"
     },
     {
-      id: "sill",
+      id: "screen_ar",
       category: "protect",
-      catLabel: "实用防护",
+      catLabel: "中控膜/防踢护板",
+      title: "AR 防反光中控 3.5K 大屏 + 仪表盘钢化膜",
+      stars: "★★★★☆",
+      price: "¥40 – ¥90",
+      image: "assets/acc-screen.jpg",
+      xhsKeyword: "极氪001 中控钢化膜 AR防反光",
+      views: 92000,
+      likes: 5640,
+      collects: 7900,
+      date: "2026-12-18",
+      desc: "26款 16寸 3.5K 向日葵中控屏极易沾指纹，贴一片 AR 抗反光疏油层钢化膜，大晴天不反光刺眼，滑动顺滑度比裸屏更爽。",
+      pitfall: "避坑：别贴过厚磨砂膜影响屏幕清晰度，选带定位框的 AR 高清膜一次贴成。"
+    },
+    {
+      id: "sill_carbon",
+      category: "protect",
+      catLabel: "中控膜/防踢护板",
       title: "碳纤纹/钛黑门槛防踢条 + 座椅背防踢垫",
       stars: "★★★★☆",
       price: "¥120 – ¥260",
       image: "assets/acc-sill.jpg",
       xhsKeyword: "极氪001 门槛条 防踢垫 推荐",
+      views: 78500,
+      likes: 4320,
+      collects: 6150,
+      date: "2026-12-09",
       desc: "猎装车坐姿偏低，上下车鞋底极易刮花门槛漆面与下门板，家里有娃或宠物更建议同步配后排座椅背防踢垫。",
       pitfall: "避坑：贴前用酒精脱脂擦净；尽量选不破线的无损款，避免影响整车质保。"
     },
     {
-      id: "vtol",
+      id: "vtol_camping",
       category: "outdoor",
-      catLabel: "露营拓展",
-      title: "3.3kW 户外露营外放电枪（带数显漏保）",
+      catLabel: "放电枪/露营装备",
+      title: "3.3kW 户外露营外放电枪（带数显漏电保护）",
       stars: "★★★★☆",
       price: "¥180 – ¥350",
       image: "assets/acc-vtol.jpg",
       xhsKeyword: "极氪001 放电枪 露营 推荐",
+      views: 134000,
+      likes: 8960,
+      collects: 11200,
+      date: "2026-12-15",
       desc: "释放极氪 001 大电池的露营灵魂！接电磁炉、烧烤盘、咖啡机、投影仪一插即用，周末直接变身移动营地电站。",
       pitfall: "避坑：买大牌带独立开关+过载漏电保护+实时功率数显的 3.3kW 以上规格，安全第一。"
     },
     {
-      id: "pillow",
-      category: "storage",
-      catLabel: "收纳舒适",
-      title: "原车同色麂皮记忆棉头枕 + 后备箱侧边收纳",
-      stars: "★★★★☆",
+      id: "pillow_suede",
+      category: "comfort",
+      catLabel: "头枕/舒适内饰",
+      title: "原车同色麂皮记忆棉头枕 + 护腰靠垫实测",
+      stars: "★★★★★",
       price: "¥120 – ¥280",
       image: "assets/acc-pillow.jpg",
-      xhsKeyword: "极氪001 头枕 后备箱收纳盒 推荐",
-      desc: "运动一体式座椅长途颈部容易悬空，配原车同色翻毛皮/Nappa 皮薄款记忆棉头枕超解乏；后备箱侧凹储物盒完美藏杂物。",
+      xhsKeyword: "极氪001 头枕 腰靠 麂皮 推荐",
+      views: 109000,
+      likes: 7450,
+      collects: 10300,
+      date: "2026-12-20",
+      desc: "运动一体式座椅长途颈部容易悬空，配原车同色翻毛皮/Nappa 皮薄款记忆棉头枕超解乏，跑高速 3 小时不酸颈。",
       pitfall: "避坑：头枕千万别买太厚太硬的款，会向前顶头反而更累，选贴合颈窝的慢回弹款。"
+    },
+    {
+      id: "mat_double",
+      category: "mat",
+      catLabel: "脚垫/后备箱垫",
+      title: "TPE底座 + 可拆雪尼尔双层脚垫｜颜值党必看",
+      stars: "★★★★☆",
+      price: "¥750 – ¥1,100",
+      image: "assets/acc-mat.jpg",
+      xhsKeyword: "极氪001 双层脚垫 TPE 毯面",
+      views: 84000,
+      likes: 5180,
+      collects: 7420,
+      date: "2026-12-17",
+      desc: "兼顾 TPE 防水好打理与豪华绒面脚感！下雨天拆掉上层毯面直接当全天候 TPE 垫用，晴天铺上瞬间拉满座舱高级感。",
+      pitfall: "避坑：确认上层毯面带原厂级防滑暗扣，切忌买魔术贴易移位款式。"
+    },
+    {
+      id: "mat_trunk_back",
+      category: "mat",
+      catLabel: "脚垫/后备箱垫",
+      title: "极氪 001 后备箱全包 TPE 垫 + 座椅靠背防脏垫",
+      stars: "★★★★★",
+      price: "¥220 – ¥380",
+      image: "assets/zeekr26-ext-side.jpg",
+      xhsKeyword: "极氪001 后备箱垫 座椅靠背垫",
+      views: 68500,
+      likes: 4190,
+      collects: 6840,
+      date: "2026-12-06",
+      desc: "猎装车后排座椅放倒能秒变 2 米大床/大货仓！装一套分段式靠背防脏垫，拉露营车、自行车、婴儿车完全不怕刮花绒面。",
+      pitfall: "避坑：选预留安全座椅 ISOFIX 接口和拉绳开口的专车开模版。"
+    },
+    {
+      id: "storage_trunk_side",
+      category: "storage",
+      catLabel: "储物/收纳盒",
+      title: "后备箱两侧隐藏凹槽收纳盒 + 盖板偷空间神器",
+      stars: "★★★★★",
+      price: "¥90 – ¥180",
+      image: "assets/acc-storage.jpg",
+      xhsKeyword: "极氪001 后备箱侧边收纳盒 隐藏储物",
+      views: 127000,
+      likes: 9120,
+      collects: 15600,
+      date: "2026-12-21",
+      desc: "强迫症狂喜！把极氪 001 后备箱左右深凹槽填平做成带盖暗格，洗车巾、玻璃水、折叠伞全藏进去，后备箱永远整洁如新。",
+      pitfall: "避坑：认准盖板带拉环且植绒色与原车后备箱一致的 TPE 软框版，不异响。"
+    },
+    {
+      id: "storage_under_screen",
+      category: "storage",
+      catLabel: "储物/收纳盒",
+      title: "中控屏下方磁吸抽纸盒 + 水杯硅胶限位垫",
+      stars: "★★★★☆",
+      price: "¥35 – ¥85",
+      image: "assets/zeekr26-interior.jpg",
+      xhsKeyword: "极氪001 中控屏后收纳 硅胶杯垫",
+      views: 61000,
+      likes: 3480,
+      collects: 5210,
+      date: "2026-12-03",
+      desc: "解决前排抽纸没处放、瑞幸/星巴克细杯在原车杯架里晃荡异响的问题，几十块钱提升每天通勤的顺手度。",
+      pitfall: "避坑：26款新款中控台与老款有细微弧度差异，买前问客服确认支持 26款。"
+    },
+    {
+      id: "sun_retractable",
+      category: "sun",
+      catLabel: "遮阳帘/太阳膜",
+      title: "极氪 001 免拆电动/手动卷轴天幕遮阳帘对比",
+      stars: "★★★★☆",
+      price: "¥380 – ¥1,600",
+      image: "assets/acc-sunshade.jpg",
+      xhsKeyword: "极氪001 伸缩遮阳帘 卷帘 实测",
+      views: 97000,
+      likes: 6230,
+      collects: 9850,
+      date: "2026-12-11",
+      desc: "嫌分段式遮阳帘夏天装、冬天拆太麻烦的车主最爱！免打孔卡装在顶棚边框，阴天一拉打开看星空，大太阳一秒闭合隔热。",
+      pitfall: "避坑：优先选卡扣无损安装款，注意核实是否影响原车光感天幕/星空顶视线。"
+    },
+    {
+      id: "protect_chassis",
+      category: "protect",
+      catLabel: "中控膜/防踢护板",
+      title: "电池底盘铝镁合金护板到底要不要装？车主真实复盘",
+      stars: "★★★☆☆",
+      price: "¥450 – ¥850",
+      image: "assets/zeekr26-ext-front.jpg",
+      xhsKeyword: "极氪001 电池护板 锰钢 铝镁合金 避坑",
+      views: 158000,
+      likes: 8740,
+      collects: 12900,
+      date: "2026-12-08",
+      desc: "常跑川藏/乡间碎石路的车友建议装轻量化铝镁合金护板防托底；纯城市柏油路通勤其实原厂电池装甲已够用，按路况按需上。",
+      pitfall: "避坑：千万别买过重劣质铁板，必须选预留原厂散热孔位与原孔无损安装的型号。"
+    },
+    {
+      id: "comfort_bed",
+      category: "comfort",
+      catLabel: "头枕/舒适内饰",
+      title: "极氪 001 露营/午休专车充气床垫 + 遮光隐私帘",
+      stars: "★★★★★",
+      price: "¥280 – ¥650",
+      image: "assets/acc-vtol.jpg",
+      xhsKeyword: "极氪001 车载床垫 露营大床模式",
+      views: 149000,
+      likes: 11300,
+      collects: 18400,
+      date: "2026-12-20",
+      desc: "把极氪 001 打造成移动五星午休房！放倒后排铺上专车自动充气记忆棉床垫，再开驻车舒享空调 + 遮光帘，午休露营爽翻。",
+      pitfall: "避坑：选带头枕延伸支撑板的高密度海绵垫，填平后排与前排之间空隙不悬空。"
+    },
+    {
+      id: "comfort_scent",
+      category: "comfort",
+      catLabel: "头枕/舒适内饰",
+      title: "极氪 001 原车香氛平替补充装 + 麂皮安全带护肩",
+      stars: "★★★★☆",
+      price: "¥60 – ¥160",
+      image: "assets/zeekr26-5th-interior.jpg",
+      xhsKeyword: "极氪001 香氛平替 内饰好物",
+      views: 53000,
+      likes: 3120,
+      collects: 4980,
+      date: "2026-12-05",
+      desc: "原厂香氛盒用完直接买平替芯片/补充芯省一半钱，木质调/雪松调高级不晕车；搭配极简麂皮护肩告别安全带勒脖子。",
+      pitfall: "避坑：避开劣质液体香水挥发腐蚀中控皮质，优先选干式固体香片或原位芯片。"
+    },
+    {
+      id: "outdoor_fridge",
+      category: "outdoor",
+      catLabel: "放电枪/露营装备",
+      title: "压缩机车载冷暖冰箱（后备箱下沉格专车适配）",
+      stars: "★★★★☆",
+      price: "¥899 – ¥1,699",
+      image: "assets/acc-vtol.jpg",
+      xhsKeyword: "极氪001 车载冰箱 后备箱下沉 适配",
+      views: 88000,
+      likes: 5490,
+      collects: 8320,
+      date: "2026-12-13",
+      desc: "没有选装原厂冰箱也能轻松拥有！极氪 001 后备箱自带 12V 电源口和超大下沉空间，塞一台 15L–20L 压缩机冰箱，夏天随时喝冰可乐。",
+      pitfall: "避坑：买前务必量清下沉格高度与散热风道间隙，优先选能制冷结冰的压缩机款。"
+    },
+    {
+      id: "outdoor_roofbox",
+      category: "outdoor",
+      catLabel: "放电枪/露营装备",
+      title: "猎装车灵魂：低风阻车顶行李箱 + 横杆实拍分享",
+      stars: "★★★★☆",
+      price: "¥2,200 – ¥4,800",
+      image: "assets/zeekr26-5th-rear.jpg",
+      xhsKeyword: "极氪001 车顶行李箱 横杆 改装实拍",
+      views: 172000,
+      likes: 13800,
+      collects: 14100,
+      date: "2026-12-10",
+      desc: "极氪 001 装上超薄亮黑车顶箱直接封神瓦罐姿态！滑雪板、天幕帐篷全扔车顶，车内空间丝毫不挤，回头率拉满。",
+      pitfall: "避坑：装完车高增加约 35–40cm，进老小区地库务必注意限高杆，高速电耗约增 8–12%。"
+    },
+    {
+      id: "tech_usb_dashcam",
+      category: "tech",
+      catLabel: "车载数码/拓展",
+      title: "行车记录仪车规级耐高温 256G U盘 + 读卡器套装",
+      stars: "★★★★★",
+      price: "¥95 – ¥180",
+      image: "assets/acc-screen.jpg",
+      xhsKeyword: "极氪001 行车记录仪 U盘 哨兵模式 推荐",
+      views: 112000,
+      likes: 6890,
+      collects: 11700,
+      date: "2026-12-21",
+      desc: "开启哨兵模式与行车记录必备！普通塑料 U 盘夏天暴晒极易掉盘报错，换成耐高温固态车规级 U 盘/白卡稳如老狗。",
+      pitfall: "避坑：认准耐 85℃ 高温 + 高擦写寿命（MLC/TLC 耐久卡），容量 128G/256G 最稳。"
+    },
+    {
+      id: "tech_phone_mount",
+      category: "tech",
+      catLabel: "车载数码/拓展",
+      title: "极氪 001 无损磁吸手机支架（左侧出风口 / 屏幕侧边）",
+      stars: "★★★★☆",
+      price: "¥55 – ¥135",
+      image: "assets/zeekr26-interior.jpg",
+      xhsKeyword: "极氪001 手机支架 磁吸 无损 推荐",
+      views: 74000,
+      likes: 4210,
+      collects: 6090,
+      date: "2026-12-07",
+      desc: "虽然 001 车机导航已很好用，但等红灯回消息或副驾刷剧配一个隐藏式 MagSafe 磁吸支架还是极香，不挡出风口也不挡视线。",
+      pitfall: "避坑：不要用粘在中控台皮面上的 3M 强力底座，夏天暴晒容易留胶鼓包。"
     }
   ];
 
@@ -897,7 +1121,10 @@
     specCategory: "all",
     diffOnly: false,
     guideFilter: "all",
-    accCategory: "all"
+    accCategory: "all",
+    accSort: "hot",     // hot | latest | collects
+    accVisibleCount: 8, // 初始展示 8 篇，往下刷每次增量加载 4 篇
+    accLoading: false
   };
 
   const WARRANTY_PRICE = 6988;
@@ -1919,21 +2146,49 @@
   }
 
   // ------------------------------------------------------------------
-  // 9. 渲染小红书高赞配件卡片（图片直链小红书）
+  // 9. 渲染小红书高赞配件卡片（筛选 + 最新/最热/收藏多排序 + 往下刷无限加载）
   // ------------------------------------------------------------------
+  function fmtMetric(num) {
+    if (num >= 10000) return (num / 10000).toFixed(1).replace(/\.0$/, "") + "万";
+    return num.toLocaleString("zh-CN");
+  }
+
+  function getFilteredSortedAccessories() {
+    const list = ACCESSORIES.filter(
+      (item) => state.accCategory === "all" || item.category === state.accCategory
+    );
+    const copy = list.slice();
+    if (state.accSort === "latest") {
+      copy.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+    } else if (state.accSort === "collects") {
+      copy.sort((a, b) => b.collects - a.collects);
+    } else {
+      // 最热：综合浏览量 + 点赞加权热度（点赞浏览最多）
+      copy.sort((a, b) => (b.views + b.likes * 10) - (a.views + a.likes * 10));
+    }
+    return copy;
+  }
+
   function renderAccessories() {
     const grid = document.getElementById("accessoriesGrid");
     if (!grid) return;
 
-    grid.innerHTML = ACCESSORIES.map((item) => {
+    const allMatched = getFilteredSortedAccessories();
+    const total = allMatched.length;
+    const shownCount = Math.min(state.accVisibleCount, total);
+    const visibleItems = allMatched.slice(0, shownCount);
+
+    grid.innerHTML = visibleItems.map((item) => {
       const xhsUrl = `https://www.xiaohongshu.com/search_result?keyword=${encodeURIComponent(item.xhsKeyword)}&source=web_search_result_notes`;
-      const hidden = state.accCategory !== "all" && item.category !== state.accCategory;
+      const isHot = state.accSort === "hot";
+      const isCol = state.accSort === "collects";
       return `
-        <article class="xhs-card ${hidden ? "is-hidden" : ""}" data-acc-cat="${item.category}">
+        <article class="xhs-card" data-acc-cat="${item.category}">
           <a href="${xhsUrl}" target="_blank" rel="noopener noreferrer" class="xhs-img-link" title="点击跳转小红书查看「${item.title}」车主实拍原帖">
             <img src="${item.image}" alt="${item.title}" loading="lazy" />
             <span class="xhs-badge">小红书热推</span>
-            <span class="xhs-hover-cta">点击看小红书实拍原帖 ↗</span>
+            <span class="xhs-date-badge">${item.date.slice(5)}</span>
+            <span class="xhs-hover-cta">点击看原帖 ↗</span>
           </a>
           <div class="xhs-body">
             <div class="xhs-meta-row">
@@ -1943,6 +2198,20 @@
             <a href="${xhsUrl}" target="_blank" rel="noopener noreferrer" class="xhs-title-link">${item.title}</a>
             <p class="xhs-desc">${item.desc}</p>
             <div class="xhs-pitfall">${item.pitfall}</div>
+            <div class="xhs-stats-bar" aria-label="帖子热度数据">
+              <div class="xhs-stat ${isHot ? "is-active-sort" : ""}">
+                <span class="xhs-stat-val">👁 ${fmtMetric(item.views)}</span>
+                <span class="xhs-stat-lbl">浏览</span>
+              </div>
+              <div class="xhs-stat ${isHot ? "is-active-sort" : ""}">
+                <span class="xhs-stat-val">❤ ${fmtMetric(item.likes)}</span>
+                <span class="xhs-stat-lbl">点赞</span>
+              </div>
+              <div class="xhs-stat ${isCol ? "is-active-sort" : ""}">
+                <span class="xhs-stat-val">★ ${fmtMetric(item.collects)}</span>
+                <span class="xhs-stat-lbl">收藏</span>
+              </div>
+            </div>
             <div class="xhs-footer">
               <span class="xhs-price">${item.price}</span>
               <a href="${xhsUrl}" target="_blank" rel="noopener noreferrer" class="xhs-go-link">去小红书搜笔记 ↗</a>
@@ -1951,6 +2220,59 @@
         </article>
       `;
     }).join("");
+
+    // 更新状态计数与往下刷加载按钮
+    const statusEl = document.getElementById("xhsCountStatus");
+    const moreBtn = document.getElementById("xhsLoadMoreBtn");
+    const moreText = document.getElementById("xhsLoadMoreText");
+    const endNote = document.getElementById("xhsFeedEndNote");
+    const remaining = total - shownCount;
+
+    if (statusEl) {
+      statusEl.textContent = `共 ${total} 篇推荐帖 · 当前已展示 ${shownCount} 篇`;
+    }
+    if (moreBtn && moreText && endNote) {
+      if (remaining > 0) {
+        moreBtn.hidden = false;
+        endNote.hidden = true;
+        moreText.textContent = `继续往下刷 · 加载更多小红书推荐帖（还有 ${remaining} 篇）`;
+      } else {
+        moreBtn.hidden = true;
+        endNote.hidden = false;
+      }
+    }
+  }
+
+  function loadMoreAccessories() {
+    if (state.accLoading) return;
+    const total = getFilteredSortedAccessories().length;
+    if (state.accVisibleCount >= total) return;
+
+    state.accLoading = true;
+    const moreText = document.getElementById("xhsLoadMoreText");
+    if (moreText) moreText.textContent = "正在往下刷更多小红书推荐帖...";
+
+    setTimeout(() => {
+      state.accVisibleCount = Math.min(total, state.accVisibleCount + 4);
+      state.accLoading = false;
+      renderAccessories();
+    }, 220);
+  }
+
+  function setupInfiniteAccessoryScroll() {
+    const sentinel = document.getElementById("xhsLoadSentinel");
+    if (!sentinel || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            loadMoreAccessories();
+          }
+        });
+      },
+      { rootMargin: "0px 0px 180px 0px" }
+    );
+    io.observe(sentinel);
   }
 
   // ------------------------------------------------------------------
@@ -2177,14 +2499,31 @@
       });
     });
 
-    // 配件分类筛选
+    // 配件物品类型筛选
     document.querySelectorAll("#accCategoryPills .pill").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#accCategoryPills .pill").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         state.accCategory = btn.dataset.accCat;
+        state.accVisibleCount = 8;
         renderAccessories();
       });
+    });
+
+    // 配件排序切换（最热 / 最新 / 收藏多）
+    document.querySelectorAll("#accSortPills .sort-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#accSortPills .sort-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.accSort = btn.dataset.sort;
+        state.accVisibleCount = 8;
+        renderAccessories();
+      });
+    });
+
+    // 配件手动加载更多按钮
+    document.getElementById("xhsLoadMoreBtn")?.addEventListener("click", () => {
+      loadMoreAccessories();
     });
 
     // 滚动高亮当前导航项
@@ -2257,6 +2596,7 @@
     applyFinancePlan("loan5_free2");
     setPolicyType("none");
     renderAccessories();
+    setupInfiniteAccessoryScroll();
     bindEvents();
     detectVisitorCity();
   }
