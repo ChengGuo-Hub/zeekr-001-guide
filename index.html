@@ -6,7 +6,7 @@
   <title>极氪 001 购车全攻略｜2027款倒计时・配置对比・金融落地计算器・小红书提车秘籍</title>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta name="description" content="2027款极氪001购车全攻略：预售与正式上市双倒计时、95四驱/103后驱/103四驱/顶配/5周年纪念版深度配置对比、2026-2027购置税减半+城市车险定位+官方金融方案+6988终身延保计算器，以及小红书找销售要福利、极分返现、延保咸鱼攻略与高赞配件推荐。" />
-  <link rel="stylesheet" href="styles.css?v=2026122109" />
+  <link rel="stylesheet" href="styles.css?v=2026122110" />
 </head>
 <body>
   <!-- 顶部吸顶导航 -->
@@ -354,7 +354,7 @@
                 <span class="field-hint" id="basePriceRefHint">往年官方指导价参考：¥269,800</span>
               </div>
               <div class="field-group">
-                <label for="noThresholdInput">当前无门槛补贴（官方直减）<span class="policy-live-tag">默认 -¥20,200</span></label>
+                <label for="noThresholdInput">当前无门槛补贴（官方直减）<span class="policy-live-tag" id="noThresholdBadge">贷5年免2年 -¥20,200</span></label>
                 <div class="input-with-unit">
                   <span class="unit-prefix">-¥</span>
                   <input type="number" id="noThresholdInput" value="20200" min="0" max="100000" step="100" />
@@ -362,11 +362,11 @@
                 <div class="mini-quick-btns">
                   <label class="inline-switch-chip">
                     <input type="checkbox" id="noThresholdToggle" checked />
-                    <span>计入无门槛减 20,200</span>
+                    <span id="noThresholdToggleText">计入官方立减 ¥20,200</span>
                   </label>
-                  <button type="button" class="mini-btn" id="resetNoThresholdBtn">恢复 ¥20,200</button>
+                  <button type="button" class="mini-btn" id="resetNoThresholdBtn">恢复当前方案补贴</button>
                 </div>
-                <span class="field-hint">当前无门槛直减 ¥20,200（直接降低开票价），后续正式上市按正式政策为准</span>
+                <span class="field-hint" id="noThresholdBreakdown">构成：10,000 保险补贴 + 10,000 金融补贴（选5年贷2年免息专享）+ 200 见面礼金；若选全款则为 10,000 保险补贴 + 12,000 金融补贴 + 200 见面礼金（共 ¥22,200），切换下方金融方案自动联动。后续正式上市按正式政策为准。</span>
               </div>
             </div>
           </div>
@@ -1184,6 +1184,6 @@
   <!-- 全局 Toast 提示 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=2026122109"></script>
+  <script src="app.js?v=2026122110"></script>
 </body>
 </html>

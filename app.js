@@ -1411,6 +1411,7 @@
     basePrice: 269800,
     noThresholdEnabled: true,
     noThresholdAmount: DEFAULT_NO_THRESHOLD,
+    noThresholdManual: false,
     districtKey: "none",
     policyType: "none", // none | newbuy | tradein | scrap（三选一互斥）
     newBuyRegionKey: "xian",
@@ -1909,6 +1910,46 @@
     });
   }
 
+  function getPlanNoThresholdConfig(planId) {
+    if (planId === "cash") {
+      return {
+        amount: 22200,
+        badge: "全款专享 -¥22,200",
+        shortDesc: "10,000保险补贴 + 12,000全款金融补贴 + 200见面礼金",
+        breakdown: "构成：10,000 保险补贴 + 12,000 金融补贴（选择全款购车专享）+ 200 见面礼金 = ¥22,200（若改选5年贷2年免息则为 ¥20,200）。后续正式上市按正式政策为准。"
+      };
+    }
+    if (planId === "loan5_free2") {
+      return {
+        amount: 20200,
+        badge: "贷5年免2年 -¥20,200",
+        shortDesc: "10,000保险补贴 + 10,000贷5年免2年金融补贴 + 200见面礼金",
+        breakdown: "构成：10,000 保险补贴 + 10,000 金融补贴（选择5年贷款2年免息专享）+ 200 见面礼金 = ¥20,200（若改选全款购车则为 10,000+12,000+200 = ¥22,200）。后续正式上市按正式政策为准。"
+      };
+    }
+    return {
+      amount: 10200,
+      badge: "基础直减 -¥10,200",
+      shortDesc: "10,000保险补贴 + 200见面礼金（不含专属金融补贴）",
+      breakdown: "当前为标准分期贷：含 10,000 保险补贴 + 200 见面礼金 = ¥10,200（10,000 金融补贴需选“贷款5年前2年免息”，12,000 金融补贴需选“全款购车”，也可按实际报价手动修改）。后续正式上市按正式政策为准。"
+    };
+  }
+
+  function syncNoThresholdUIForPlan(forceReset = false) {
+    const cfg = getPlanNoThresholdConfig(state.planId);
+    if (forceReset || !state.noThresholdManual) {
+      state.noThresholdAmount = cfg.amount;
+      const inp = document.getElementById("noThresholdInput");
+      if (inp) inp.value = String(cfg.amount);
+    }
+    const badge = document.getElementById("noThresholdBadge");
+    if (badge) badge.textContent = cfg.badge;
+    const toggleText = document.getElementById("noThresholdToggleText");
+    if (toggleText) toggleText.textContent = `计入官方立减 ${fmtCurrency(state.noThresholdAmount)}`;
+    const breakdown = document.getElementById("noThresholdBreakdown");
+    if (breakdown) breakdown.textContent = cfg.breakdown;
+  }
+
   function applyFinancePlan(planId) {
     const plan = FINANCE_PLANS.find((p) => p.id === planId);
     if (!plan) return;
@@ -1920,6 +1961,8 @@
         state.downPaymentPct = plan.defaultDownPct;
       }
     }
+
+    syncNoThresholdUIForPlan(false);
 
     const detailBox = document.getElementById("financeDetailControls");
     if (detailBox) detailBox.classList.toggle("is-hidden", plan.isCash);
@@ -2560,6 +2603,10 @@
     document.getElementById("bdVehiclePrice").textContent = fmtCurrency(vehicleGross);
     const noThrRow = document.getElementById("bdNoThresholdRow");
     noThrRow.hidden = noThresholdDiscount <= 0;
+    const noThrCfg = getPlanNoThresholdConfig(state.planId);
+    noThrRow.querySelector("span").textContent = state.noThresholdManual
+      ? "当前无门槛补贴（手填直减）"
+      : `当前无门槛补贴（${state.planId === "cash" ? "全款1万险+1.2万金+200礼" : state.planId === "loan5_free2" ? "贷5免2·1万险+1万金+200礼" : "1万险+200礼"}）`;
     document.getElementById("bdNoThreshold").textContent = `-${fmtCurrency(noThresholdDiscount)}`;
     document.getElementById("bdInvoicePrice").textContent = fmtCurrency(vehicleNet);
 
@@ -2673,7 +2720,7 @@
       `【极氪 001 购车预算单】`,
       `车型：${s.trimName}`,
       `选装：${opts}`,
-      `车价明细：指导价含选装 ${fmtCurrency(s.vehicleGross)}${s.noThresholdDiscount > 0 ? ` - 当前无门槛补贴 ${fmtCurrency(s.noThresholdDiscount)} = 折后开票价 ${fmtCurrency(s.vehicleNet)}` : ""}`,
+      `车价明细：指导价含选装 ${fmtCurrency(s.vehicleGross)}${s.noThresholdDiscount > 0 ? ` - 当前无门槛补贴 ${fmtCurrency(s.noThresholdDiscount)}（${getPlanNoThresholdConfig(state.planId).shortDesc}）= 折后开票价 ${fmtCurrency(s.vehicleNet)}` : ""}`,
       `金融方案：${financeDesc}`,
       `--------------------------------`,
       `・${s.isCash ? "全车款" : "车辆首付"}：${fmtCurrency(s.downPayment)}`,
@@ -2890,23 +2937,24 @@
       const val = Number(e.target.value);
       if (!Number.isNaN(val) && val >= 0) {
         state.noThresholdAmount = val;
+        state.noThresholdManual = true;
         state.noThresholdEnabled = val > 0;
         const cb = document.getElementById("noThresholdToggle");
         if (cb) cb.checked = state.noThresholdEnabled;
+        const toggleText = document.getElementById("noThresholdToggleText");
+        if (toggleText) toggleText.textContent = `计入官方立减 ${fmtCurrency(val)}`;
         recalculate();
       }
     });
 
     document.getElementById("resetNoThresholdBtn")?.addEventListener("click", () => {
       state.noThresholdEnabled = true;
-      state.noThresholdAmount = DEFAULT_NO_THRESHOLD;
+      state.noThresholdManual = false;
       const cb = document.getElementById("noThresholdToggle");
       const inp = document.getElementById("noThresholdInput");
       if (cb) cb.checked = true;
-      if (inp) {
-        inp.disabled = false;
-        inp.value = String(DEFAULT_NO_THRESHOLD);
-      }
+      if (inp) inp.disabled = false;
+      syncNoThresholdUIForPlan(true);
       recalculate();
     });
 
