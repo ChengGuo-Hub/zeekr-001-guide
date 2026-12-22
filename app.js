@@ -138,7 +138,6 @@
         "22英寸星辉锻造轮毂 + Brembo六活塞卡钳",
         "智能感应自动门套装（4门无框+脚踢尾门）",
         "浩瀚星空顶 + LV分区调光天幕",
-        "碳纤维外后视镜壳",
         "闭式双腔空气悬架 + 智能魔毯"
       ]
     },
@@ -159,7 +158,7 @@
         "标配专属冰川银黑撞顶 + 碳纤维风刀/尾翼 + 黑曜红麂皮内饰",
         "标配浩瀚星空顶 + 自动感应门 + 4680W 音响 + 极氪赛道软件"
       ],
-      standardOptions: ["paint", "contrastRoof", "autoDoor", "skyRoof"],
+      standardOptions: ["paint", "contrastRoof", "carbonWing", "carbonMirror", "autoDoor", "skyRoof"],
       wheelStandardTop: true,
       includedBadges: [
         "专属冰川银高定车漆 + 黑色撞色车顶",
@@ -460,13 +459,27 @@
     }
   ];
 
-  // 官方独立选装清单（已逐项核对 26 款焕新极氪 001 官方选配价；外观车漆见上方 PAINT_COLORS 可展开单选）
+  // 官方独立选装清单（已逐项核对 26 款焕新极氪 001 官方选配价；外观车漆见上方 PAINT_COLORS，内饰全系免费 ¥0）
   const OPTIONS = [
     {
       id: "contrastRoof",
       name: "撞色车顶",
       desc: "运动悬浮黑色撞色车顶（个性化撞色外观）",
       price: 2000,
+      taxable: true
+    },
+    {
+      id: "carbonWing",
+      name: "碳纤维风刃滑翔运动尾翼",
+      desc: "001 FR 同款空气动力学碳纤维运动大尾翼",
+      price: 14000,
+      taxable: true
+    },
+    {
+      id: "carbonMirror",
+      name: "碳纤维轻量化外后视镜壳体",
+      desc: "001 FR 同款轻量化真碳纤维外后视镜壳",
+      price: 8000,
       taxable: true
     },
     {
@@ -481,6 +494,13 @@
       name: "浩瀚星空顶套装",
       desc: "新一代 LV 分区智能调光天幕 + 星空氛围",
       price: 15000,
+      taxable: true
+    },
+    {
+      id: "eamesSeat",
+      name: "「伊姆斯躺椅」后排舒展模式",
+      desc: "4向电动超长腿托 + 2向电动脚踏 + 125°躺角（限时权益常免费赠送，享免时无需勾选）",
+      price: 6000,
       taxable: true
     },
     {
@@ -499,10 +519,19 @@
     },
     {
       id: "charger7kw",
-      name: "7kW 极氪智能家充桩",
-      desc: "含基础安装服务（单独开票，不计入整车购置税）",
+      name: "7kW 极氪交流家充桩套餐",
+      desc: "含基础安装服务（单独开票不计购置税；与 20kW 桩互斥）",
       price: 2999,
-      taxable: false
+      taxable: false,
+      exclusiveGroup: "charger"
+    },
+    {
+      id: "charger20kw",
+      name: "20kW 极氪直流家充桩套餐",
+      desc: "380V 三相电高速家充桩含基础安装（单独开票不计购置税；与 7kW 桩互斥）",
+      price: 13800,
+      taxable: false,
+      exclusiveGroup: "charger"
     }
   ];
 
@@ -2091,8 +2120,19 @@
       cb.addEventListener("change", () => {
         if (cb.disabled) return;
         const id = cb.dataset.optId;
-        if (cb.checked) state.selectedOptions.add(id);
-        else state.selectedOptions.delete(id);
+        const pickedOpt = OPTIONS.find((o) => o.id === id);
+        if (cb.checked) {
+          if (pickedOpt && pickedOpt.exclusiveGroup) {
+            OPTIONS.forEach((o) => {
+              if (o.exclusiveGroup === pickedOpt.exclusiveGroup && o.id !== id) {
+                state.selectedOptions.delete(o.id);
+              }
+            });
+          }
+          state.selectedOptions.add(id);
+        } else {
+          state.selectedOptions.delete(id);
+        }
         renderOptionsGrid();
         recalculate();
       });
