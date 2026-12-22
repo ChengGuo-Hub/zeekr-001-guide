@@ -2326,6 +2326,44 @@
     return Math.round((COMPULSORY_INS_BASE + commercial) / 50) * 50;
   }
 
+  function updateInsuranceSourceBar() {
+    const formulaEl = document.getElementById("insFormulaLine");
+    const noteEl = document.getElementById("insOriginNote");
+    const searchLink = document.getElementById("insCitySearchLink");
+    if (!formulaEl && !searchLink) return;
+
+    const trim = getCurrentTrim();
+    const base = Math.max(COMPULSORY_INS_BASE, Number(state.cityBasePrice) || 8500);
+    const commercialBase = base - COMPULSORY_INS_BASE;
+    const factor = typeof trim.insFactor === "number" ? trim.insFactor : 1.0;
+    const commercialScaled = Math.round(commercialBase * factor);
+    const modelQuote = calcTrimInsurance(base, trim);
+
+    const cleanCity = (state.cityName || "杭州市").replace("（全市）", "");
+    const searchCity = state.cityFallback
+      ? (state.provinceKey !== "fallback" ? state.provinceName : "杭州市")
+      : cleanCity;
+    const locLabel = state.cityFallback ? "杭州市（兜底基准）" : cleanCity;
+
+    if (formulaEl) {
+      if (state.insuranceManual) {
+        formulaEl.textContent = `当前采用您手填保费 ${fmtCurrency(state.insurance)}（本模型对「${locLabel}·${trim.shortName}」估算为 ${fmtCurrency(modelQuote)} = 交强 ¥950 + 商业险 ¥${commercialBase.toLocaleString("zh-CN")} × ${factor.toFixed(2)}）`;
+      } else {
+        formulaEl.textContent = `${fmtCurrency(modelQuote)} = 交强险 ¥950（法定统一） + ${locLabel}商业险基准 ¥${commercialBase.toLocaleString("zh-CN")} × ${trim.shortName} 系数 ${factor.toFixed(2)}（≈¥${commercialScaled.toLocaleString("zh-CN")}，按50元取整）`;
+      }
+    }
+
+    if (noteEl) {
+      noteEl.innerHTML = `<strong>数据说明：</strong>真实车险保费需险企凭车架号/身份证核保，公开网页并无全国 140+ 地市免登录的极氪 001 保费表。当前数字为「交强险 ¥950 + <strong>${locLabel}基准 ${fmtCurrency(base)}</strong> 按车型车损系数（${trim.insNote}）」综合估算，并非抓取自单一网页；点下方可直接查「<strong>${searchCity}</strong>」当地极氪 001 公开保费实测：`;
+    }
+
+    if (searchLink) {
+      const kw = `${searchCity} 极氪001 ${trim.shortName} 首年保险 多少钱`;
+      searchLink.href = `https://www.baidu.com/s?wd=${encodeURIComponent(kw)}`;
+      searchLink.textContent = `查「${searchCity}」极氪001 ${trim.shortName} 首年保费实测（免登录）↗`;
+    }
+  }
+
   function populateProvinceSelect() {
     const provSel = document.getElementById("provinceSelect");
     if (!provSel) return;
@@ -2415,6 +2453,8 @@
       remark.classList.remove("is-fallback");
       remark.innerHTML = `已使用您手动输入的首年保险费 <strong>${fmtCurrency(state.insurance)}</strong>（当前 ${fullLoc} 参考价为 ${fmtCurrency(trimQuote)}，重选上方省/市可恢复）。`;
     }
+
+    updateInsuranceSourceBar();
   }
 
   function matchRegionAndCity(candidates) {
@@ -2531,6 +2571,7 @@
       }
     }
 
+    updateInsuranceSourceBar();
     recalculate();
   }
 
@@ -3447,6 +3488,7 @@
           remark.classList.remove("is-fallback");
           remark.innerHTML = `已切换为您手动输入的首年保险费 <strong>${fmtCurrency(val)}</strong>（如需恢复对应地市参考价，可重新选择上方省/市）。`;
         }
+        updateInsuranceSourceBar();
         recalculate();
       }
     });

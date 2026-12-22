@@ -6,7 +6,7 @@
   <title>极氪 001 购车全攻略｜2027款倒计时・配置对比・金融落地计算器・小红书提车秘籍</title>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta name="description" content="2027款极氪001购车全攻略：预售与正式上市双倒计时、95四驱/103后驱/103四驱/顶配/5周年纪念版深度配置对比、2026-2027购置税减半+城市车险定位+官方金融方案+6988终身延保计算器，以及小红书找销售要福利、极分返现、延保咸鱼攻略与高赞配件推荐。" />
-  <link rel="stylesheet" href="styles.css?v=2026122203" />
+  <link rel="stylesheet" href="styles.css?v=2026122204" />
 </head>
 <body>
   <!-- 顶部吸顶导航 -->
@@ -713,15 +713,18 @@
               <p class="insurance-remark" id="insuranceRemark">
                 当前按 <strong>浙江省·杭州市参考保险价 ¥8,500</strong> 计算（含 ¥950 交强险 + 200万/300万三者 + 车损险，已随上方所选车型版本自动联动，支持直接修改）。
               </p>
-              <!-- 车险报价信息来源与核验入口 -->
-              <div class="policy-source-bar ins-source-bar">
-                <span class="psb-badge">报价信息来源</span>
-                <span class="psb-date">交强险全国统一 ¥950 + 新能源车险条款与地区/车价系数综合参考（非险企实时核保，以极氪 App / 险企实报价为准）</span>
+              <!-- 当前保费计算来源与所选地区免登录核验入口 -->
+              <div class="ins-source-box" id="insSourceBar">
+                <div class="isb-top">
+                  <span class="psb-badge">保费计算方式</span>
+                  <span class="isb-formula" id="insFormulaLine">¥8,500 = 交强险 ¥950（法定统一） + 杭州市商业险基准 ¥7,550 × 95四驱 Max 系数 1.00</span>
+                </div>
+                <p class="isb-note" id="insOriginNote">
+                  <strong>数据说明：</strong>车险实报价需险企按车架号/身份证核保，公开网页并无全国 140+ 地市免登录极氪 001 保费表。本金额由「交强险 ¥950 + 杭州基准 ¥8,500 按城市费率梯度与车型车损系数」模型估算得出，可点击下方查看当前所选地区的公开实测：
+                </p>
                 <div class="psb-links-group">
-                  <a href="https://www.iachina.cn/" target="_blank" rel="noopener noreferrer" class="psb-link">中国保险行业协会（条款依据）↗</a>
-                  <a href="https://www.zeekrlife.com/" target="_blank" rel="noopener noreferrer" class="psb-link">极氪官方服务（合作车险）↗</a>
-                  <a href="https://www.dongchedi.com/auto/series/5090" target="_blank" rel="noopener noreferrer" class="psb-link">懂车帝001车主保费参考 ↗</a>
-                  <a href="https://car.autohome.com.cn/config/series/6174.html" target="_blank" rel="noopener noreferrer" class="psb-link">汽车之家001车系参考 ↗</a>
+                  <a href="https://www.baidu.com/s?wd=%E6%9D%AD%E5%B7%9E+%E6%9E%81%E6%B0%AA001+%E9%A6%96%E5%B9%B4%E4%BF%9D%E9%99%A9+%E5%A4%9A%E5%B0%91%E9%92%B1" target="_blank" rel="noopener noreferrer" class="psb-link" id="insCitySearchLink">查「杭州市」极氪001首年保费实测（免登录）↗</a>
+                  <a href="https://www.autohome.com.cn/6091/price.html" target="_blank" rel="noopener noreferrer" class="psb-link">汽车之家·极氪001 车系报价参考（免登录）↗</a>
                 </div>
               </div>
             </div>
@@ -1222,6 +1225,6 @@
   <!-- 全局 Toast 提示 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=2026122203"></script>
+  <script src="app.js?v=2026122204"></script>
 </body>
 </html>
