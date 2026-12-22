@@ -2333,7 +2333,6 @@
 
     const currentTrim = getCurrentTrim();
     const base = state.cityBasePrice || 8500;
-    const baseRef = calcTrimInsurance(base, TRIMS[0]); // 以 95四驱 Max 为基准对照
     const locLabel = state.cityFallback
       ? "杭州兜底参考"
       : (state.provinceName === state.cityName.replace("（全市）", "") ? state.cityName : `${state.provinceName}·${state.cityName}`);
@@ -2344,15 +2343,11 @@
 
     pillsEl.innerHTML = TRIMS.map((t) => {
       const q = calcTrimInsurance(base, t);
-      const diff = q - baseRef;
-      const diffText = diff === 0 ? "基准" : diff > 0 ? `+¥${diff.toLocaleString("zh-CN")}` : `-¥${Math.abs(diff).toLocaleString("zh-CN")}`;
-      const diffCls = diff < 0 ? "is-lower" : diff > 0 ? "is-higher" : "";
       const active = t.id === currentTrim.id;
       return `
         <button type="button" class="tis-pill ${active ? "active" : ""}" data-ins-trim="${t.id}" title="${t.insNote || ""}">
           <span class="tis-pill-name">${t.shortName}</span>
           <span class="tis-pill-price">${fmtCurrency(q)}</span>
-          <span class="tis-pill-diff ${diffCls}">${diffText}</span>
         </button>
       `;
     }).join("");

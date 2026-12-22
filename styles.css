@@ -2449,21 +2449,6 @@ input[type="range"] {
   color: var(--accent);
 }
 
-.tis-pill-diff {
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-}
-
-.tis-pill-diff.is-lower {
-  color: var(--green);
-}
-
-.tis-pill-diff.is-higher {
-  color: #b45309;
-}
-
 /* 购置税说明盒 */
 .tax-info-card {
   display: flex;
