@@ -2380,6 +2380,90 @@ input[type="range"] {
   font-variant-numeric: tabular-nums;
 }
 
+/* 同城 5 个版本保费速览条 */
+.trim-insurance-strip {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid var(--border-light);
+}
+
+.tis-head {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.tis-pills {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.tis-pill {
+  border: 1.5px solid var(--border-light);
+  border-radius: 9px;
+  background: #ffffff;
+  padding: 7px 6px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.16s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.tis-pill:hover {
+  border-color: var(--border-strong);
+}
+
+.tis-pill.active {
+  border-color: var(--accent);
+  background: #fff6f3;
+  box-shadow: 0 0 0 2px rgba(232, 78, 27, 0.1);
+}
+
+.tis-pill-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  line-height: 1.25;
+}
+
+.tis-pill.active .tis-pill-name {
+  color: var(--text-primary);
+}
+
+.tis-pill-price {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.tis-pill.active .tis-pill-price {
+  color: var(--accent);
+}
+
+.tis-pill-diff {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tis-pill-diff.is-lower {
+  color: var(--green);
+}
+
+.tis-pill-diff.is-higher {
+  color: #b45309;
+}
+
 /* 购置税说明盒 */
 .tax-info-card {
   display: flex;
@@ -4038,6 +4122,13 @@ input[type="range"] {
   }
   .paint-option-btn {
     padding: 8px 9px;
+  }
+  .tis-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .tis-pill:last-child {
+    grid-column: 1 / -1;
   }
   .finance-plan-grid {
     grid-template-columns: 1fr;

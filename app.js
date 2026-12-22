@@ -68,7 +68,9 @@
       ],
       standardOptions: [],
       wheelStandardTop: false,
-      includedBadges: []
+      includedBadges: [],
+      insFactor: 1.0,
+      insNote: "26.98万双电机四驱 · 基准保费"
     },
     {
       id: "103rwd",
@@ -89,7 +91,9 @@
       ],
       standardOptions: [],
       wheelStandardTop: false,
-      includedBadges: []
+      includedBadges: [],
+      insFactor: 0.95,
+      insNote: "26.98万单电机后驱 · 车损赔付系数略低于四驱"
     },
     {
       id: "103awd",
@@ -113,7 +117,9 @@
       includedBadges: [
         "闭式双腔空气悬架 + CCD 电磁减振 + 智能魔毯",
         "21英寸运动轮毂（仍可选升级四活塞 / 22寸六活塞）"
-      ]
+      ],
+      insFactor: 1.07,
+      insNote: "29.98万 + 闭式双腔空悬 · 车损基数上浮"
     },
     {
       id: "103ultraplus",
@@ -139,7 +145,9 @@
         "智能感应自动门套装（4门无框+脚踢尾门）",
         "浩瀚星空顶 + LV分区调光天幕",
         "闭式双腔空气悬架 + 智能魔毯"
-      ]
+      ],
+      insFactor: 1.15,
+      insNote: "32.98万 + 自动门/星空顶/22寸六活塞 · 高配置车损"
     },
     {
       id: "anniv5",
@@ -166,7 +174,9 @@
         "智能感应自动门套装（4门无框+脚踢尾门）",
         "浩瀚星空顶 + 水墨色LV分区调光天幕",
         "原厂 KW 绞牙避震 + 碳纤维风刀/尾翼/后视镜"
-      ]
+      ],
+      insFactor: 1.25,
+      insNote: "36.50万 + KW绞牙/碳纤维套件 · 最高车损与零整比"
     }
   ];
 
@@ -1554,6 +1564,7 @@
     cityDetected: false,
     cityFallback: true,
     detectedCityRaw: "",
+    cityBasePrice: 8500,
     insurance: 8500,
     insuranceManual: false,
     includeWarranty: false,
@@ -1919,6 +1930,7 @@
     renderWheelBundleGrid();
     renderPaintPicker();
     renderOptionsGrid();
+    syncInsuranceDisplayForTrim();
     recalculate();
   }
 
@@ -2302,13 +2314,64 @@
   }
 
   // ------------------------------------------------------------------
-  // 7. 省 → 市 二级联动车险选择器 & 自动地理定位（兜底严格按杭州 ¥8,500 并备注）
+  // 7. 省 → 市 × 车型版本联动车险选择器 & 自动地理定位（兜底按杭州基准 ¥8,500 按车型车损系数核算）
   // ------------------------------------------------------------------
+  const COMPULSORY_INS_BASE = 950; // 全国统一交强险 950 元
+
+  function calcTrimInsurance(cityBasePrice, trim) {
+    const base = Math.max(COMPULSORY_INS_BASE, Number(cityBasePrice) || 8500);
+    const t = trim || getCurrentTrim();
+    const factor = typeof t.insFactor === "number" ? t.insFactor : 1.0;
+    const commercial = (base - COMPULSORY_INS_BASE) * factor;
+    return Math.round((COMPULSORY_INS_BASE + commercial) / 50) * 50;
+  }
+
+  function renderTrimInsuranceStrip() {
+    const pillsEl = document.getElementById("trimInsPills");
+    const headEl = document.getElementById("trimInsHead");
+    if (!pillsEl) return;
+
+    const currentTrim = getCurrentTrim();
+    const base = state.cityBasePrice || 8500;
+    const baseRef = calcTrimInsurance(base, TRIMS[0]); // 以 95四驱 Max 为基准对照
+    const locLabel = state.cityFallback
+      ? "杭州兜底参考"
+      : (state.provinceName === state.cityName.replace("（全市）", "") ? state.cityName : `${state.provinceName}·${state.cityName}`);
+
+    if (headEl) {
+      headEl.textContent = `${locLabel} · 5 个版本首年参考全险对比（交强 ¥950 + 车损/三者按车价与零整比区分，点击可一键切换）：`;
+    }
+
+    pillsEl.innerHTML = TRIMS.map((t) => {
+      const q = calcTrimInsurance(base, t);
+      const diff = q - baseRef;
+      const diffText = diff === 0 ? "基准" : diff > 0 ? `+¥${diff.toLocaleString("zh-CN")}` : `-¥${Math.abs(diff).toLocaleString("zh-CN")}`;
+      const diffCls = diff < 0 ? "is-lower" : diff > 0 ? "is-higher" : "";
+      const active = t.id === currentTrim.id;
+      return `
+        <button type="button" class="tis-pill ${active ? "active" : ""}" data-ins-trim="${t.id}" title="${t.insNote || ""}">
+          <span class="tis-pill-name">${t.shortName}</span>
+          <span class="tis-pill-price">${fmtCurrency(q)}</span>
+          <span class="tis-pill-diff ${diffCls}">${diffText}</span>
+        </button>
+      `;
+    }).join("");
+
+    pillsEl.querySelectorAll("[data-ins-trim]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.insuranceManual = false;
+        selectTrim(btn.dataset.insTrim);
+      });
+    });
+  }
+
   function populateProvinceSelect() {
     const provSel = document.getElementById("provinceSelect");
     if (!provSel) return;
+    const trim = getCurrentTrim();
+    const hzQuote = calcTrimInsurance(8500, trim);
     const opts = [
-      `<option value="fallback">未查到/其他地区（默认按杭州 ¥8,500）</option>`,
+      `<option value="fallback">未查到/其他地区（按杭州·${trim.shortName} ¥${hzQuote.toLocaleString("zh-CN")}）</option>`,
       ...INSURANCE_REGIONS.map(
         (p) => `<option value="${p.key}">${p.name}（${p.cities.length}市参考）</option>`
       )
@@ -2321,19 +2384,78 @@
   function populateCitySelectForProvince(provKey) {
     const citySel = document.getElementById("citySelect");
     if (!citySel) return;
+    const trim = getCurrentTrim();
+    const hzQuote = calcTrimInsurance(8500, trim);
     const prov = INSURANCE_REGIONS.find((p) => p.key === provKey);
     if (!prov) {
-      citySel.innerHTML = `<option value="fallback_hz">未查到城市（按杭州参考 ¥8,500）</option>`;
+      citySel.innerHTML = `<option value="fallback_hz">未查到城市（按杭州·${trim.shortName} ¥${hzQuote.toLocaleString("zh-CN")}）</option>`;
       citySel.value = "fallback_hz";
       return;
     }
     const cityOpts = [
-      ...prov.cities.map(
-        (c) => `<option value="${c.key}">${c.name}（参考 ¥${c.price.toLocaleString("zh-CN")}）</option>`
-      ),
-      `<option value="fallback_hz">本省其他未列明地市（按杭州参考 ¥8,500）</option>`
+      ...prov.cities.map((c) => {
+        const q = calcTrimInsurance(c.price, trim);
+        return `<option value="${c.key}">${c.name}（${trim.shortName} 参考 ¥${q.toLocaleString("zh-CN")}）</option>`;
+      }),
+      `<option value="fallback_hz">本省其他未列明地市（按杭州·${trim.shortName} ¥${hzQuote.toLocaleString("zh-CN")}）</option>`
     ];
     citySel.innerHTML = cityOpts.join("");
+  }
+
+  function syncInsuranceDisplayForTrim() {
+    const trim = getCurrentTrim();
+    const provSel = document.getElementById("provinceSelect");
+    const citySel = document.getElementById("citySelect");
+    const insInput = document.getElementById("insuranceInput");
+    const quoteLoc = document.getElementById("cityQuoteLoc");
+    const quoteVal = document.getElementById("cityQuoteVal");
+    const remark = document.getElementById("insuranceRemark");
+    const detectText = document.getElementById("cityDetectText");
+
+    const hzQuote = calcTrimInsurance(8500, trim);
+    const fallbackOpt = provSel?.querySelector('option[value="fallback"]');
+    if (fallbackOpt) {
+      fallbackOpt.textContent = `未查到/其他地区（按杭州·${trim.shortName} ¥${hzQuote.toLocaleString("zh-CN")}）`;
+    }
+
+    // 刷新当前省份下各城市的下拉报价（按最新所选版本展示）
+    populateCitySelectForProvince(state.provinceKey);
+    if (citySel && state.cityKey) {
+      citySel.value = state.cityKey;
+    }
+
+    const trimQuote = calcTrimInsurance(state.cityBasePrice, trim);
+    const fullLoc = state.cityFallback
+      ? (state.provinceKey !== "fallback" ? `${state.provinceName} · 其他未列明地市` : "未识别城市（杭州兜底）")
+      : (state.provinceName === state.cityName.replace("（全市）", "") ? state.cityName : `${state.provinceName} · ${state.cityName}`);
+
+    if (!state.insuranceManual) {
+      state.insurance = trimQuote;
+      if (insInput) insInput.value = String(trimQuote);
+      if (quoteLoc) quoteLoc.textContent = `${fullLoc} · ${trim.shortName}`;
+      if (quoteVal) {
+        quoteVal.textContent = state.cityFallback
+          ? `按杭州·${trim.shortName} 参考 ${fmtCurrency(trimQuote)}`
+          : `${trim.shortName} 首年参考全险 ${fmtCurrency(trimQuote)}`;
+      }
+      if (detectText && !state.cityFallback) {
+        detectText.textContent = `当前城市：${fullLoc}｜${trim.shortName} 首年参考全险 ${fmtCurrency(trimQuote)}`;
+      }
+      if (remark) {
+        if (state.cityFallback) {
+          remark.classList.add("is-fallback");
+          remark.innerHTML = `<strong>备注：</strong>未查到您所在城市报价，当前按 <strong>浙江省·杭州市 · ${trim.fullName}</strong> 参考保险价 <strong>${fmtCurrency(trimQuote)}</strong> 计算（杭州基准 ¥8,500 按车型车损系数：${trim.insNote}；支持上方手改）。`;
+        } else {
+          remark.classList.remove("is-fallback");
+          remark.innerHTML = `当前按 <strong>${fullLoc} · ${trim.fullName}</strong> 首年参考全险 <strong>${fmtCurrency(trimQuote)}</strong> 计算（含 ¥950 交强险 + 200万/300万三者 + 车损险；${trim.insNote}，支持上方直接修改）。`;
+        }
+      }
+    } else if (remark) {
+      remark.classList.remove("is-fallback");
+      remark.innerHTML = `已使用您手动输入的首年保险费 <strong>${fmtCurrency(state.insurance)}</strong>（当前 ${fullLoc}·${trim.shortName} 参考价为 ${fmtCurrency(trimQuote)}，点击上方版本标签或重选省市可恢复）。`;
+    }
+
+    renderTrimInsuranceStrip();
   }
 
   function matchRegionAndCity(candidates) {
@@ -2377,63 +2499,68 @@
     const insInput = document.getElementById("insuranceInput");
     const quoteLoc = document.getElementById("cityQuoteLoc");
     const quoteVal = document.getElementById("cityQuoteVal");
+    const trim = getCurrentTrim();
 
     if (provObj && cityObj && !isFallback) {
+      const trimQuote = calcTrimInsurance(cityObj.price, trim);
       state.provinceKey = provObj.key;
       state.cityKey = cityObj.key;
       state.provinceName = provObj.name;
       state.cityName = cityObj.name;
+      state.cityBasePrice = cityObj.price;
       state.cityFallback = false;
       state.cityDetected = true;
-      state.insurance = cityObj.price;
+      state.insurance = trimQuote;
       state.insuranceManual = false;
 
       if (provSel) provSel.value = provObj.key;
       populateCitySelectForProvince(provObj.key);
       if (citySel) citySel.value = cityObj.key;
-      if (insInput) insInput.value = String(cityObj.price);
+      if (insInput) insInput.value = String(trimQuote);
 
       const fullLoc = provObj.name === cityObj.name.replace("（全市）", "")
         ? cityObj.name
         : `${provObj.name} · ${cityObj.name}`;
 
-      if (quoteLoc) quoteLoc.textContent = fullLoc;
-      if (quoteVal) quoteVal.textContent = `该市首年参考全险 ${fmtCurrency(cityObj.price)}`;
+      if (quoteLoc) quoteLoc.textContent = `${fullLoc} · ${trim.shortName}`;
+      if (quoteVal) quoteVal.textContent = `${trim.shortName} 首年参考全险 ${fmtCurrency(trimQuote)}`;
 
       if (banner && detectText) {
         banner.querySelector(".status-dot").className = "status-dot success";
         detectText.textContent = fromManualSelect
-          ? `已选择：${fullLoc}（参考首年全险 ${fmtCurrency(cityObj.price)}）`
-          : `已自动定位到：${fullLoc}，已匹配该市参考保费`;
+          ? `已选择：${fullLoc}｜${trim.shortName} 首年参考全险 ${fmtCurrency(trimQuote)}`
+          : `已自动定位到：${fullLoc}，已按「${trim.shortName}」匹配当地参考保费`;
       }
       if (remark) {
         remark.classList.remove("is-fallback");
-        remark.innerHTML = `当前按 <strong>${fullLoc}首年参考保险价 ${fmtCurrency(cityObj.price)}</strong> 计算（含 950 元交强险 + 200万/300万三者 + 车损险，支持上方直接修改）。`;
+        remark.innerHTML = `当前按 <strong>${fullLoc} · ${trim.fullName}</strong> 首年参考全险 <strong>${fmtCurrency(trimQuote)}</strong> 计算（含 ¥950 交强险 + 200万/300万三者 + 车损险；${trim.insNote}，支持上方直接修改）。`;
       }
     } else {
       const keepProvKey = provObj ? provObj.key : "fallback";
+      const trimQuote = calcTrimInsurance(8500, trim);
       state.provinceKey = keepProvKey;
       state.cityKey = "fallback_hz";
-      state.provinceName = "浙江省";
+      state.provinceName = provObj ? provObj.name : "浙江省";
       state.cityName = "杭州市";
+      state.cityBasePrice = 8500;
       state.cityFallback = true;
       state.cityDetected = false;
-      state.insurance = 8500;
+      state.insurance = trimQuote;
       state.insuranceManual = false;
 
       if (provSel) provSel.value = keepProvKey;
       populateCitySelectForProvince(keepProvKey);
       if (citySel) citySel.value = "fallback_hz";
-      if (insInput) insInput.value = "8500";
+      if (insInput) insInput.value = String(trimQuote);
 
-      if (quoteLoc) quoteLoc.textContent = provObj ? `${provObj.name} · 其他未列明地市` : "未识别城市（杭州兜底）";
-      if (quoteVal) quoteVal.textContent = "按杭州参考价 ¥8,500";
+      if (quoteLoc) quoteLoc.textContent = provObj ? `${provObj.name} · 其他未列明地市 · ${trim.shortName}` : `未识别城市（杭州兜底 · ${trim.shortName}）`;
+      if (quoteVal) quoteVal.textContent = `按杭州·${trim.shortName} 参考 ${fmtCurrency(trimQuote)}`;
 
       const reason = rawDetectedName
-        ? `识别到地区“${rawDetectedName}”暂无对应地市报价，已默认按杭州 ¥8,500 测算`
+        ? `识别到地区“${rawDetectedName}”暂无对应地市报价，已默认按杭州·${trim.shortName} ${fmtCurrency(trimQuote)} 测算`
         : provObj
-          ? `已选 ${provObj.name} 未列明地市，当前按杭州参考价 ¥8,500 测算`
-          : "未能自动获取所在城市（或处于代理/隐私网络），已默认按杭州 ¥8,500 测算";
+          ? `已选 ${provObj.name} 未列明地市，当前按杭州·${trim.shortName} ${fmtCurrency(trimQuote)} 测算`
+          : `未能自动获取所在城市（或处于代理/隐私网络），已默认按杭州·${trim.shortName} ${fmtCurrency(trimQuote)} 测算`;
 
       if (banner && detectText) {
         banner.querySelector(".status-dot").className = "status-dot fallback";
@@ -2441,10 +2568,11 @@
       }
       if (remark) {
         remark.classList.add("is-fallback");
-        remark.innerHTML = `<strong>备注：</strong>未查到您所在城市报价，当前按 <strong>浙江省·杭州市参考保险价 ¥8,500</strong> 计算（支持在上方输入框自行修改实际保费）。`;
+        remark.innerHTML = `<strong>备注：</strong>未查到您所在城市报价，当前按 <strong>浙江省·杭州市 · ${trim.fullName}</strong> 参考保险价 <strong>${fmtCurrency(trimQuote)}</strong> 计算（杭州基准 ¥8,500 按车型车损系数：${trim.insNote}；支持上方手改）。`;
       }
     }
 
+    renderTrimInsuranceStrip();
     recalculate();
   }
 

@@ -6,7 +6,7 @@
   <title>极氪 001 购车全攻略｜2027款倒计时・配置对比・金融落地计算器・小红书提车秘籍</title>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta name="description" content="2027款极氪001购车全攻略：预售与正式上市双倒计时、95四驱/103后驱/103四驱/顶配/5周年纪念版深度配置对比、2026-2027购置税减半+城市车险定位+官方金融方案+6988终身延保计算器，以及小红书找销售要福利、极分返现、延保咸鱼攻略与高赞配件推荐。" />
-  <link rel="stylesheet" href="styles.css?v=2026122201" />
+  <link rel="stylesheet" href="styles.css?v=2026122202" />
 </head>
 <body>
   <!-- 顶部吸顶导航 -->
@@ -670,8 +670,8 @@
             <div class="calc-block-head">
               <span class="step-badge">05</span>
               <div>
-                <h3>首年车险（自动定位城市）、减半购置税与终身延保</h3>
-                <p>自动检测您所在城市的极氪 001 参考保费；查不到时默认按杭州 ¥8,500 计算并备注</p>
+                <h3>首年车险（城市 × 车型版本联动）、减半购置税与终身延保</h3>
+                <p>按「所在城市 × 所选版本」自动匹配首年参考全险（车价与零整比不同，保费阶梯区分）；查不到城市按杭州基准算并备注</p>
               </div>
             </div>
 
@@ -709,6 +709,13 @@
               <div class="city-quote-strip" id="cityQuoteStrip">
                 <span class="cqs-loc" id="cityQuoteLoc">浙江省 · 杭州市</span>
                 <span class="cqs-val" id="cityQuoteVal">参考首年全险 ¥8,500</span>
+              </div>
+              <!-- 同城 5 个车型版本首年参考保费速览对照（点击可一键切换版本并同步保费） -->
+              <div class="trim-insurance-strip" id="trimInsuranceStrip">
+                <span class="tis-head" id="trimInsHead">同城 5 个版本首年参考全险对比（车价/双腔空悬/碳纤维零整比不同，点击可切换）：</span>
+                <div class="tis-pills" id="trimInsPills">
+                  <!-- 由 app.js 动态渲染 -->
+                </div>
               </div>
               <p class="insurance-remark" id="insuranceRemark">
                 当前默认按 <strong>浙江省·杭州市参考保险价 ¥8,500</strong> 计算（含 950 元交强险 + 200万/300万三者 + 车损险，支持上方直接修改）。
@@ -1211,6 +1218,6 @@
   <!-- 全局 Toast 提示 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=2026122201"></script>
+  <script src="app.js?v=2026122202"></script>
 </body>
 </html>
