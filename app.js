@@ -1663,9 +1663,9 @@
   }
 
   // ------------------------------------------------------------------
-  // 4. 顶部双倒计时引擎（预售：2026-12-24 10:00｜正式上市：2027-01-08 19:30）
+  // 4. 顶部双倒计时引擎（预售：2026-12-24 19:00｜正式上市：2027-01-08 19:30）
   // ------------------------------------------------------------------
-  const PRESALE_TARGET = new Date("2026-12-24T10:00:00+08:00").getTime();
+  const PRESALE_TARGET = new Date("2026-12-24T19:00:00+08:00").getTime();
   const LAUNCH_TARGET = new Date("2027-01-08T19:30:00+08:00").getTime();
 
   function updateSingleCountdown(containerId, statusId, targetMs, doneText) {
