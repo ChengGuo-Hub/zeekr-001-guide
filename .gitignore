@@ -1,0 +1,5 @@
+# 本地迁移打包文件不提交到 GitHub Pages 公开站点
+极氪001购车攻略-工作区迁移与Skill安装包.md
+*.zip
+.DS_Store
+Thumbs.db
