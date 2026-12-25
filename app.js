@@ -2325,6 +2325,8 @@
 
   const state = {
     modelYear: "2027", // "2027"（最新改款） | "2026"（在售现款）
+    themeMode: "batman", // "batman" | "normal"
+    themeManuallyOverridden: false, // 本次打开网页是否通过右下角浮窗手动改过风格
     trimId: "27_max",
     lastTrim2027: "27_max",
     lastTrim2026: "95awd",
@@ -2762,6 +2764,14 @@
     state.modelYear = nextYear;
     const is27 = is2027Mode();
 
+    // 联动新旧款默认风格：2027新款默认蝙蝠侠壁纸、2026旧款默认普通风格；若本次访问已在浮窗手动改过风格则保持锁定不切
+    let autoThemeHint = "";
+    if (!state.themeManuallyOverridden) {
+      const targetTheme = is27 ? "batman" : "normal";
+      applyPageTheme(targetTheme, { manual: false, silent: true });
+      autoThemeHint = is27 ? " · 已默认启用蝙蝠侠壁纸" : " · 已默认切回普通风格";
+    }
+
     // 同步顶部与计算器内两处年代切换按钮状态
     document.querySelectorAll("[data-model-year]").forEach((btn) => {
       if (btn.classList.contains("myb-tab") || btn.classList.contains("cys-btn")) {
@@ -2876,7 +2886,15 @@
     selectTrim(validTrim);
 
     if (!silent) {
-      showToast(is27 ? "已切换至 2027款最新改款（含最新情报与蝙蝠侠套装选配）" : "已切换至 2026款焕新现款（5款官方指导价配置）");
+      if (state.themeManuallyOverridden) {
+        showToast(is27
+          ? "已切换至 2027款最新改款（保持你手动选择的风格）"
+          : "已切换至 2026款焕新现款（保持你手动选择的风格）");
+      } else {
+        showToast(is27
+          ? `已切换至 2027款最新改款${autoThemeHint}`
+          : `已切换至 2026款焕新现款${autoThemeHint}`);
+      }
     }
   }
 
@@ -5475,51 +5493,82 @@
     }
   }
 
-  function initThemeSwitcher() {
-    const dock = document.getElementById("themeSwitcherDock");
-    if (!dock) return;
-    const buttons = Array.from(dock.querySelectorAll("[data-theme-pick]"));
-    const STORAGE_KEY = "zeekr001_page_theme";
+  function applyPageTheme(mode, opts = {}) {
+    const { manual = false, silent = false } = opts;
+    const normalized = mode === "batman" ? "batman" : "normal";
+    state.themeMode = normalized;
+    if (manual) {
+      state.themeManuallyOverridden = true;
+    }
 
-    const applyTheme = (mode, silent) => {
-      const normalized = mode === "batman" ? "batman" : "normal";
-      if (normalized === "batman") {
-        document.documentElement.setAttribute("data-theme", "batman");
-      } else {
-        document.documentElement.removeAttribute("data-theme");
-      }
-      buttons.forEach((btn) => {
+    if (normalized === "batman") {
+      document.documentElement.setAttribute("data-theme", "batman");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+
+    const dock = document.getElementById("themeSwitcherDock");
+    if (dock) {
+      dock.querySelectorAll("[data-theme-pick]").forEach((btn) => {
         const isOn = btn.dataset.themePick === normalized;
         btn.classList.toggle("active", isOn);
         btn.setAttribute("aria-pressed", String(isOn));
       });
-      try {
-        localStorage.setItem(STORAGE_KEY, normalized);
-      } catch (e) {}
-      if (!silent) {
-        showToast(
-          normalized === "batman"
-            ? "已切换为「DC 蝙蝠侠黑黄主题」"
-            : "已切回「普通默认风格」"
-        );
-      }
+    }
+
+    if (!silent) {
+      showToast(
+        normalized === "batman"
+          ? "已手动切换为「DC 蝙蝠侠黑黄主题」（本次切换新旧款将保持当前风格）"
+          : "已手动切回「普通默认风格」（本次切换新旧款将保持当前风格）"
+      );
+    }
+  }
+
+  function initThemeSwitcher() {
+    const dock = document.getElementById("themeSwitcherDock");
+    if (!dock) return;
+    const trigger = document.getElementById("themeFabTrigger");
+    const buttons = Array.from(dock.querySelectorAll("[data-theme-pick]"));
+
+    const setOpen = (open) => {
+      dock.classList.toggle("is-open", open);
+      if (trigger) trigger.setAttribute("aria-expanded", String(open));
     };
 
-    const initial =
-      document.documentElement.getAttribute("data-theme") === "batman"
-        ? "batman"
-        : "normal";
-    applyTheme(initial, true);
+    // URL 显式指定 ?theme=normal 或 ?theme=batman 时视为手动锁定；否则默认随 2027新款启蝙蝠侠壁纸
+    let qsTheme = null;
+    try {
+      qsTheme = new URLSearchParams(window.location.search).get("theme");
+    } catch (e) {}
+    if (qsTheme === "normal" || qsTheme === "batman") {
+      applyPageTheme(qsTheme, { manual: true, silent: true });
+    } else {
+      applyPageTheme(state.modelYear === "2027" ? "batman" : "normal", { manual: false, silent: true });
+    }
+
+    // 移动端/点击小按钮可展开或折叠（PC 端支持 CSS :hover 鼠标悬浮自动展开）
+    trigger?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !dock.classList.contains("is-open");
+      setOpen(willOpen);
+      if (!willOpen) trigger.blur();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (dock.classList.contains("is-open") && !dock.contains(e.target)) {
+        setOpen(false);
+      }
+    });
 
     buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
         const next = btn.dataset.themePick;
-        const curr =
-          document.documentElement.getAttribute("data-theme") === "batman"
-            ? "batman"
-            : "normal";
-        if (next === curr) return;
-        applyTheme(next, false);
+        const alreadyManualSame = state.themeManuallyOverridden && state.themeMode === next;
+        applyPageTheme(next, { manual: true, silent: alreadyManualSame });
+        setOpen(false);
+        btn.blur();
       });
     });
   }

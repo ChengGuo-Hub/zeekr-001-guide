@@ -6,13 +6,12 @@
   <title>极氪 001 购车全攻略｜2027款小订最新动态・蝙蝠侠套装选配・新旧款配置对比・落地计算器</title>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta name="description" content="极氪001新旧款全攻略：2027款已开启小订（2000抵7000）、蝙蝠侠限量套装双方案、95度12C/103度810km、9车漆5内饰选配预设、1月8日10点大定/19点上市直播倒计时，支持一键切换2026款焕新版配置与每日刷新的国补/区补/车险金融落地计算器。" />
-  <link rel="stylesheet" href="styles.css?v=2026122504" />
+  <link rel="stylesheet" href="styles.css?v=2026122505" />
   <script>
     (function () {
       try {
         var qs = new URLSearchParams(window.location.search).get("theme");
-        var saved = localStorage.getItem("zeekr001_page_theme");
-        var theme = (qs === "batman" || qs === "normal") ? qs : (saved === "batman" ? "batman" : "normal");
+        var theme = qs === "normal" ? "normal" : "batman";
         if (theme === "batman") document.documentElement.setAttribute("data-theme", "batman");
       } catch (e) {}
     })();
@@ -1406,21 +1405,26 @@
     </div>
   </div>
 
-  <!-- 右下角悬浮网页风格切换器（普通 / 蝙蝠侠） -->
+  <!-- 右下角折叠式悬浮网页风格切换器（默认收纳为蝙蝠徽章小按钮，悬浮/点击展开切换） -->
   <div class="floating-theme-dock" id="themeSwitcherDock" role="group" aria-label="切换网页主题风格">
-    <span class="ftd-label">风格</span>
-    <button type="button" class="ftd-btn active" data-theme-pick="normal" aria-pressed="true">☀ 普通</button>
-    <button type="button" class="ftd-btn" data-theme-pick="batman" aria-pressed="false">
-      <svg class="ftd-bat-icon" viewBox="0 0 240 110" aria-hidden="true">
-        <path d="M120 30 L128 30 L133 8 L139 33 C156 42 186 36 208 15 C222 15 232 22 238 42 C202 52 178 64 166 84 C154 68 138 68 128 84 C124 76 122 86 120 102 C118 86 116 76 112 84 C102 68 86 68 74 84 C62 64 38 52 2 42 C8 22 18 15 32 15 C54 36 84 42 101 33 L107 8 L112 30 Z" />
-      </svg>
-      <span>蝙蝠侠</span>
+    <div class="ftd-panel" id="themeSwitcherPanel">
+      <span class="ftd-label">风格</span>
+      <button type="button" class="ftd-btn" data-theme-pick="normal" aria-pressed="false">☀ 普通</button>
+      <button type="button" class="ftd-btn active" data-theme-pick="batman" aria-pressed="true">
+        <svg class="ftd-bat-icon" viewBox="0 0 240 110" aria-hidden="true">
+          <path d="M120 30 L128 30 L133 8 L139 33 C156 42 186 36 208 15 C222 15 232 22 238 42 C202 52 178 64 166 84 C154 68 138 68 128 84 C124 76 122 86 120 102 C118 86 116 76 112 84 C102 68 86 68 74 84 C62 64 38 52 2 42 C8 22 18 15 32 15 C54 36 84 42 101 33 L107 8 L112 30 Z" />
+        </svg>
+        <span>蝙蝠侠</span>
+      </button>
+    </div>
+    <button type="button" class="ftd-fab-trigger" id="themeFabTrigger" aria-label="展开切换网页风格（普通 / 蝙蝠侠）" aria-expanded="false" title="悬浮或点击切换网页风格（普通 / 蝙蝠侠）">
+      <img src="assets/batman-fab-icon.png" alt="蝙蝠侠风格切换按钮" />
     </button>
   </div>
 
   <!-- 全局 Toast 提示 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=2026122504"></script>
+  <script src="app.js?v=2026122505"></script>
 </body>
 </html>

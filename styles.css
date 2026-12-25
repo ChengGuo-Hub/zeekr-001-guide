@@ -5497,22 +5497,83 @@ body.modal-open {
   z-index: 98;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 5px;
+  padding: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(15, 23, 42, 0.14);
-  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  transition: background 0.26s ease, border-color 0.26s ease, box-shadow 0.26s ease, padding 0.26s ease;
+}
+
+.floating-theme-dock:hover,
+.floating-theme-dock:focus-within,
+.floating-theme-dock.is-open {
+  padding: 4px 4px 4px 12px;
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(15, 23, 42, 0.14);
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.18);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ftd-panel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-right: 0;
+  pointer-events: none;
+  transform: translateX(8px);
+  transition: max-width 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease, margin-right 0.26s ease, transform 0.26s ease;
+}
+
+.floating-theme-dock:hover .ftd-panel,
+.floating-theme-dock:focus-within .ftd-panel,
+.floating-theme-dock.is-open .ftd-panel {
+  max-width: 240px;
+  opacity: 1;
+  margin-right: 6px;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.ftd-fab-trigger {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #06070a;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), 0 0 0 2px rgba(245, 196, 0, 0.35);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease;
+}
+
+.ftd-fab-trigger img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.floating-theme-dock:hover .ftd-fab-trigger,
+.floating-theme-dock.is-open .ftd-fab-trigger {
+  transform: scale(1.04);
+  box-shadow: 0 6px 20px rgba(245, 196, 0, 0.42), 0 0 0 2px rgba(245, 196, 0, 0.72);
 }
 
 .ftd-label {
   font-size: 11.5px;
   font-weight: 700;
   color: #64748b;
-  padding: 0 5px 0 9px;
+  padding-right: 4px;
   user-select: none;
   white-space: nowrap;
 }
@@ -5604,10 +5665,16 @@ html[data-theme="batman"] .brand-batman-badge {
 }
 
 /* 右下角悬浮切换器 · 蝙蝠侠黑黄形态 */
-html[data-theme="batman"] .floating-theme-dock {
-  background: rgba(8, 10, 14, 0.92);
+html[data-theme="batman"] .floating-theme-dock:hover,
+html[data-theme="batman"] .floating-theme-dock:focus-within,
+html[data-theme="batman"] .floating-theme-dock.is-open {
+  background: rgba(8, 10, 14, 0.94);
   border-color: rgba(245, 196, 0, 0.65);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72), 0 0 22px rgba(245, 196, 0, 0.24);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.76), 0 0 24px rgba(245, 196, 0, 0.26);
+}
+
+html[data-theme="batman"] .ftd-fab-trigger {
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.68), 0 0 18px rgba(245, 196, 0, 0.34);
 }
 
 html[data-theme="batman"] .ftd-label {
@@ -6085,7 +6152,15 @@ html[data-theme="batman"] .toast {
   .floating-theme-dock {
     right: 12px;
     bottom: 124px;
-    padding: 4px;
+  }
+  .floating-theme-dock:hover,
+  .floating-theme-dock:focus-within,
+  .floating-theme-dock.is-open {
+    padding: 4px 4px 4px 8px;
+  }
+  .ftd-fab-trigger {
+    width: 46px;
+    height: 46px;
   }
   .ftd-label {
     display: none;
