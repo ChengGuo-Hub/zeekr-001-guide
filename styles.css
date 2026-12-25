@@ -6815,6 +6815,140 @@ html[data-theme="batman"] .policy-live-tag {
   border: 1px solid rgba(52, 211, 153, 0.34);
 }
 
+/* =====================================================================
+   全站按钮/选项卡/徽章高对比度兜底修复（杜绝任何选中态黄底黄字、黄底白字、白底白字）
+   ===================================================================== */
+
+/* A. 所有「亮黄底」选中态按钮/选项卡：强约束其本身及所有子元素（strong/small/span/svg）均为深黑字 */
+html[data-theme="batman"] .exc-tab.active,
+html[data-theme="batman"] .year-pill.active,
+html[data-theme="batman"] .pill.active,
+html[data-theme="batman"] .sort-pill.active,
+html[data-theme="batman"] .guide-tab.active,
+html[data-theme="batman"] .cys-btn.active,
+html[data-theme="batman"] .mspec-mode-btn.active,
+html[data-theme="batman"] .mspec-trim-pill.active,
+html[data-theme="batman"] .intel-tab.active,
+html[data-theme="batman"] .mini-btn.active,
+html[data-theme="batman"] .ftd-btn.active[data-theme-pick="batman"] {
+  background: linear-gradient(135deg, #ffd400, #e5ad00);
+  border-color: #ffd400;
+  color: #06070a;
+  font-weight: 800;
+}
+
+html[data-theme="batman"] .exc-tab.active strong,
+html[data-theme="batman"] .year-pill.active strong,
+html[data-theme="batman"] .mspec-trim-pill.active strong,
+html[data-theme="batman"] .pill.active strong,
+html[data-theme="batman"] .guide-tab.active strong,
+html[data-theme="batman"] .mini-btn.active strong,
+html[data-theme="batman"] .btn-primary,
+html[data-theme="batman"] .btn-primary span,
+html[data-theme="batman"] .btn-primary svg,
+html[data-theme="batman"] .btn-batman-pick.is-plus {
+  color: #06070a;
+}
+
+html[data-theme="batman"] .exc-tab.active small,
+html[data-theme="batman"] .year-pill.active small,
+html[data-theme="batman"] .mspec-trim-pill.active small,
+html[data-theme="batman"] .exc-tab.active span,
+html[data-theme="batman"] .year-pill.active span,
+html[data-theme="batman"] .mspec-trim-pill.active span {
+  color: rgba(6, 7, 10, 0.78);
+  font-weight: 700;
+}
+
+/* 亮黄选中态悬停时保持黑字高对比，不变成黄字 */
+html[data-theme="batman"] .exc-tab.active:hover,
+html[data-theme="batman"] .year-pill.active:hover,
+html[data-theme="batman"] .pill.active:hover,
+html[data-theme="batman"] .sort-pill.active:hover,
+html[data-theme="batman"] .guide-tab.active:hover,
+html[data-theme="batman"] .mspec-trim-pill.active:hover,
+html[data-theme="batman"] .intel-tab.active:hover,
+html[data-theme="batman"] .mini-btn.active:hover {
+  background: linear-gradient(135deg, #ffe038, #f5c400);
+  border-color: #ffe038;
+  color: #06070a;
+}
+
+html[data-theme="batman"] .exc-tab.active:hover strong,
+html[data-theme="batman"] .mspec-trim-pill.active:hover strong {
+  color: #06070a;
+}
+
+html[data-theme="batman"] .exc-tab.active:hover small,
+html[data-theme="batman"] .year-pill.active:hover small,
+html[data-theme="batman"] .mspec-trim-pill.active:hover small {
+  color: rgba(6, 7, 10, 0.82);
+}
+
+/* B. 所有使用 var(--accent) 做背景的徽章/标签/按钮：暗夜模式下 --accent 为亮黄，文字统一深黑 */
+html[data-theme="batman"] .myb-pill.is-new,
+html[data-theme="batman"] .new-mini-tag,
+html[data-theme="batman"] .classic-banner .btn-tiny.is-accent,
+html[data-theme="batman"] .mspec-vs,
+html[data-theme="batman"] .msb-cta,
+html[data-theme="batman"] .tax-info-card.over-cap .tax-pill {
+  background: linear-gradient(135deg, #ffd400, #e5ad00);
+  color: #06070a;
+  font-weight: 800;
+}
+
+/* C. 亮绿底徽章（暗夜下 --green 为 #34d399 亮翠绿）：改为深墨绿字高对比 */
+html[data-theme="batman"] .tax-pill,
+html[data-theme="batman"] .pls-badge,
+html[data-theme="batman"] .wc-recommended .wc-badge {
+  background: #34d399;
+  color: #052e1e;
+  font-weight: 800;
+}
+
+/* D. 车漆/标配/免费选装选中态与深色玻璃按钮：杜绝透出浅粉/浅绿底或暗底暗字 */
+html[data-theme="batman"] .paint-option-btn.active.is-free-opt {
+  background: linear-gradient(155deg, rgba(52, 211, 153, 0.18), rgba(16, 20, 30, 0.94));
+  border-color: rgba(52, 211, 153, 0.72);
+  color: #ffffff;
+}
+
+html[data-theme="batman"] .paint-toggle-btn.is-paid.is-open {
+  background: linear-gradient(155deg, rgba(245, 196, 0, 0.16), rgba(16, 20, 30, 0.94));
+  border-color: rgba(245, 196, 0, 0.78);
+  color: #ffffff;
+}
+
+html[data-theme="batman"] .ptb-badge {
+  background: rgba(245, 196, 0, 0.16);
+  color: #fde68a;
+  border: 1px solid rgba(245, 196, 0, 0.34);
+}
+
+html[data-theme="batman"] .trim-pick-btn:hover *,
+html[data-theme="batman"] .btn-load-more:hover *,
+html[data-theme="batman"] .copy-script-btn:hover *,
+html[data-theme="batman"] .mini-btn:hover * {
+  color: #06070a;
+}
+
+/* E. 暗夜模式下偏暗文字提亮（提前结清提示、互斥/替换规则标签） */
+html[data-theme="batman"] .early-payoff-toggle strong {
+  color: #6ee7b7;
+}
+
+html[data-theme="batman"] .opt-rule-pill.is-mutex {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.42);
+}
+
+html[data-theme="batman"] .opt-rule-pill.is-warn {
+  background: rgba(248, 113, 113, 0.16);
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.44);
+}
+
 /* 8. 移动端紧凑适配 */
 @media (max-width: 768px) {
   .section {
