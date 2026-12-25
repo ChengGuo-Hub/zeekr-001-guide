@@ -1533,22 +1533,762 @@
   ];
 
   // ------------------------------------------------------------------
+  // 1B. 2027款最新改款 & 每日实时同步数据（默认内嵌快照，启动时自动从 data/live-data.json 热更新）
+  // ------------------------------------------------------------------
+  const DEFAULT_LIVE_DATA = {
+    meta: {
+      lastUpdated: "2026-12-25",
+      lastUpdatedTime: "2026-12-25 17:30 CST",
+      refreshCadence: "每日自动联网核验（09:30）",
+      priceStatus: "presale_tbd",
+      priceStatusLabel: "小订进行中 · 正式价待 2027.01.08 揭晓"
+    },
+    schedule: {
+      presaleStarted: true,
+      presaleStartDate: "2026-12-24 19:00",
+      presaleTitle: "2027款极氪 001 已开启小订",
+      presaleBenefitHighlight: "2,000元意向金 抵 7,000元尾款",
+      presaleSubText: "12月24日 19:00 已开启预售直播与小订 · 下方可提前预设 2027款选配并对比 2026款现款",
+      launchOrderTargetISO: "2027-01-08T10:00:00+08:00",
+      launchDateLabel: "2027.01.08 10:00",
+      launchSubLabel: "暂定早 10:00 开启大定 · 上市即交付",
+      launchLiveTimeText: "1月8日 晚上 19:00 将举行官方上市发布会直播 · 揭晓全系首发价与蝙蝠侠套装售价"
+    },
+    model2027: {
+      pricingPublished: false,
+      officialLaunchAnnouncement: "截至 2026年12月25日，2027款极氪 001 已开启小订但尚未公布最终售价；下方配置均可提前预设试算，1月8日官方公布首发价后本页每日刷新自动同步真实指导价。",
+      presaleBenefit: {
+        enabledByDefault: true,
+        deposit: 2000,
+        credit: 7000,
+        netSave: 5000,
+        badge: "小订权益 2000抵7000（净省 ¥5,000）",
+        desc: "2026年12月24日–2027年1月8日上市前支付 ¥2,000 意向金，锁单时可抵扣 ¥7,000 购车尾款（实际净省 ¥5,000）；正式上市追加现金/保险权益后本页将自动同步。"
+      },
+      newsFeed: [
+        {
+          id: "news-20261224-presale",
+          date: "2026-12-24",
+          tag: "官方重磅",
+          tagType: "hot",
+          title: "2027款极氪 001 正式开启小订：2,000元意向金抵7,000元尾款",
+          summary: "官方于 12月24日 晚间开启 2027款极氪 001 小订并同步推进展车到店。正式上市定档 2027年1月8日 并实现“上市即交付”，暂定早 10:00 开启大定、当晚 19:00 举行官方上市直播揭晓最终售价。"
+        },
+        {
+          id: "news-20261224-batman",
+          date: "2026-12-24",
+          tag: "DC联名",
+          tagType: "gold",
+          title: "全系可选「蝙蝠侠限量套装」曝光：分标准版与 Plus 版两大选装方案",
+          summary: "极氪 × 华纳兄弟 DC 深度联名打造国内首款量产“蝙蝠战车”，Max/Ultra/Ultra+ 全系均可加装且原厂资质免备案。标准版主打黑黄空力包围+21寸熏黑四活塞黄卡钳+70+处哥谭麂皮彩蛋；Plus 版再加锻造碳纤维尾翼/后视镜壳+22寸锻造轮毂+Brembo 六活塞黄卡钳打孔盘。"
+        },
+        {
+          id: "news-20261224-trims",
+          date: "2026-12-24",
+          tag: "版型精简",
+          tagType: "info",
+          title: "常规版型收拢为 Max / Ultra / Ultra+ 三档，全系标配 95度 12C 金砖电池",
+          summary: "2027款精简 SKU：Max（370kW单电机后驱）、Ultra（680kW双电机四驱+双腔空悬）、Ultra+（四驱满配：星空顶/自动门/16寸3.5K旋转屏）。全系标配 900V 兆瓦智充与 95kWh 12C 金砖电池（最快 5.5 分钟快充），均可选装 103kWh 麒麟电池（最高 810km）。"
+        },
+        {
+          id: "news-20261224-luxury",
+          date: "2026-12-24",
+          tag: "配置下放",
+          tagType: "green",
+          title: "高阶配置全面下放 + 新增「哑光岩灰」车漆与「冰川灰」内饰",
+          summary: "全系标配副驾零重力座椅（146°躺角+腿托脚踏）、全车座椅 3D 深层按摩、29扬声器 4680W 音响、高通 8295、39.3寸 AR-HUD、激光雷达 + 700TOPS Thor-U。车漆扩至 9 种（新增主打哑光岩灰），内饰扩至 5 种（新增冰川灰），四驱版支持原厂选装 KW 绞牙避震。"
+        },
+        {
+          id: "news-20261225-price-guess",
+          date: "2026-12-25",
+          tag: "全网价格预测",
+          tagType: "warn",
+          title: "车友圈与媒体价格预测：Max 后驱或下探 25.98–26.98 万，主打加量不加价",
+          summary: "结合 95度磷酸铁锂标配与老款 26.98–32.98万 价格锚点，懂车帝/小红书主流预测：27款 Max 约 25.98–26.98万、Ultra 约 28.98–29.98万、Ultra+ 约 31.98–32.98万；103度麒麟电池选装预计 +1.5万~2万，蝙蝠侠标准/Plus 套装预计 1.5万~3.8万区间。"
+        }
+      ],
+      pricePredictions: [
+        {
+          target: "2027款 Max 版（95度后驱）",
+          range: "25.98 – 26.98 万",
+          presetPrice: 259800,
+          basis: "标配 95度金砖磷酸铁锂 + 370kW 单电机，成本较老款 103度三元锂后驱更有下探空间，看好 25.98 万起或 26.98 万叠小订权益。"
+        },
+        {
+          target: "2027款 Ultra 版（95度四驱+双腔空悬）",
+          range: "28.98 – 29.98 万",
+          presetPrice: 289800,
+          basis: "对标老款 29.98 万 103四驱 Ultra，因标配切为 95度金砖，起步价有望看齐 28.98–29.98 万；选装 103度麒麟对标 30 万级。"
+        },
+        {
+          target: "2027款 Ultra+ 版（95度四驱旗舰）",
+          range: "31.98 – 32.98 万",
+          presetPrice: 319800,
+          basis: "拉满星空顶、分区调光天幕、智能感应自动门与 16寸 3.5K 旋转屏，对标老款 32.98 万常规顶配，主打“加量不加价”。"
+        },
+        {
+          target: "103度宁德时代麒麟电池包（选装）",
+          range: "+1.50 – 2.00 万",
+          presetPrice: 20000,
+          basis: "参考磷酸铁锂与 100/103 三元锂电池包常规价差约 1.5万–2万，具体以 1月8日 官方选配器为准。"
+        },
+        {
+          target: "蝙蝠侠限量套装（标准版 / Plus 版）",
+          range: "标准版约 1.5–2.2 万 / Plus 约 2.8–3.8 万",
+          presetPrice: 18000,
+          basis: "标准版含专属车漆+空力包围+21寸熏黑四活塞+哥谭麂皮座舱；Plus 版额外含锻碳尾翼/后视镜壳+22寸锻造轮毂+六活塞打孔盘。"
+        }
+      ],
+      trims: [
+        {
+          id: "27_max",
+          shortName: "27款 Max 后驱",
+          fullName: "2027款 极氪 001 Max 版（单电机后驱）",
+          badge: "入门满配 · 最高 810km",
+          featured: false,
+          special: false,
+          officialPrice: null,
+          estPrice: 259800,
+          estRange: "预测 25.98 – 26.98万（待1.8官宣）",
+          driveType: "后置单电机 370kW（503马力）",
+          accel: "4.98 秒",
+          cltc95: 760,
+          cltc103: 810,
+          summary: "标配 95度12C金砖(760km) · 可选103度麒麟(810km) · CCD电磁减振+魔毯",
+          highlights: [
+            "标配 95kWh 12C 神盾金砖（5.5min快充 · 760km），可选 103kWh 麒麟（810km）",
+            "370kW / 503马力单电机后驱（4.98s 破百）· 标配 CCD 电磁减振 + 智能魔毯",
+            "全系标配副驾零重力座椅 + 全车 3D 深层按摩 + 29扬 4680W 音响",
+            "全系标配激光雷达 + 700TOPS Thor-U 智驾 + 全系可选蝙蝠侠限量套装"
+          ],
+          standardOptions: [],
+          wheelStandardTop: false,
+          supportsKW: false,
+          includedBadges: [
+            "全栈 900V 兆瓦智充（95度 12C 最快 5.5 分钟）",
+            "副驾零重力座椅 + 全车座椅 3D 深层按摩 + 前后通风加热",
+            "29扬声器 4680W 剧院级音响 + 8295 芯片 + 39.3寸 AR-HUD",
+            "激光雷达 + 英伟达 Thor-U 700TOPS 智驾 + CCD 电磁减振"
+          ],
+          insFactor: 0.96,
+          insNote: "27款后驱 Max · 单电机基准保费系数"
+        },
+        {
+          id: "27_ultra",
+          shortName: "27款 Ultra 四驱",
+          fullName: "2027款 极氪 001 Ultra 版（双电机四驱）",
+          badge: "四驱空悬 · 均衡甜点",
+          featured: true,
+          special: false,
+          officialPrice: null,
+          estPrice: 289800,
+          estRange: "预测 28.98 – 29.98万（待1.8官宣）",
+          driveType: "双电机四驱 680kW（925马力）",
+          accel: "2.83 秒",
+          cltc95: 710,
+          cltc103: 762,
+          summary: "680kW 925马力四驱(2.83s) · 标配闭式双腔空悬 · 可选原厂KW绞牙避震",
+          highlights: [
+            "680kW / 925马力双电机四驱 · 零百加速最快 2.83 秒",
+            "标配闭式双腔空气悬架（85mm行程 / 121-206mm离地间隙）+ CCD + 魔毯",
+            "标配 95kWh 12C 金砖（710km），可选 103kWh 麒麟（762km）",
+            "支持原厂选装 KW 高性能绞牙避震 & 蝙蝠侠限量套装（标准/Plus）"
+          ],
+          standardOptions: [],
+          wheelStandardTop: false,
+          supportsKW: true,
+          includedBadges: [
+            "680kW 双电机四驱（2.83s 破百）+ 闭式双腔空气悬架（85mm行程）",
+            "全栈 900V 兆瓦智充 + 副驾零重力 + 全车 3D 按摩 + 4680W 音响",
+            "激光雷达 + Thor-U 700TOPS + 支持原厂选装 KW 绞牙避震"
+          ],
+          insFactor: 1.07,
+          insNote: "27款四驱 Ultra · 925马力四驱+双腔空悬系数"
+        },
+        {
+          id: "27_ultraplus",
+          shortName: "27款 Ultra+ 旗舰",
+          fullName: "2027款 极氪 001 Ultra+ 版（四驱豪华旗舰）",
+          badge: "满配旗舰 · 星空顶/自动门",
+          featured: false,
+          special: true,
+          officialPrice: null,
+          estPrice: 319800,
+          estRange: "预测 31.98 – 32.98万（待1.8官宣）",
+          driveType: "双电机四驱 680kW（925马力）",
+          accel: "2.83 秒",
+          cltc95: 690,
+          cltc103: 730,
+          summary: "四驱双腔空悬 + 标配星空顶/分区调光天幕/智能自动门/16寸3.5K旋转屏",
+          highlights: [
+            "在 Ultra 四驱双腔空悬基础上，一步到位拉满全部座舱豪华与科技配置",
+            "原厂标配浩瀚星空顶 + 新一代 LV 分区调光天幕",
+            "原厂标配智能感应自动门（4门无框+脚踢尾门）+ 16英寸 3.5K 旋转中控屏",
+            "标配 95kWh 12C 金砖（690km），可选 103kWh 麒麟（730km）及蝙蝠侠套装"
+          ],
+          standardOptions: ["autoDoor", "skyRoof"],
+          wheelStandardTop: false,
+          supportsKW: true,
+          includedBadges: [
+            "原厂标配：浩瀚星空顶 + LV 分区调光天幕",
+            "原厂标配：智能感应自动门（4门无框 + 脚踢尾门）",
+            "原厂标配：16英寸 3.5K 向日葵旋转中控屏 + 8英寸后排娱乐屏",
+            "680kW 四驱 2.83s + 闭式双腔空气悬架 + 4680W 音响 + 副驾零重力"
+          ],
+          insFactor: 1.15,
+          insNote: "27款四驱 Ultra+ · 自动门/星空顶/双腔空悬高配系数"
+        }
+      ],
+      batteryOptions: [
+        {
+          id: "bat_95",
+          name: "95kWh 神盾金砖电池（全系标配）",
+          short: "95度 12C 金砖",
+          chemistry: "磷酸铁锂 · 12C 兆瓦超充",
+          chargeTime: "10%–80% 最快 5.5 分钟",
+          officialPrice: 0,
+          estPrice: 0,
+          desc: "全系标配无需加价，支持 900V 兆瓦桩 12C 极速补能，Max 760km / Ultra 710km / Ultra+ 690km"
+        },
+        {
+          id: "bat_103",
+          name: "103kWh 宁德时代麒麟电池（长续航选装）",
+          short: "103度 6C 麒麟",
+          chemistry: "三元锂 · 6C 超快充",
+          chargeTime: "10%–80% 约 10 分钟",
+          officialPrice: null,
+          estPrice: 20000,
+          desc: "长途刚需选装，CLTC 续航跃升至 Max 810km / Ultra 762km / Ultra+ 730km（选装价待 1.8 公布，预设参考 +¥20,000）"
+        }
+      ],
+      batmanPackages: [
+        {
+          id: "none",
+          name: "不选装蝙蝠侠套装（常规版）",
+          shortName: "常规猎装外观",
+          badge: "标准选配",
+          officialPrice: 0,
+          estPrice: 0,
+          includesPaint: false,
+          includesWheel: false,
+          includesInterior: false,
+          includesCarbon: false,
+          summary: "自由搭配 9 款常规车漆、5 款内饰与各尺寸轮毂",
+          items: []
+        },
+        {
+          id: "batman_std",
+          name: "🦇 蝙蝠侠限量套装（标准版）",
+          shortName: "蝙蝠侠标准版",
+          badge: "DC联名 · 原厂免备案",
+          officialPrice: null,
+          estPrice: 18000,
+          includesPaint: true,
+          includesWheel: true,
+          includesInterior: true,
+          includesCarbon: false,
+          allowedPaints: ["black", "matte_rock_gray"],
+          summary: "专属暗黑车漆 + 暗夜黑黄空力包围 + 21寸熏黑四活塞黄卡钳 + 70+处哥谭麂皮座舱与车机主题",
+          items: [
+            "专属暗黑车漆二选一：极夜黑 / 哑光岩灰（已含在套装内，不重复收车漆费）",
+            "暗夜空气动力学包围：熏黑破风前唇 + 侧裙空气分离器 + 尾部扩散器（暗夜黄饰条）",
+            "21英寸星环运动熏黑轮毂 + Brembo 四活塞黄色制动卡钳",
+            "C柱专属蝙蝠徽标包围 + 外后视镜蝙蝠标志照地迎宾灯",
+            "哥谭暗夜座舱：大面积 Dinamica 麂皮绒 + 暗夜黄缝线/安全带/方向盘12点回正标 + 70+处IP彩蛋",
+            "四屏数字联动（专属开机动画/哥谭壁纸/解闭锁音效/披风 EVA 助手）+ 限定交车礼盒"
+          ]
+        },
+        {
+          id: "batman_plus",
+          name: "🦇 蝙蝠侠限量套装 Plus（进阶碳纤赛道版）",
+          shortName: "蝙蝠侠 Plus 版",
+          badge: "满血蝙蝠战车 · 锻碳+六活塞",
+          officialPrice: null,
+          estPrice: 32000,
+          includesPaint: true,
+          includesWheel: true,
+          includesInterior: true,
+          includesCarbon: true,
+          allowedPaints: ["black", "matte_rock_gray"],
+          summary: "标准版全套 + 锻造碳纤维尾翼 & 后视镜壳 + 22寸暗影黑锻造轮毂 + Brembo 六活塞黄卡钳打孔盘",
+          items: [
+            "包含「蝙蝠侠限量套装（标准版）」全部外观、哥谭麂皮座舱、四屏数字联动与限定礼盒",
+            "核心升级：原厂大理石纹理「锻造碳纤维风刃滑翔运动尾翼」（提供额外下压力）",
+            "核心升级：原厂「锻造碳纤维轻量化外后视镜壳体」",
+            "核心升级：22英寸暗影黑锻造轮毂 + Brembo 六活塞黄色卡钳 + 大尺寸打孔制动盘",
+            "全系 Max / Ultra / Ultra+ 均可加装，原厂公告合法上路免备案"
+          ]
+        }
+      ],
+      paints: [
+        {
+          id: "matte_rock_gray",
+          name: "哑光岩灰",
+          isNew: true,
+          tag: "27款新增主打",
+          price: 6000,
+          allowContrastRoof: true,
+          swatch: "linear-gradient(135deg, #68707a 0%, #3d434b 55%, #555d66 100%)",
+          border: "#475569",
+          desc: "2027款全新主打哑光磨砂车漆（灵感源自地理风貌，蝙蝠侠套装专属可选色之一）"
+        },
+        {
+          id: "white",
+          name: "极昼白",
+          isNew: false,
+          tag: "经典免费",
+          price: 0,
+          allowContrastRoof: true,
+          swatch: "linear-gradient(135deg, #ffffff 0%, #e7ecf2 100%)",
+          border: "#cbd5e1",
+          desc: "官方免费标配车漆（经典耐看，可搭撞色黑顶）"
+        },
+        {
+          id: "black",
+          name: "极夜黑",
+          isNew: false,
+          tag: "经典免费",
+          price: 0,
+          allowContrastRoof: false,
+          swatch: "linear-gradient(135deg, #2d3138 0%, #0d0f12 100%)",
+          border: "#1f2937",
+          desc: "官方免费标配车漆（蝙蝠侠套装专属可选色之一，原厂同色黑顶）"
+        },
+        {
+          id: "glacier_silver",
+          name: "冰川银",
+          isNew: false,
+          tag: "高质感金属",
+          price: 6000,
+          allowContrastRoof: true,
+          swatch: "linear-gradient(135deg, #dce4ee 0%, #9aa7b8 100%)",
+          border: "#94a3b8",
+          desc: "液态金属质感银灰车漆，猎装线条光影感拉满"
+        },
+        {
+          id: "star_gray",
+          name: "星穹灰",
+          isNew: false,
+          tag: "高定车漆",
+          price: 6000,
+          allowContrastRoof: true,
+          swatch: "linear-gradient(135deg, #8b95a5 0%, #565f6d 100%)",
+          border: "#4b5563",
+          desc: "低饱和科技金属灰，耐脏高级"
+        },
+        {
+          id: "green",
+          name: "猎装绿",
+          isNew: false,
+          tag: "招牌车色",
+          price: 6000,
+          allowContrastRoof: true,
+          swatch: "linear-gradient(135deg, #3c6e57 0%, #1c3a2d 100%)",
+          border: "#14532d",
+          desc: "极氪 001 招牌复古猎装绿，阳光下呈墨绿金属光泽"
+        },
+        {
+          id: "beige",
+          name: "晨雾米",
+          isNew: false,
+          tag: "温润轻奢",
+          price: 6000,
+          allowContrastRoof: true,
+          swatch: "linear-gradient(135deg, #eee6d8 0%, #cfc3ae 100%)",
+          border: "#b8ab96",
+          desc: "温和雅致莫兰迪暖米色"
+        },
+        {
+          id: "purple_star",
+          name: "星际紫",
+          isNew: false,
+          tag: "个性亮紫",
+          price: 6000,
+          allowContrastRoof: true,
+          swatch: "linear-gradient(135deg, #7c5fa8 0%, #48326b 100%)",
+          border: "#5b4282",
+          desc: "年轻潮流星际紫，极具回头率"
+        },
+        {
+          id: "purple_dark",
+          name: "暗夜紫",
+          isNew: false,
+          tag: "神秘深紫",
+          price: 6000,
+          allowContrastRoof: true,
+          swatch: "linear-gradient(135deg, #4b3869 0%, #241938 100%)",
+          border: "#3b2c54",
+          desc: "深邃暗夜神秘紫，暗光近黑、强光泛紫"
+        }
+      ],
+      interiors: [
+        {
+          id: "glacier_gray",
+          name: "冰川灰",
+          isNew: true,
+          price: 0,
+          swatch: "linear-gradient(135deg, #e5eaef 0%, #b7c2ce 100%)",
+          border: "#94a3b8",
+          desc: "2027款全新清爽通透浅灰内饰（全系免费选配）"
+        },
+        {
+          id: "polar_white",
+          name: "极地白",
+          isNew: false,
+          price: 0,
+          swatch: "linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%)",
+          border: "#cbd5e1",
+          desc: "高洁轻奢纯白座舱，视觉空间显大"
+        },
+        {
+          id: "moon_blue",
+          name: "月影蓝",
+          isNew: false,
+          price: 0,
+          swatch: "linear-gradient(135deg, #4f647d 0%, #253345 100%)",
+          border: "#334155",
+          desc: "沉稳冷调蓝灰撞色，兼顾质感与耐脏"
+        },
+        {
+          id: "wild_green",
+          name: "旷野绿",
+          isNew: false,
+          price: 0,
+          swatch: "linear-gradient(135deg, #4a6b5c 0%, #243930 100%)",
+          border: "#1e3a2f",
+          desc: "自然高级墨绿座舱（部分个性化搭配复刻初代绿色安全带）"
+        },
+        {
+          id: "star_purple",
+          name: "星空紫",
+          isNew: false,
+          price: 0,
+          swatch: "linear-gradient(135deg, #64537a 0%, #312540 100%)",
+          border: "#4c3d61",
+          desc: "深紫轻奢氛围座舱，夜色氛围灯效果出众"
+        }
+      ],
+      wheelBundles: [
+        {
+          id: "std_27",
+          name: "原厂标配轮毂（19/21英寸依版型）",
+          desc: "2027款对应版型标配轮毂与原厂制动（免费标配）",
+          price: 0
+        },
+        {
+          id: "w21_brembo4_27",
+          name: "21英寸运动轮毂 + Brembo 四活塞卡钳",
+          desc: "21寸大轮毂升级 + Brembo 四活塞高性能卡钳（参考选装价）",
+          price: 5000
+        },
+        {
+          id: "w22_brembo6_27",
+          name: "22英寸锻造轮毂 + Brembo 六活塞卡钳",
+          desc: "22寸暗影黑/星辉锻造轮毂 + Brembo 六活塞大尺寸打孔盘（参考选装价）",
+          price: 14000
+        }
+      ],
+      options: [
+        {
+          id: "kwCoilover",
+          name: "原厂 KW 高性能绞牙避震（Ultra/Ultra+ 专属）",
+          desc: "001 FR 同源原厂定制 KW 绞牙避震（16段回弹/12段压缩/35mm高度可调，待1.8公布实价，暂参考）",
+          price: 20000,
+          taxable: true,
+          priceTbd: true,
+          requiresKW: true
+        },
+        {
+          id: "contrastRoof",
+          name: "运动悬浮黑色撞色车顶",
+          desc: "个性双色车身外观（极夜黑/蝙蝠侠套装自带暗黑风格无需重复选装）",
+          price: 2000,
+          taxable: true
+        },
+        {
+          id: "greenBelt",
+          name: "初代复刻 · 运动绿色安全带",
+          desc: "2027款个性化细节复刻元素（预计免费或低价选装，具体以 1.8 选配器为准）",
+          price: 0,
+          taxable: true,
+          priceTbd: true
+        },
+        {
+          id: "autoDoor",
+          name: "智能感应自动门套装",
+          desc: "4门感应式无框自动门 + 脚踢式感应电动尾门（Ultra+ 原厂标配；常规选装参考 ¥16,000）",
+          price: 16000,
+          taxable: true,
+          priceTbd: true
+        },
+        {
+          id: "skyRoof",
+          name: "浩瀚星空顶 + LV 分区调光天幕",
+          desc: "新一代 LV 分区智能调光天幕 + 星空氛围（Ultra+ 原厂标配；常规选装参考 ¥20,000）",
+          price: 20000,
+          taxable: true,
+          priceTbd: true
+        },
+        {
+          id: "towHook",
+          name: "智能电动拖车钩套装",
+          desc: "原厂隐藏式电动拖钩，合法 2 吨牵引资质与拖挂模式",
+          price: 7000,
+          taxable: true
+        },
+        {
+          id: "fridge",
+          name: "智能冷暖恒温车载冰箱",
+          desc: "6.8L 容量 / -6℃~50℃ / 支持 App 离车控温（参考价）",
+          price: 2999,
+          taxable: true
+        },
+        {
+          id: "charger7kw",
+          name: "7kW 极氪交流家充桩套餐",
+          desc: "含基础安装服务（单独开票不计购置税；与 20kW 桩互斥）",
+          price: 2999,
+          taxable: false,
+          exclusiveGroup: "charger"
+        },
+        {
+          id: "charger20kw",
+          name: "20kW 极氪直流家充桩套餐",
+          desc: "380V 三相电高速家充桩含基础安装（单独开票不计购置税；与 7kW 桩互斥）",
+          price: 13800,
+          taxable: false,
+          exclusiveGroup: "charger"
+        }
+      ]
+    },
+    policies: {
+      policyLastChecked: "2026-12-25",
+      purchaseTaxNote: "2026年1月1日–2027年12月31日新能源乘用车购置税统一减半征收（税率5%，单车减税封顶 ¥15,000）；纯电乘用车 2027年继续免征车船税。",
+      nationalSubsidyNote: "2026年以旧换新国补（置换 8% 封顶 ¥15,000 / 报废 12% 封顶 ¥20,000）执行至 2026.12.31；中央已明确 2027年延续并优化以旧换新，待新细则发布后每日自动同步！",
+      nationalRates: {
+        tradeInRate: 0.08,
+        tradeInCap: 15000,
+        scrapRate: 0.12,
+        scrapCap: 20000,
+        effectiveLabel: "2026现行标准（2027细则出台后自动同步）"
+      },
+      insuranceLastChecked: "2026-12-25",
+      insuranceNote: "2026年12月核验：交强险全国法定统一 ¥950；各地首年全险基准按杭州 ¥8,500 梯度建模。"
+    }
+  };
+
+  let LIVE_DATA = JSON.parse(JSON.stringify(DEFAULT_LIVE_DATA));
+
+  // 2027款三版型配置对比矩阵（Max / Ultra / Ultra+）
+  const SPEC_ROWS_2027 = [
+    { group: "三电架构与补能效率（全系 900V 兆瓦智充）", category: "power" },
+    {
+      label: "高压平台与快充",
+      category: "power",
+      diff: false,
+      values: [
+        "全栈 900V 兆瓦智充（标配95度支持 12C 超充）",
+        "全栈 900V 兆瓦智充（标配95度支持 12C 超充）",
+        "全栈 900V 兆瓦智充（标配95度支持 12C 超充）"
+      ]
+    },
+    {
+      label: "电池方案（标配 / 选装）",
+      category: "power",
+      diff: false,
+      values: [
+        "标配 95kWh 金砖(12C·5.5min) / 可选 103kWh 麒麟(6C·10min)",
+        "标配 95kWh 金砖(12C·5.5min) / 可选 103kWh 麒麟(6C·10min)",
+        "标配 95kWh 金砖(12C·5.5min) / 可选 103kWh 麒麟(6C·10min)"
+      ]
+    },
+    {
+      label: "CLTC 综合续航（95度 / 103度）",
+      category: "power",
+      diff: true,
+      values: [
+        "760 km（95度） / 810 km（103度 · 全系最长）",
+        "710 km（95度） / 762 km（103度）",
+        "690 km（95度） / 730 km（103度）"
+      ],
+      highlightIdx: [0]
+    },
+    {
+      label: "驱动电机与综合功率",
+      category: "power",
+      diff: true,
+      values: [
+        "后置单电机 · 370kW（503马力）",
+        "双电机四驱 · 680kW（925马力）",
+        "双电机四驱 · 680kW（925马力）"
+      ],
+      highlightIdx: [1, 2]
+    },
+    {
+      label: "0–100km/h 加速",
+      category: "power",
+      diff: true,
+      values: ["4.98 秒", "2.83 秒", "2.83 秒"],
+      highlightIdx: [1, 2]
+    },
+
+    { group: "底盘操控与辅助驾驶", category: "chassis" },
+    {
+      label: "悬架与减振系统",
+      category: "chassis",
+      diff: true,
+      values: [
+        "前双叉臂后多连杆 + CCD 电磁减振 + 智能魔毯",
+        "闭式双腔空气悬架（85mm行程）+ CCD + 智能魔毯",
+        "闭式双腔空气悬架（85mm行程）+ CCD + 智能魔毯"
+      ],
+      highlightIdx: [1, 2]
+    },
+    {
+      label: "原厂 KW 绞牙避震",
+      category: "chassis",
+      diff: true,
+      values: [
+        "不支持",
+        "支持原厂选装（16段回弹/12段压缩/35mm高度）",
+        "支持原厂选装（16段回弹/12段压缩/35mm高度）"
+      ],
+      goldIdx: [1, 2]
+    },
+    {
+      label: "智能驾驶硬件与算力",
+      category: "chassis",
+      diff: false,
+      values: [
+        "激光雷达（31颗感知硬件）+ 英伟达 Thor-U（700TOPS）+ 千里浩瀚 H7",
+        "激光雷达（31颗感知硬件）+ 英伟达 Thor-U（700TOPS）+ 千里浩瀚 H7",
+        "激光雷达（31颗感知硬件）+ 英伟达 Thor-U（700TOPS）+ 千里浩瀚 H7"
+      ]
+    },
+
+    { group: "座舱豪华与个性化选装", category: "luxury" },
+    {
+      label: "零重力座椅与按摩音响",
+      category: "luxury",
+      diff: false,
+      values: [
+        "全系标配：副驾零重力(146°躺角) + 全车3D深层按摩 + 29扬4680W音响",
+        "全系标配：副驾零重力(146°躺角) + 全车3D深层按摩 + 29扬4680W音响",
+        "全系标配：副驾零重力(146°躺角) + 全车3D深层按摩 + 29扬4680W音响"
+      ]
+    },
+    {
+      label: "星空顶 / 分区调光天幕",
+      category: "luxury",
+      diff: true,
+      values: ["可选装", "可选装", "原厂标配（浩瀚星空顶 + LV 分区调光天幕）"],
+      goldIdx: [2]
+    },
+    {
+      label: "智能感应自动门 & 16寸旋转屏",
+      category: "luxury",
+      diff: true,
+      values: [
+        "感应自动门可选装 · 8295 芯片 + 39.3寸 AR-HUD",
+        "感应自动门可选装 · 8295 芯片 + 39.3寸 AR-HUD",
+        "原厂标配智能感应自动门 + 16寸 3.5K 向日葵旋转屏 + 8寸后排屏"
+      ],
+      goldIdx: [2]
+    },
+    {
+      label: "车漆与内饰自由搭配",
+      category: "luxury",
+      diff: false,
+      values: [
+        "9种外观车漆（新增哑光岩灰）+ 5种免费内饰（新增冰川灰）",
+        "9种外观车漆（新增哑光岩灰）+ 5种免费内饰（新增冰川灰）",
+        "9种外观车漆（新增哑光岩灰）+ 5种免费内饰（新增冰川灰）"
+      ]
+    },
+    {
+      label: "🦇 蝙蝠侠限量套装（双方案）",
+      category: "luxury",
+      diff: false,
+      values: [
+        "全系可选：标准版 / Plus进阶碳纤版（原厂免备案）",
+        "全系可选：标准版 / Plus进阶碳纤版（原厂免备案）",
+        "全系可选：标准版 / Plus进阶碳纤版（原厂免备案）"
+      ],
+      goldIdx: [0, 1, 2]
+    },
+    {
+      label: "核心推荐人群",
+      category: "luxury",
+      diff: true,
+      values: [
+        "预算敏感、看重 12C 5.5分钟快充或 810km 超长续航的家用务实买家",
+        "既要 2.83s 四驱双腔空悬、又可按需加蝙蝠侠或 KW 绞牙的销量甜点",
+        "一步到位家庭科技旗舰，星空顶+自动门+大屏全标配不留遗憾"
+      ]
+    }
+  ];
+
+  const DECISION_CARDS_2027 = [
+    {
+      num: "01",
+      title: "95度 12C 金砖 vs 选装 103度 麒麟怎么选？",
+      html: "<strong>标配 95度金砖</strong> 拥有 12C 兆瓦超充（5.5分钟 10%-80%），周边有超充桩或城市代步为主直接省下选装费；常跑冬季高速/跨省长途的，强烈建议加选 <strong>103度麒麟三元锂（最高 810km）</strong>。"
+    },
+    {
+      num: "02",
+      title: "Max / Ultra / Ultra+ 三版型怎么挑？",
+      html: "追求门槛最低与 810km 续航选 <strong>Max（后驱+CCD）</strong>；追求 2.83s 四驱暴躁性能 + 双腔空气悬架直接闭眼冲 <strong>Ultra</strong>；想要星空顶、智能感应自动门和 16寸旋转屏一步到位选 <strong>Ultra+</strong>。"
+    },
+    {
+      num: "03",
+      title: "🦇 蝙蝠侠标准版 vs Plus 版差在哪？",
+      html: "全系都能选且免备案！<strong>标准版</strong>已含暗夜车漆、黑黄空力包围、21寸四活塞黄卡钳和全套 70+ 处哥谭麂皮座舱与车机皮肤；预算充足且迷恋<strong>锻造碳纤维尾翼/后视镜壳 + 22寸锻造轮毂六活塞</strong>，直接上 <strong>Plus 版</strong>。"
+    }
+  ];
+
+  const DECISION_CARDS_2026 = [
+    {
+      num: "01",
+      title: "95四驱 vs 103后驱（同价怎么选？）",
+      html: "<strong>95四驱 Max</strong> 赢在 925马力暴躁四驱 + 12C 7分钟极速补能，适合城市代步/家里或周边超充方便、看重操控的人；<strong>103后驱 Max</strong> 赢在 810km 全系最长续航与低电耗，适合高频跑高速长途的务实买家。"
+    },
+    {
+      num: "02",
+      title: "Max vs Ultra（多花 3 万值不值？）",
+      html: "<strong>103四驱 Ultra</strong> 一步到位补齐「103度麒麟大电池 + 925马力四驱 + 闭式双腔空气悬架 + 魔毯悬架 + 21寸大轮毂」，是极氪 001 最经典、二手保值率也最均衡的“甜点版本”。"
+    },
+    {
+      num: "03",
+      title: "Ultra+ vs 5周年纪念版（顶配怎么挑？）",
+      html: "想要<strong>家用科技拉满</strong>（自动门+浩瀚星空顶+后排2K娱乐屏）选 <strong>Ultra+</strong>；追求<strong>极致操控与收藏辨识度</strong>（原厂 001 FR 同款 KW 绞牙避震 + 碳纤维套件 + Brembo 六活塞 + 冰川银撞顶）直接上 <strong>5周年纪念版</strong>。"
+    }
+  ];
+
+  // ------------------------------------------------------------------
   // 2. 应用状态
   // ------------------------------------------------------------------
   const DEFAULT_NO_THRESHOLD = 20200;
 
   const state = {
-    trimId: "95awd",
-    basePrice: 269800,
+    modelYear: "2027", // "2027"（最新改款） | "2026"（在售现款）
+    trimId: "27_max",
+    lastTrim2027: "27_max",
+    lastTrim2026: "95awd",
+    basePrice: 259800,
+    battery27Id: "bat_95",
+    battery27UpgradePrice: 20000,
+    batman27Id: "none",
+    batman27Prices: { none: 0, batman_std: 18000, batman_plus: 32000 },
+    interior27Id: "glacier_gray",
     noThresholdEnabled: true,
-    noThresholdAmount: DEFAULT_NO_THRESHOLD,
+    noThresholdAmount: 5000,
     noThresholdManual: false,
     districtKey: "none",
     policyType: "none", // none | newbuy | tradein | scrap（三选一互斥）
     newBuyRegionKey: "xian",
     oldCarValue: 0,
     scrapSalvage: 0,
-    wheelBundleId: "std",
+    wheelBundleId: "std_27",
     paintId: "white",
     paintDrawerOpen: false,
     selectedOptions: new Set(),
@@ -1663,10 +2403,49 @@
   }
 
   // ------------------------------------------------------------------
-  // 4. 顶部双倒计时引擎（预售：2026-12-24 19:00｜正式上市：2027-01-08 19:30）
+  // 4. 顶部节点状态 + 正式上市大定倒计时引擎（预售已停改为“已开启小订”；正式上市倒计时暂定 2027-01-08 10:00 大定，并预告当晚 19:00 官方直播）
   // ------------------------------------------------------------------
-  const PRESALE_TARGET = new Date("2026-12-24T19:00:00+08:00").getTime();
-  const LAUNCH_TARGET = new Date("2027-01-08T19:30:00+08:00").getTime();
+  let countdownTimerId = null;
+
+  function renderScheduleCards() {
+    const sc = LIVE_DATA.schedule || DEFAULT_LIVE_DATA.schedule;
+    const meta = LIVE_DATA.meta || DEFAULT_LIVE_DATA.meta;
+
+    const heroPill = document.getElementById("heroLivePillText");
+    if (heroPill) {
+      heroPill.textContent = LIVE_DATA.model2027?.pricingPublished
+        ? "2027款极氪 001 已正式上市公布首发价 · 全系 900V 12C 兆瓦智充"
+        : "2027款极氪 001 已开启小订（2000抵7000）· 全系 900V 12C 兆瓦智充";
+    }
+
+    const refreshMeta = document.getElementById("globalRefreshMeta");
+    if (refreshMeta) {
+      refreshMeta.textContent = `${meta.refreshCadence || "每日自动核验刷新"} · 最近更新：${meta.lastUpdated}`;
+    }
+    const syncDate = document.getElementById("syncStatusDate");
+    if (syncDate) syncDate.textContent = `数据已同步：${meta.lastUpdated}`;
+    const syncSub = document.getElementById("syncStatusSub");
+    if (syncSub) syncSub.textContent = meta.priceStatusLabel || "每日自动刷新首发价 · 国补 · 区补 · 车险";
+
+    const pTitle = document.getElementById("presaleCardTitle");
+    if (pTitle) pTitle.textContent = sc.presaleTitle || "2027款极氪 001 已开启小订";
+    const pBenefit = document.getElementById("presaleBenefitPill");
+    if (pBenefit) pBenefit.textContent = sc.presaleBenefitHighlight || "2,000元意向金 抵 7,000元尾款";
+    const pStatus = document.getElementById("presaleStatusText");
+    if (pStatus) pStatus.textContent = sc.presaleSubText || "";
+
+    const lDate = document.getElementById("launchDateLabel");
+    if (lDate) lDate.textContent = sc.launchDateLabel || "2027.01.08 10:00";
+    const lSub = document.getElementById("launchSubLabel");
+    if (lSub) lSub.textContent = sc.launchSubLabel || "暂定早 10:00 开启大定 · 上市即交付";
+    const lLive = document.getElementById("launchLiveText");
+    if (lLive) lLive.textContent = sc.launchLiveTimeText || "1月8日 晚上 19:00 将举行官方上市发布会直播 · 揭晓全系首发价与蝙蝠侠套装售价";
+
+    const policyStrip = document.getElementById("policyLiveText");
+    if (policyStrip && LIVE_DATA.policies) {
+      policyStrip.textContent = `政策核验基准：${LIVE_DATA.policies.policyLastChecked} · ${LIVE_DATA.policies.nationalSubsidyNote}`;
+    }
+  }
 
   function updateSingleCountdown(containerId, statusId, targetMs, doneText) {
     const box = document.getElementById(containerId);
@@ -1698,59 +2477,407 @@
   }
 
   function startCountdowns() {
+    renderScheduleCards();
+    const sc = LIVE_DATA.schedule || DEFAULT_LIVE_DATA.schedule;
+    const launchTargetMs = new Date(sc.launchOrderTargetISO || "2027-01-08T10:00:00+08:00").getTime();
+
     const tick = () => {
-      updateSingleCountdown(
-        "presaleTimer",
-        "presaleStatusText",
-        PRESALE_TARGET,
-        "🎉 2027款极氪 001 预售已正式开启！全国展车同步到店，欢迎核对最新预售价填入下方计算器"
-      );
       updateSingleCountdown(
         "launchTimer",
         "launchStatusText",
-        LAUNCH_TARGET,
-        "🎉 2027款极氪 001 已正式上市并开启交付！请以官方公布指导价微调下方预算"
+        launchTargetMs,
+        "🎉 2027款极氪 001 已正式开启大定与交付！当晚 19:00 官方上市发布会直播揭晓全系最终权益"
       );
     };
     tick();
-    setInterval(tick, 1000);
+    if (countdownTimerId) clearInterval(countdownTimerId);
+    countdownTimerId = setInterval(tick, 1000);
   }
 
   // ------------------------------------------------------------------
-  // 5. 渲染车价卡片 & 配置矩阵
+  // 4B. 新旧款数据访问辅助 & 2027款最新消息/蝙蝠侠套装/价格推测专区渲染
+  // ------------------------------------------------------------------
+  function is2027Mode() {
+    return state.modelYear === "2027";
+  }
+
+  function is2027PricingPublished() {
+    return Boolean(LIVE_DATA.model2027 && LIVE_DATA.model2027.pricingPublished);
+  }
+
+  function getActiveTrims() {
+    return is2027Mode() ? (LIVE_DATA.model2027?.trims || DEFAULT_LIVE_DATA.model2027.trims) : TRIMS;
+  }
+
+  function getActiveSpecRows() {
+    return is2027Mode() ? SPEC_ROWS_2027 : SPEC_ROWS;
+  }
+
+  function getActivePaints() {
+    return is2027Mode() ? (LIVE_DATA.model2027?.paints || DEFAULT_LIVE_DATA.model2027.paints) : PAINT_COLORS;
+  }
+
+  function getActiveWheelBundles() {
+    return is2027Mode() ? (LIVE_DATA.model2027?.wheelBundles || DEFAULT_LIVE_DATA.model2027.wheelBundles) : WHEEL_BUNDLES;
+  }
+
+  function getActiveOptions() {
+    return is2027Mode() ? (LIVE_DATA.model2027?.options || DEFAULT_LIVE_DATA.model2027.options) : OPTIONS;
+  }
+
+  function get2027BatteryOptions() {
+    return LIVE_DATA.model2027?.batteryOptions || DEFAULT_LIVE_DATA.model2027.batteryOptions;
+  }
+
+  function get2027BatmanPackages() {
+    return LIVE_DATA.model2027?.batmanPackages || DEFAULT_LIVE_DATA.model2027.batmanPackages;
+  }
+
+  function get2027Interiors() {
+    return LIVE_DATA.model2027?.interiors || DEFAULT_LIVE_DATA.model2027.interiors;
+  }
+
+  function getEffectiveTrimPrice(trim) {
+    if (!trim) return 269800;
+    if (is2027Mode() && trim.officialPrice != null) return trim.officialPrice;
+    return trim.estPrice;
+  }
+
+  function getEffectiveBatteryPrice(bat) {
+    if (!bat || bat.id === "bat_95") return 0;
+    if (is2027PricingPublished() && bat.officialPrice != null) return bat.officialPrice;
+    return state.battery27UpgradePrice;
+  }
+
+  function getEffectiveBatmanPrice(pkg) {
+    if (!pkg || pkg.id === "none") return 0;
+    if (is2027PricingPublished() && pkg.officialPrice != null) return pkg.officialPrice;
+    return state.batman27Prices[pkg.id] ?? pkg.estPrice ?? 0;
+  }
+
+  function render2027IntelligenceHub() {
+    const m27 = LIVE_DATA.model2027 || DEFAULT_LIVE_DATA.model2027;
+    const published = is2027PricingPublished();
+
+    const statusText = document.getElementById("news2027StatusText");
+    if (statusText) {
+      statusText.innerHTML = published
+        ? `<strong>🎉 官方首发价已发布：</strong>本页已同步 2027款极氪 001 官方正式指导价与选装价，可直接选配测算落地价`
+        : `<strong>待 1月8日 公布正式首发价：</strong>当前可提前预设全套 2027款配置，上市公布真价后本页每日刷新自动同步真实售价`;
+    }
+
+    // A. 最新动态快讯卡片
+    const feedEl = document.getElementById("news2027Feed");
+    if (feedEl) {
+      feedEl.innerHTML = (m27.newsFeed || []).map((item) => `
+        <article class="news-card">
+          <div class="nc-top">
+            <span class="nc-tag nc-tag-${item.tagType || "info"}">${item.tag}</span>
+            <span class="nc-date">${item.date}</span>
+          </div>
+          <h4>${item.title}</h4>
+          <p>${item.summary}</p>
+        </article>
+      `).join("");
+    }
+
+    // B. 蝙蝠侠限量套装双方案专题展示
+    const bmPriceBadge = document.getElementById("batmanPriceStatusBadge");
+    if (bmPriceBadge) {
+      bmPriceBadge.textContent = published ? "官方正式选装价已同步" : "选装价待 1.8 揭晓 · 支持下方预设";
+    }
+    const bmShowcase = document.getElementById("batmanPlansShowcase");
+    if (bmShowcase) {
+      const plans = (m27.batmanPackages || []).filter((p) => p.id !== "none");
+      bmShowcase.innerHTML = plans.map((p) => {
+        const isPlus = p.id === "batman_plus";
+        const priceLabel = published && p.officialPrice != null
+          ? `官方选装价 +${fmtCurrency(p.officialPrice)}`
+          : `待 1.8 公布（参考预估 +${fmtCurrency(p.estPrice)}）`;
+        return `
+          <div class="bs-plan-box ${isPlus ? "is-plus" : ""}">
+            <div class="bsp-head">
+              <div>
+                <span class="bsp-badge">${p.badge}</span>
+                <h4>${p.name}</h4>
+              </div>
+              <span class="bsp-price">${priceLabel}</span>
+            </div>
+            <p class="bsp-summary">${p.summary}</p>
+            <ul class="bsp-list">
+              ${(p.items || []).map((it) => `<li>${it}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // C. 全网价格推测与上市自动更新对照
+    const ppcTag = document.getElementById("ppcModeTag");
+    if (ppcTag) {
+      ppcTag.textContent = published
+        ? "✅ 当前模式：官方首发真价已自动同步"
+        : "当前模式：配置预设 + 推测参考价（上市后自动更新）";
+    }
+    const predGrid = document.getElementById("pricePredGrid");
+    if (predGrid) {
+      predGrid.innerHTML = (m27.pricePredictions || []).map((row) => `
+        <div class="pp-row-card">
+          <div class="pprc-top">
+            <strong>${row.target}</strong>
+            <span class="pprc-range">${row.range}</span>
+          </div>
+          <p>${row.basis}</p>
+        </div>
+      `).join("");
+    }
+  }
+
+  function renderDecisionCards() {
+    const el = document.getElementById("decisionGrid");
+    if (!el) return;
+    const cards = is2027Mode() ? DECISION_CARDS_2027 : DECISION_CARDS_2026;
+    el.innerHTML = cards.map((c) => `
+      <div class="decision-card">
+        <span class="decision-num">${c.num}</span>
+        <h3>${c.title}</h3>
+        <p>${c.html}</p>
+      </div>
+    `).join("");
+  }
+
+  function setModelYear(year, silent = false) {
+    const nextYear = year === "2026" ? "2026" : "2027";
+    if (state.modelYear === "2027") state.lastTrim2027 = state.trimId;
+    else state.lastTrim2026 = state.trimId;
+
+    state.modelYear = nextYear;
+    const is27 = is2027Mode();
+
+    // 同步顶部与计算器内两处年代切换按钮状态
+    document.querySelectorAll("[data-model-year]").forEach((btn) => {
+      if (btn.classList.contains("myb-tab") || btn.classList.contains("cys-btn")) {
+        const active = btn.dataset.modelYear === nextYear;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      }
+    });
+
+    // 控制 2027款专属置顶新闻区 与 2026旧款提示条显隐
+    const newsSec = document.getElementById("news2027Section");
+    if (newsSec) newsSec.hidden = !is27;
+    const classicBanner = document.getElementById("classicSwitchBanner");
+    if (classicBanner) classicBanner.hidden = is27;
+
+    // 切换车价区与配置区标题文案
+    const pricesEyebrow = document.getElementById("pricesEyebrow");
+    const pricesTitle = document.getElementById("pricesSectionTitle");
+    const priceNotice = document.getElementById("priceNoticeText");
+    const pricesStrip = document.getElementById("pricesInfoStrip");
+    const specsTitle = document.getElementById("specsSectionTitle");
+    const specsSub = document.getElementById("specsSectionSub");
+
+    if (is27) {
+      const pub = is2027PricingPublished();
+      if (pricesEyebrow) pricesEyebrow.textContent = pub ? "2027 OFFICIAL PRICING" : "2027 TRIMS & PRESET PRICING";
+      if (pricesTitle) pricesTitle.textContent = "2027款三大主力版型：Max / Ultra / Ultra+";
+      if (priceNotice) {
+        priceNotice.innerHTML = pub
+          ? "2027款极氪 001 官方指导价已发布并自动同步至下方卡片与计算器。"
+          : "2027款正式指导价将于 <strong>2027.01.08</strong> 公布，以下展示配置预设与全网预测参考价（上市后自动同步官方首发价，计算器支持随时改价）";
+      }
+      if (pricesStrip) {
+        pricesStrip.innerHTML = "<strong>2027款选型速览：</strong>常规版型精简收拢为 <strong>Max（后驱）/ Ultra（四驱空悬）/ Ultra+（四驱满配）</strong> 三档，全系标配 95kWh 12C 神盾金砖电池（最快 5.5 分钟快充），全系均可按需选装 <strong>103kWh 麒麟电池（最高 810km）</strong> 与 <strong>蝙蝠侠限量套装（标准版 / Plus 版）</strong>。";
+      }
+      if (specsTitle) specsTitle.textContent = "2027款三大版型配置详情对比";
+      if (specsSub) specsSub.textContent = "覆盖 2027款 Max 后驱、Ultra 四驱、Ultra+ 四驱旗舰核心参数与选装边界（点击上方可一键切回 2026款现款 5 车对比）";
+    } else {
+      if (pricesEyebrow) pricesEyebrow.textContent = "2026 CLASSIC OFFICIAL PRICING";
+      if (pricesTitle) pricesTitle.textContent = "2026款焕新极氪 001 全系五款官方指导价";
+      if (priceNotice) {
+        priceNotice.innerHTML = "以下为 <strong>2026款焕新极氪 001（在售现款）</strong> 官方指导价（含 5周年纪念版 36.50万），计算器自动联动现款无门槛直减最高 ¥22,200";
+      }
+      if (pricesStrip) {
+        pricesStrip.innerHTML = "<strong>2026款现款说明：</strong>在售 2026款包含 95四驱 Max、103后驱 Max、103四驱 Ultra、103四驱 Ultra+ 与 5周年纪念版共 5 款车型；现款提车周期短且享当前官方直减政策，适合与 2027款横向对比性价比。";
+      }
+      if (specsTitle) specsTitle.textContent = "2026款现款五款车型配置详情对比";
+      if (specsSub) specsSub.textContent = "覆盖 95四驱 Max、103后驱 Max、103四驱 Ultra、常规顶配 Ultra+ 及 5周年纪念版核心参数";
+    }
+
+    // 切换计算器标题与 2027 专属面板显隐
+    const step1Title = document.getElementById("step1Title");
+    const step1Desc = document.getElementById("step1Desc");
+    const step3Title = document.getElementById("step3Title");
+    const step3Desc = document.getElementById("step3Desc");
+    if (is27) {
+      if (step1Title) step1Title.textContent = "选择 2027款版型、电池包与参考价";
+      if (step1Desc) step1Desc.textContent = is2027PricingPublished()
+        ? "已自动同步 2027款官方正式指导价，支持自由搭配 95度/103度 电池包与官方权益"
+        : "2027款当前按预测预设价试算（可手动改价），1月8日官宣首发价后每日同步自动切换真实官方售价";
+      if (step3Title) step3Title.textContent = "2027款个性化选配（蝙蝠侠套装 / 9车漆 / 5内饰 / 轮毂与硬件）";
+      if (step3Desc) step3Desc.textContent = "已按所选版型与蝙蝠侠方案自动联动：不重复收车漆/轮毂/标配项费用；上市公布实价后自动同步";
+    } else {
+      if (step1Title) step1Title.textContent = "选择 2026款现款车型版本与裸车价";
+      if (step1Desc) step1Desc.textContent = "默认采用 2026款官方指导价，有门店额外优惠或尾款立减时可直接修改";
+      if (step3Title) step3Title.textContent = "勾选 2026款个性化选装配置";
+      if (step3Desc) step3Desc.textContent = "已按所选版本自动隐藏原厂标配项（内饰配色全系免费 ¥0 不加价），下方仅列仍需付费选装的项目";
+    }
+
+    const batSec = document.getElementById("batteryPickerSection");
+    if (batSec) batSec.hidden = !is27;
+    const bmSec = document.getElementById("batmanPickerSection");
+    if (bmSec) bmSec.hidden = !is27;
+    const intSec = document.getElementById("interiorPickerSection");
+    if (intSec) intSec.hidden = !is27;
+    const dashPresetStrip = document.getElementById("dashPresetStrip");
+    if (dashPresetStrip) dashPresetStrip.hidden = !is27;
+
+    // 重置并校验车漆/轮毂/选装兼容性
+    state.selectedOptions.clear();
+    const paints = getActivePaints();
+    if (!paints.some((p) => p.id === state.paintId)) {
+      state.paintId = "white";
+    }
+    const wheels = getActiveWheelBundles();
+    if (!wheels.some((w) => w.id === state.wheelBundleId)) {
+      state.wheelBundleId = wheels[0].id;
+    }
+
+    // 重置移动端配置对比索引防止越界
+    const activeTrims = getActiveTrims();
+    state.mobileSpecTrimIdx = 0;
+    state.mobileSpecCompareA = 0;
+    state.mobileSpecCompareB = Math.min(1, activeTrims.length - 1);
+
+    // 切换补贴模式：不保留另一年代的手填直减
+    state.noThresholdManual = false;
+    state.noThresholdEnabled = true;
+    const ntCb = document.getElementById("noThresholdToggle");
+    const ntInp = document.getElementById("noThresholdInput");
+    if (ntCb) ntCb.checked = true;
+    if (ntInp) ntInp.disabled = false;
+
+    renderTrimCards();
+    initMobileSpecSelectors();
+    renderSpecTable();
+    renderDecisionCards();
+    syncNoThresholdUIForPlan(true);
+
+    const targetTrimId = is27 ? state.lastTrim2027 : state.lastTrim2026;
+    const validTrim = activeTrims.some((t) => t.id === targetTrimId) ? targetTrimId : activeTrims[0].id;
+    selectTrim(validTrim);
+
+    if (!silent) {
+      showToast(is27 ? "已切换至 2027款最新改款（含最新情报与蝙蝠侠套装选配）" : "已切换至 2026款焕新现款（5款官方指导价配置）");
+    }
+  }
+
+  async function loadLiveData() {
+    try {
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const resp = await fetch(`data/live-data.json?v=${todayKey}`, { cache: "no-store" });
+      if (!resp.ok) return;
+      const remote = await resp.json();
+      if (!remote || !remote.model2027) return;
+      LIVE_DATA = {
+        ...DEFAULT_LIVE_DATA,
+        ...remote,
+        meta: { ...DEFAULT_LIVE_DATA.meta, ...(remote.meta || {}) },
+        schedule: { ...DEFAULT_LIVE_DATA.schedule, ...(remote.schedule || {}) },
+        model2027: { ...DEFAULT_LIVE_DATA.model2027, ...(remote.model2027 || {}) },
+        policies: { ...DEFAULT_LIVE_DATA.policies, ...(remote.policies || {}) }
+      };
+
+      // 若官方已公布 2027 电池包 / 蝙蝠侠价格，自动同步到状态中
+      const bats = get2027BatteryOptions();
+      const b103 = bats.find((b) => b.id === "bat_103");
+      if (b103) {
+        state.battery27UpgradePrice = b103.officialPrice != null ? b103.officialPrice : b103.estPrice;
+      }
+      const bms = get2027BatmanPackages();
+      bms.forEach((p) => {
+        if (p.id !== "none") {
+          state.batman27Prices[p.id] = p.officialPrice != null ? p.officialPrice : p.estPrice;
+        }
+      });
+
+      startCountdowns();
+      render2027IntelligenceHub();
+      if (is2027Mode()) {
+        renderTrimCards();
+        initMobileSpecSelectors();
+        renderSpecTable();
+        syncNoThresholdUIForPlan(false);
+        selectTrim(state.trimId);
+      } else {
+        recalculate();
+      }
+    } catch {
+      // 本地 file:// 打开或离线环境静默使用内置快照，不影响体验
+    }
+  }
+
+  // ------------------------------------------------------------------
+  // 5. 渲染车价卡片 & 配置矩阵（支持 2027款 3车 / 2026款 5车自动切换）
   // ------------------------------------------------------------------
   function renderTrimCards() {
     const grid = document.getElementById("trimCardsGrid");
     if (!grid) return;
-    grid.innerHTML = TRIMS.map((t) => {
-      const tax = calcPurchaseTax(t.estPrice);
+    const trims = getActiveTrims();
+    const is27 = is2027Mode();
+    const pub27 = is2027PricingPublished();
+
+    grid.classList.toggle("is-grid-3", trims.length === 3);
+
+    grid.innerHTML = trims.map((t) => {
+      const priceVal = getEffectiveTrimPrice(t);
+      const tax = calcPurchaseTax(priceVal);
       const cls = [
         "trim-card",
         t.featured ? "is-featured" : "",
         t.special ? "is-special" : ""
       ].filter(Boolean).join(" ");
+
+      const priceBlockHtml = is27
+        ? `
+            <div class="price-block">
+              <div class="price-row-old">
+                <span>${pub27 ? "2027款官方指导价" : "上市首发价状态"}</span>
+                <span>${pub27 ? "已官宣" : "待 2027.01.08 公布"}</span>
+              </div>
+              <div class="price-row-est">
+                <span class="price-est-label">${pub27 ? "官方首发价" : "预设参考价"}</span>
+                <span class="price-est-val">${pub27 ? "" : "<small class=\"est-prefix\">约</small>"}${fmtWan(priceVal)}<small>万</small></span>
+              </div>
+              <div class="price-range-tip">${pub27 ? `标配95度 ${t.cltc95}km · 选103度 ${t.cltc103}km` : `${t.estRange} · 减半购置税约 ${fmtCurrency(tax.payable)}`}</div>
+            </div>
+          `
+        : `
+            <div class="price-block">
+              <div class="price-row-old">
+                <span>${t.special ? "2026.04 官方限量价" : "2026款官方指导价"}</span>
+                <span>¥${fmtWan(t.oldPrice)}万</span>
+              </div>
+              <div class="price-row-est">
+                <span class="price-est-label">${t.special ? "典藏官方价" : "2026现款实价"}</span>
+                <span class="price-est-val">${fmtWan(t.estPrice)}<small>万</small></span>
+              </div>
+              <div class="price-range-tip">官方指导价 · 减半购置税约 ${fmtCurrency(tax.payable)}</div>
+            </div>
+          `;
+
       return `
         <article class="${cls}">
           <div>
             <span class="trim-card-badge">${t.badge}</span>
             <h3>${t.shortName}</h3>
             <p class="trim-card-sub">${t.summary}</p>
-            <div class="price-block">
-              <div class="price-row-old">
-                <span>${t.special ? "2026.04 官方指导价" : "2026款往年指导价"}</span>
-                <span>¥${fmtWan(t.oldPrice)}万</span>
-              </div>
-              <div class="price-row-est">
-                <span class="price-est-label">${t.special ? "典藏参考价" : "2027款预估价"}</span>
-                <span class="price-est-val">${fmtWan(t.estPrice)}<small>万</small></span>
-              </div>
-              <div class="price-range-tip">预计区间：${t.estRange} · 减半购置税约 ${fmtCurrency(tax.payable)}</div>
-            </div>
+            ${priceBlockHtml}
             <ul class="trim-specs-mini">
               ${t.highlights.map((h) => `<li>${h}</li>`).join("")}
             </ul>
           </div>
-          <button type="button" class="trim-pick-btn" data-pick-trim="${t.id}">选这款测算落地价 →</button>
+          <button type="button" class="trim-pick-btn" data-pick-trim="${t.id}">${is27 ? "选这款预设选配 & 算价 →" : "选这款测算落地价 →"}</button>
         </article>
       `;
     }).join("");
@@ -1764,15 +2891,50 @@
     });
   }
 
+  function renderSpecTableHeader() {
+    const headRow = document.getElementById("specTableHeadRow");
+    if (!headRow) return;
+    const trims = getActiveTrims();
+    const is27 = is2027Mode();
+    const pub27 = is2027PricingPublished();
+
+    headRow.innerHTML = [
+      `<th class="sticky-col">配置维度</th>`,
+      ...trims.map((t) => {
+        const priceVal = getEffectiveTrimPrice(t);
+        const thCls = t.special ? "th-special" : "";
+        const badgeCls = t.special
+          ? "th-badge th-badge-gold"
+          : t.featured
+            ? "th-badge th-badge-accent"
+            : "th-badge";
+        const subText = is27
+          ? (pub27 ? `官方 ${fmtWan(priceVal)}万` : `预测约 ${fmtWan(priceVal)}万`)
+          : `官方 ${fmtWan(t.oldPrice)}万`;
+        return `
+          <th class="${thCls}">
+            <span class="${badgeCls}">${t.badge.split("·")[0].trim()}</span>
+            <strong>${t.shortName}</strong>
+            <small>${subText}</small>
+          </th>
+        `;
+      })
+    ].join("");
+  }
+
   function renderSpecTable() {
+    renderSpecTableHeader();
     const tbody = document.getElementById("specTableBody");
     if (!tbody) return;
+    const trims = getActiveTrims();
+    const specRows = getActiveSpecRows();
+    const colSpan = trims.length + 1;
     const rowsHtml = [];
 
-    for (const row of SPEC_ROWS) {
+    for (const row of specRows) {
       if (state.specCategory !== "all" && row.category !== state.specCategory) continue;
       if (row.group) {
-        rowsHtml.push(`<tr class="row-group"><td colspan="6">${row.group}</td></tr>`);
+        rowsHtml.push(`<tr class="row-group"><td colspan="${colSpan}">${row.group}</td></tr>`);
         continue;
       }
       if (state.diffOnly && !row.diff) continue;
@@ -1798,16 +2960,28 @@
 
   // 移动端专属：竖向单车配置卡 / 双车竖排 PK（彻底免横向滚动）
   function initMobileSpecSelectors() {
+    const trims = getActiveTrims();
+    const is27 = is2027Mode();
+    const pub27 = is2027PricingPublished();
     const pillsWrap = document.getElementById("mobileSpecTrimPills");
     const selA = document.getElementById("mspecSelectA");
     const selB = document.getElementById("mspecSelectB");
+
+    if (state.mobileSpecTrimIdx >= trims.length) state.mobileSpecTrimIdx = 0;
+    if (state.mobileSpecCompareA >= trims.length) state.mobileSpecCompareA = 0;
+    if (state.mobileSpecCompareB >= trims.length) state.mobileSpecCompareB = Math.min(1, trims.length - 1);
+
     if (pillsWrap) {
-      pillsWrap.innerHTML = TRIMS.map((t, idx) => `
-        <button type="button" class="mspec-trim-pill ${idx === state.mobileSpecTrimIdx ? "active" : ""}" data-mspec-trim="${idx}">
-          <strong>${t.shortName}</strong>
-          <small>${fmtWan(t.estPrice)}万</small>
-        </button>
-      `).join("");
+      pillsWrap.innerHTML = trims.map((t, idx) => {
+        const pVal = getEffectiveTrimPrice(t);
+        const pLabel = is27 && !pub27 ? `约${fmtWan(pVal)}万` : `${fmtWan(pVal)}万`;
+        return `
+          <button type="button" class="mspec-trim-pill ${idx === state.mobileSpecTrimIdx ? "active" : ""}" data-mspec-trim="${idx}">
+            <strong>${t.shortName}</strong>
+            <small>${pLabel}</small>
+          </button>
+        `;
+      }).join("");
 
       pillsWrap.querySelectorAll("[data-mspec-trim]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -1820,7 +2994,11 @@
       });
     }
 
-    const optsHtml = TRIMS.map((t, idx) => `<option value="${idx}">${t.shortName}（${fmtWan(t.estPrice)}万）</option>`).join("");
+    const optsHtml = trims.map((t, idx) => {
+      const pVal = getEffectiveTrimPrice(t);
+      const pLabel = is27 && !pub27 ? `预测约${fmtWan(pVal)}万` : `${fmtWan(pVal)}万`;
+      return `<option value="${idx}">${t.shortName}（${pLabel}）</option>`;
+    }).join("");
     if (selA) {
       selA.innerHTML = optsHtml;
       selA.value = String(state.mobileSpecCompareA);
@@ -1835,6 +3013,8 @@
     const listEl = document.getElementById("mobileSpecList");
     if (!listEl) return;
 
+    const trims = getActiveTrims();
+    const specRows = getActiveSpecRows();
     const isCompare = state.mobileSpecMode === "compare";
     const pillsWrap = document.getElementById("mobileSpecTrimPills");
     const compSels = document.getElementById("mobileSpecCompareSelectors");
@@ -1844,10 +3024,10 @@
     const html = [];
     const idxA = state.mobileSpecCompareA;
     const idxB = state.mobileSpecCompareB;
-    const trimA = TRIMS[idxA] || TRIMS[0];
-    const trimB = TRIMS[idxB] || TRIMS[2];
+    const trimA = trims[idxA] || trims[0];
+    const trimB = trims[idxB] || trims[Math.min(1, trims.length - 1)];
 
-    for (const row of SPEC_ROWS) {
+    for (const row of specRows) {
       if (state.specCategory !== "all" && row.category !== state.specCategory) continue;
       if (row.group) {
         html.push(`<div class="mspec-group-title">${row.group}</div>`);
@@ -1890,45 +3070,246 @@
   }
 
   // ------------------------------------------------------------------
-  // 6. 渲染与更新计算器
+  // 6. 渲染与更新计算器（全面支持 2027新款选配预设 & 2026现款）
   // ------------------------------------------------------------------
   function getCurrentTrim() {
-    return TRIMS.find((t) => t.id === state.trimId) || TRIMS[0];
+    const trims = getActiveTrims();
+    return trims.find((t) => t.id === state.trimId) || trims[0];
   }
 
   function getCurrentPlan() {
     return FINANCE_PLANS.find((p) => p.id === state.planId) || FINANCE_PLANS[0];
   }
 
+  function getCurrentBatmanPackage() {
+    if (!is2027Mode()) return null;
+    const pkgs = get2027BatmanPackages();
+    return pkgs.find((p) => p.id === state.batman27Id) || pkgs[0];
+  }
+
+  function renderBatteryPicker() {
+    const section = document.getElementById("batteryPickerSection");
+    const grid = document.getElementById("batteryBundleGrid");
+    const editRow = document.getElementById("batteryPriceEditRow");
+    const editInp = document.getElementById("customBatteryUpgradeInput");
+    if (!section || !grid) return;
+
+    const is27 = is2027Mode();
+    section.hidden = !is27;
+    if (!is27) return;
+
+    const trim = getCurrentTrim();
+    const bats = get2027BatteryOptions();
+    const pub = is2027PricingPublished();
+
+    grid.innerHTML = bats.map((b) => {
+      const active = state.battery27Id === b.id;
+      const cltc = b.id === "bat_103" ? trim.cltc103 : trim.cltc95;
+      const price = getEffectiveBatteryPrice(b);
+      const priceText = b.id === "bat_95"
+        ? "标配 ¥0"
+        : (pub && b.officialPrice != null ? `+${fmtCurrency(price)}` : `预估 +${fmtCurrency(price)}`);
+      return `
+        <button type="button" class="wheel-bundle-card battery-card ${active ? "active" : ""}" data-battery-id="${b.id}">
+          <div>
+            <strong>${b.name}</strong>
+            <span class="wb-desc">${b.chemistry} · ${b.chargeTime} · 当前版型 CLTC <strong>${cltc}km</strong></span>
+          </div>
+          <span class="wb-price">${priceText}</span>
+        </button>
+      `;
+    }).join("");
+
+    const showEdit = state.battery27Id === "bat_103" && !pub;
+    if (editRow) editRow.hidden = !showEdit;
+    if (editInp && showEdit) editInp.value = String(state.battery27UpgradePrice);
+
+    grid.querySelectorAll("[data-battery-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.battery27Id = btn.dataset.batteryId;
+        renderBatteryPicker();
+        recalculate();
+      });
+    });
+  }
+
+  function renderBatmanPicker() {
+    const section = document.getElementById("batmanPickerSection");
+    const grid = document.getElementById("batmanOptionGrid");
+    const detail = document.getElementById("batmanActiveDetail");
+    const titleEl = document.getElementById("batmanActiveTitle");
+    const listEl = document.getElementById("batmanActiveList");
+    const priceInp = document.getElementById("customBatmanPriceInput");
+    const noteEl = document.getElementById("batmanPickerPriceNote");
+    if (!section || !grid) return;
+
+    const is27 = is2027Mode();
+    section.hidden = !is27;
+    if (!is27) return;
+
+    const pkgs = get2027BatmanPackages();
+    const pub = is2027PricingPublished();
+    if (noteEl) {
+      noteEl.textContent = pub ? "官方选装价已同步 · 全系可选免备案" : "选装价待 1.8 公布，当前可设参考价试算";
+    }
+
+    grid.innerHTML = pkgs.map((p) => {
+      const active = state.batman27Id === p.id;
+      const price = getEffectiveBatmanPrice(p);
+      const priceLabel = p.id === "none"
+        ? "¥0"
+        : (pub && p.officialPrice != null ? `+${fmtCurrency(price)}` : `预估 +${fmtCurrency(price)}`);
+      return `
+        <button type="button" class="batman-opt-card ${active ? "active" : ""} ${p.id === "batman_plus" ? "is-plus" : ""}" data-batman-id="${p.id}">
+          <div class="boc-top">
+            <span class="boc-badge">${p.badge}</span>
+            <span class="boc-price">${priceLabel}</span>
+          </div>
+          <strong>${p.name}</strong>
+          <span class="boc-desc">${p.summary}</span>
+        </button>
+      `;
+    }).join("");
+
+    const activePkg = getCurrentBatmanPackage();
+    const isBatmanActive = Boolean(activePkg && activePkg.id !== "none");
+    if (detail) detail.hidden = !isBatmanActive;
+    if (isBatmanActive) {
+      if (titleEl) titleEl.textContent = `已选：${activePkg.name}（车漆/轮毂/哥谭内饰已含，不重复计费）`;
+      if (listEl) {
+        listEl.innerHTML = (activePkg.items || []).map((it) => `<li>${it}</li>`).join("");
+      }
+      if (priceInp) {
+        priceInp.value = String(getEffectiveBatmanPrice(activePkg));
+        priceInp.disabled = Boolean(pub && activePkg.officialPrice != null);
+      }
+    }
+
+    grid.querySelectorAll("[data-batman-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyBatmanPackage(btn.dataset.batmanId);
+      });
+    });
+  }
+
+  function applyBatmanPackage(pkgId) {
+    const pkgs = get2027BatmanPackages();
+    const pkg = pkgs.find((p) => p.id === pkgId) || pkgs[0];
+    state.batman27Id = pkg.id;
+
+    if (pkg.id !== "none") {
+      // 蝙蝠侠套装限定专属极夜黑 / 哑光岩灰，且清除重复的撞色车顶
+      if (!pkg.allowedPaints?.includes(state.paintId)) {
+        state.paintId = "matte_rock_gray";
+      }
+      state.selectedOptions.delete("contrastRoof");
+    }
+
+    renderBatmanPicker();
+    renderWheelBundleGrid();
+    renderPaintPicker();
+    renderInteriorPicker();
+    renderOptionsGrid();
+    recalculate();
+  }
+
+  function renderInteriorPicker() {
+    const section = document.getElementById("interiorPickerSection");
+    const grid = document.getElementById("interiorOptionsGrid");
+    const lockBox = document.getElementById("interiorBatmanLock");
+    if (!section || !grid) return;
+
+    const is27 = is2027Mode();
+    section.hidden = !is27;
+    if (!is27) return;
+
+    const bm = getCurrentBatmanPackage();
+    const lockedByBatman = Boolean(bm && bm.includesInterior);
+    grid.hidden = lockedByBatman;
+    if (lockBox) lockBox.hidden = !lockedByBatman;
+    if (lockedByBatman) return;
+
+    const interiors = get2027Interiors();
+    if (!interiors.some((it) => it.id === state.interior27Id)) {
+      state.interior27Id = interiors[0].id;
+    }
+
+    grid.innerHTML = interiors.map((it) => {
+      const active = it.id === state.interior27Id;
+      return `
+        <button type="button" class="interior-opt-btn ${active ? "active" : ""}" data-interior-id="${it.id}" title="${it.desc}">
+          <span class="pob-swatch" style="background:${it.swatch};border-color:${it.border};"></span>
+          <span class="iob-meta">
+            <strong>${it.name}${it.isNew ? '<em class="new-mini-tag">新</em>' : ""}</strong>
+            <small>免费 ¥0</small>
+          </span>
+        </button>
+      `;
+    }).join("");
+
+    grid.querySelectorAll("[data-interior-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.interior27Id = btn.dataset.interiorId;
+        renderInteriorPicker();
+        recalculate();
+      });
+    });
+  }
+
   function selectTrim(trimId) {
-    const trim = TRIMS.find((t) => t.id === trimId);
+    const trims = getActiveTrims();
+    const trim = trims.find((t) => t.id === trimId) || trims[0];
     if (!trim) return;
     state.trimId = trim.id;
-    state.basePrice = trim.estPrice;
+    state.basePrice = getEffectiveTrimPrice(trim);
 
-    // 清除已变更为原厂标配的选装
-    trim.standardOptions.forEach((optId) => state.selectedOptions.delete(optId));
-    if (trim.standardOptions.includes("paint")) {
+    // 清除已变更为原厂标配或不兼容的选装
+    (trim.standardOptions || []).forEach((optId) => state.selectedOptions.delete(optId));
+    if (!trim.supportsKW) state.selectedOptions.delete("kwCoilover");
+    if ((trim.standardOptions || []).includes("paint")) {
       state.paintId = "white";
       state.paintDrawerOpen = false;
     }
     if (trim.wheelStandardTop) {
-      state.wheelBundleId = "std";
+      state.wheelBundleId = getActiveWheelBundles()[0].id;
     }
 
     const baseInput = document.getElementById("customBasePrice");
     if (baseInput) baseInput.value = String(state.basePrice);
 
+    const baseLabel = document.getElementById("basePriceLabel");
+    const tbdPill = document.getElementById("priceTbdPill");
     const refHint = document.getElementById("basePriceRefHint");
-    if (refHint) {
-      refHint.textContent = trim.special
-        ? `2026年4月官方限量指导价：${fmtCurrency(trim.oldPrice)}（支持手动微调）`
-        : `2026款往年指导价：${fmtCurrency(trim.oldPrice)}｜预估区间 ${trim.estRange}`;
+
+    if (is2027Mode()) {
+      const pub = is2027PricingPublished();
+      if (baseLabel) baseLabel.textContent = pub ? "2027款官方指导价（元）" : "2027款基础参考价（待 1.8 公布，可手改）";
+      if (tbdPill) {
+        tbdPill.hidden = false;
+        tbdPill.textContent = pub ? "官方首发价已同步" : "预设试算价 · 上市自动刷新";
+        tbdPill.classList.toggle("is-published", pub);
+      }
+      if (refHint) {
+        refHint.textContent = pub
+          ? `2027款官方首发指导价：${fmtCurrency(state.basePrice)}（支持手动微调）`
+          : `${trim.estRange} · 标配95度金砖电池`;
+      }
+    } else {
+      if (baseLabel) baseLabel.textContent = "2026款裸车指导价（元）";
+      if (tbdPill) tbdPill.hidden = true;
+      if (refHint) {
+        refHint.textContent = trim.special
+          ? `2026年4月官方限量指导价：${fmtCurrency(trim.oldPrice)}（支持手动微调）`
+          : `2026款官方指导价：${fmtCurrency(trim.oldPrice)}（支持按门店优惠手改）`;
+      }
     }
 
     renderCalcTrimSelector();
+    renderBatteryPicker();
+    renderBatmanPicker();
     renderWheelBundleGrid();
     renderPaintPicker();
+    renderInteriorPicker();
     renderOptionsGrid();
     syncInsuranceDisplayForTrim();
     recalculate();
@@ -1941,8 +3322,10 @@
     const wheelSection = document.getElementById("wheelBundleSection");
     const container = document.getElementById("wheelBundleGrid");
     const trim = getCurrentTrim();
+    const bm = getCurrentBatmanPackage();
+    const includedByBatman = Boolean(bm && bm.includesWheel);
 
-    // 1) 渲染当前版本原厂已标配的高阶配置摘要条（Ultra / Ultra+ / 5周年自动显示）
+    // 1) 渲染当前版本原厂已标配的高阶配置摘要条
     if (includedBar && includedTags) {
       const badges = trim.includedBadges || [];
       if (badges.length > 0) {
@@ -1962,16 +3345,22 @@
       }
     }
 
-    // 2) 若当前版本已原厂标配 22寸锻造轮毂 + 六活塞卡钳（如 Ultra+、5周年），整块隐藏付费轮毂选配区
+    // 2) 若当前版本已标配顶配轮毂卡钳 或 已选装蝙蝠侠限量套装（自带专属轮毂+黄色Brembo卡钳），隐藏常规轮毂选配区
+    const hideWheels = Boolean(trim.wheelStandardTop || includedByBatman);
     if (wheelSection) {
-      wheelSection.hidden = Boolean(trim.wheelStandardTop);
+      wheelSection.hidden = hideWheels;
     }
-    if (!container || trim.wheelStandardTop) {
+    if (!container || hideWheels) {
       if (container) container.innerHTML = "";
       return;
     }
 
-    container.innerHTML = WHEEL_BUNDLES.map((wb) => {
+    const bundles = getActiveWheelBundles();
+    if (!bundles.some((b) => b.id === state.wheelBundleId)) {
+      state.wheelBundleId = bundles[0].id;
+    }
+
+    container.innerHTML = bundles.map((wb) => {
       const active = state.wheelBundleId === wb.id;
       return `
         <button type="button" class="wheel-bundle-card ${active ? "active" : ""}" data-wheel-bundle="${wb.id}">
@@ -1996,12 +3385,19 @@
   function renderCalcTrimSelector() {
     const container = document.getElementById("calcTrimSelector");
     if (!container) return;
-    container.innerHTML = TRIMS.map((t) => `
-      <button type="button" class="trim-radio-btn ${t.id === state.trimId ? "active" : ""}" data-calc-trim="${t.id}">
-        <strong>${t.shortName}</strong>
-        <span>${fmtWan(t.estPrice)}万</span>
-      </button>
-    `).join("");
+    const trims = getActiveTrims();
+    const is27 = is2027Mode();
+    const pub = is2027PricingPublished();
+    container.innerHTML = trims.map((t) => {
+      const pVal = getEffectiveTrimPrice(t);
+      const pText = is27 && !pub ? `预估 ${fmtWan(pVal)}万` : `${fmtWan(pVal)}万`;
+      return `
+        <button type="button" class="trim-radio-btn ${t.id === state.trimId ? "active" : ""}" data-calc-trim="${t.id}">
+          <strong>${t.shortName}</strong>
+          <span>${pText}</span>
+        </button>
+      `;
+    }).join("");
 
     container.querySelectorAll("[data-calc-trim]").forEach((btn) => {
       btn.addEventListener("click", () => selectTrim(btn.dataset.calcTrim));
@@ -2018,15 +3414,25 @@
     const chevronEl = document.getElementById("paintChevron");
     const drawerEl = document.getElementById("paintDrawer");
     const gridEl = document.getElementById("paintOptionsGrid");
+    const noteEl = document.getElementById("paintNoteText");
     if (!section) return;
 
     const trim = getCurrentTrim();
-    const isExclusiveStd = trim.standardOptions.includes("paint");
+    const isExclusiveStd = (trim.standardOptions || []).includes("paint");
     section.hidden = isExclusiveStd;
     if (isExclusiveStd) return;
 
-    const currentPaint = PAINT_COLORS.find((p) => p.id === state.paintId) || PAINT_COLORS[0];
-    const isFree = currentPaint.price === 0;
+    const bm = getCurrentBatmanPackage();
+    const batmanPaintLock = Boolean(bm && bm.includesPaint);
+    const allPaints = getActivePaints();
+    const visiblePaints = batmanPaintLock
+      ? allPaints.filter((p) => (bm.allowedPaints || []).includes(p.id))
+      : allPaints;
+
+    let currentPaint = visiblePaints.find((p) => p.id === state.paintId) || visiblePaints[0];
+    state.paintId = currentPaint.id;
+    const effectivePrice = batmanPaintLock ? 0 : currentPaint.price;
+    const isFree = effectivePrice === 0;
 
     if (swatchEl) {
       swatchEl.style.background = currentPaint.swatch;
@@ -2034,12 +3440,20 @@
     }
     if (nameEl) nameEl.textContent = currentPaint.name;
     if (descEl) {
-      descEl.textContent = state.paintDrawerOpen
-        ? "请在下方选择心仪车漆（极昼白/极夜黑免费，其余 5 款 +¥6,000）"
-        : `${currentPaint.desc} · 点击展开查看 7 款官方车漆与对应价格`;
+      if (batmanPaintLock) {
+        descEl.textContent = `🦇 蝙蝠侠限量套装专属暗黑双色（极夜黑 / 哑光岩灰二选一，已含在套装内免费切换）`;
+      } else {
+        descEl.textContent = state.paintDrawerOpen
+          ? `请在下方选择心仪车漆（共 ${visiblePaints.length} 款官方车漆，极昼白/极夜黑免费）`
+          : `${currentPaint.desc} · 点击展开查看全部 ${visiblePaints.length} 款官方车漆`;
+      }
     }
     if (priceEl) {
-      priceEl.textContent = isFree ? "免费 ¥0" : `+${fmtCurrency(currentPaint.price)}`;
+      priceEl.textContent = batmanPaintLock
+        ? "套装已含 ¥0"
+        : isFree
+          ? "免费 ¥0"
+          : `+${fmtCurrency(effectivePrice)}`;
       priceEl.classList.toggle("is-free", isFree);
     }
     if (chevronEl) {
@@ -2053,18 +3467,26 @@
     if (drawerEl) {
       drawerEl.hidden = !state.paintDrawerOpen;
     }
+    if (noteEl) {
+      noteEl.textContent = batmanPaintLock
+        ? "蝙蝠侠限量套装专属提供「哑光岩灰」与「极夜黑」两款暗黑车漆，车漆费用已打包计入套装，不重复收费。"
+        : is2027Mode()
+          ? "说明：2027款共提供 9 款官方车漆（含全新主打色「哑光岩灰」）；极昼白/极夜黑默认免费 ¥0，其余个性车漆参考选装价 ¥6,000（如遇 1.8 上市限时限免权益将自动刷新）。"
+          : "说明：极昼白、极夜黑为官方免费标配（¥0）；晨雾米/星穹灰/猎装绿/暗夜紫/星际紫常规选装价 ¥6,000（如遇官方限时大定免选装费权益，请直接选免费色按 ¥0 试算）。";
+    }
 
     if (gridEl) {
-      gridEl.innerHTML = PAINT_COLORS.map((p) => {
+      gridEl.innerHTML = visiblePaints.map((p) => {
         const active = p.id === currentPaint.id;
-        const freeOpt = p.price === 0;
+        const pPrice = batmanPaintLock ? 0 : p.price;
+        const freeOpt = pPrice === 0;
         return `
           <button type="button" class="paint-option-btn ${active ? "active" : ""} ${freeOpt ? "is-free-opt" : ""}" data-paint-id="${p.id}">
             <span class="pob-left">
               <span class="pob-swatch" style="background:${p.swatch};border-color:${p.border};"></span>
-              <span class="pob-name">${p.name}</span>
+              <span class="pob-name">${p.name}${p.isNew ? '<em class="new-mini-tag">新</em>' : ""}</span>
             </span>
-            <span class="pob-price ${freeOpt ? "is-free" : ""}">${freeOpt ? "免费 ¥0" : "+" + fmtCurrency(p.price)}</span>
+            <span class="pob-price ${freeOpt ? "is-free" : ""}">${batmanPaintLock ? "套装含 ¥0" : freeOpt ? "免费 ¥0" : "+" + fmtCurrency(pPrice)}</span>
           </button>
         `;
       }).join("");
@@ -2072,7 +3494,7 @@
       gridEl.querySelectorAll("[data-paint-id]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.paintId = btn.dataset.paintId;
-          const nextPaint = PAINT_COLORS.find((p) => p.id === state.paintId);
+          const nextPaint = visiblePaints.find((p) => p.id === state.paintId);
           if (nextPaint && !nextPaint.allowContrastRoof) {
             state.selectedOptions.delete("contrastRoof");
           }
@@ -2088,15 +3510,25 @@
     const container = document.getElementById("optionsGrid");
     if (!container) return;
     const trim = getCurrentTrim();
-    const currentPaint = PAINT_COLORS.find((p) => p.id === state.paintId) || PAINT_COLORS[0];
+    const bm = getCurrentBatmanPackage();
+    const batmanActive = Boolean(bm && bm.id !== "none");
+    const paints = getActivePaints();
+    const currentPaint = paints.find((p) => p.id === state.paintId) || paints[0];
+    const allOptions = getActiveOptions();
 
-    // 彻底过滤掉当前车型原厂已标配的项目，不再出现在付费选配清单中
-    const availableOptions = OPTIONS.filter((opt) => !trim.standardOptions.includes(opt.id));
+    // 过滤当前车型原厂已标配项、非四驱不可选 KW 绞牙、以及蝙蝠侠套装自带的暗黑风格冲突项
+    const availableOptions = allOptions.filter((opt) => {
+      if ((trim.standardOptions || []).includes(opt.id)) return false;
+      if (opt.requiresKW && !trim.supportsKW) return false;
+      if (batmanActive && opt.id === "contrastRoof") return false;
+      if (batmanActive && opt.id === "greenBelt") return false;
+      return true;
+    });
 
     container.innerHTML = availableOptions.map((opt) => {
       const blockedByPaint =
         opt.id === "contrastRoof" &&
-        !trim.standardOptions.includes("paint") &&
+        !(trim.standardOptions || []).includes("paint") &&
         !currentPaint.allowContrastRoof;
 
       if (blockedByPaint) {
@@ -2114,6 +3546,12 @@
         ? `已选「${currentPaint.name}」车漆，原厂已为同色黑顶，不支持选装撞色车顶（切换非黑色车漆后可选）`
         : opt.desc;
 
+      const priceDisp = blockedByPaint
+        ? "不可选"
+        : opt.price === 0
+          ? "预计免费 ¥0"
+          : `${opt.priceTbd && !is2027PricingPublished() ? "参考 " : ""}+${fmtCurrency(opt.price)}`;
+
       return `
         <label class="${cls}">
           <div class="opt-left">
@@ -2123,7 +3561,7 @@
               <span class="opt-desc">${descText}</span>
             </div>
           </div>
-          <span class="opt-price">${blockedByPaint ? "不可选" : "+" + fmtCurrency(opt.price)}</span>
+          <span class="opt-price">${priceDisp}</span>
         </label>
       `;
     }).join("");
@@ -2132,10 +3570,10 @@
       cb.addEventListener("change", () => {
         if (cb.disabled) return;
         const id = cb.dataset.optId;
-        const pickedOpt = OPTIONS.find((o) => o.id === id);
+        const pickedOpt = allOptions.find((o) => o.id === id);
         if (cb.checked) {
           if (pickedOpt && pickedOpt.exclusiveGroup) {
-            OPTIONS.forEach((o) => {
+            allOptions.forEach((o) => {
               if (o.exclusiveGroup === pickedOpt.exclusiveGroup && o.id !== id) {
                 state.selectedOptions.delete(o.id);
               }
@@ -2170,27 +3608,40 @@
   }
 
   function getPlanNoThresholdConfig(planId) {
+    if (is2027Mode()) {
+      const pb = LIVE_DATA.model2027?.presaleBenefit || DEFAULT_LIVE_DATA.model2027.presaleBenefit;
+      return {
+        amount: pb.netSave ?? 5000,
+        title: "2027款小订权益 / 官方直减",
+        badge: pb.badge || "2000抵7000（净省 ¥5,000）",
+        shortDesc: `小订 ${pb.deposit} 抵 ${pb.credit}（净省 ${fmtCurrency(pb.netSave ?? 5000)}）`,
+        breakdown: pb.desc || "2027款小订限时权益：支付 ¥2,000 意向金抵扣 ¥7,000 尾款（实际净省 ¥5,000）；正式上市若有新增官方大定现金/金融贴息，本页每日刷新后自动更新。"
+      };
+    }
     if (planId === "cash") {
       return {
         amount: 22200,
+        title: "当前无门槛补贴（26款官方直减）",
         badge: "全款专享 -¥22,200",
         shortDesc: "10,000保险补贴 + 12,000全款金融补贴 + 200见面礼金",
-        breakdown: "构成：10,000 保险补贴 + 12,000 金融补贴（选择全款购车专享）+ 200 见面礼金 = ¥22,200（若改选5年贷2年免息则为 ¥20,200）。后续正式上市按正式政策为准。"
+        breakdown: "构成：10,000 保险补贴 + 12,000 金融补贴（选择全款购车专享）+ 200 见面礼金 = ¥22,200（若改选5年贷2年免息则为 ¥20,200）。"
       };
     }
     if (planId === "loan5_free2") {
       return {
         amount: 20200,
+        title: "当前无门槛补贴（26款官方直减）",
         badge: "贷5年免2年 -¥20,200",
         shortDesc: "10,000保险补贴 + 10,000贷5年免2年金融补贴 + 200见面礼金",
-        breakdown: "构成：10,000 保险补贴 + 10,000 金融补贴（选择5年贷款2年免息专享）+ 200 见面礼金 = ¥20,200（若改选全款购车则为 10,000+12,000+200 = ¥22,200）。后续正式上市按正式政策为准。"
+        breakdown: "构成：10,000 保险补贴 + 10,000 金融补贴（选择5年贷款2年免息专享）+ 200 见面礼金 = ¥20,200（若改选全款购车则为 10,000+12,000+200 = ¥22,200）。"
       };
     }
     return {
       amount: 10200,
+      title: "当前无门槛补贴（26款官方直减）",
       badge: "基础直减 -¥10,200",
       shortDesc: "10,000保险补贴 + 200见面礼金（不含专属金融补贴）",
-      breakdown: "当前为标准分期贷：含 10,000 保险补贴 + 200 见面礼金 = ¥10,200（10,000 金融补贴需选“贷款5年前2年免息”，12,000 金融补贴需选“全款购车”，也可按实际报价手动修改）。后续正式上市按正式政策为准。"
+      breakdown: "当前为标准分期贷：含 10,000 保险补贴 + 200 见面礼金 = ¥10,200（10,000 金融补贴需选“贷款5年前2年免息”，12,000 金融补贴需选“全款购车”，也可按实际报价手动修改）。"
     };
   }
 
@@ -2201,6 +3652,8 @@
       const inp = document.getElementById("noThresholdInput");
       if (inp) inp.value = String(cfg.amount);
     }
+    const titleEl = document.getElementById("noThresholdTitle");
+    if (titleEl && cfg.title) titleEl.textContent = cfg.title;
     const badge = document.getElementById("noThresholdBadge");
     if (badge) badge.textContent = cfg.badge;
     const toggleText = document.getElementById("noThresholdToggleText");
@@ -2658,34 +4111,78 @@
   function recalculate() {
     const trim = getCurrentTrim();
     const plan = getCurrentPlan();
+    const is27 = is2027Mode();
+    const pub27 = is2027PricingPublished();
+    const bm = getCurrentBatmanPackage();
+    const batmanActive = Boolean(bm && bm.id !== "none");
 
     let taxableOptionsSum = 0;
-    let nonTaxableOptionsSum = 0; // 如 7kW 家充桩
+    let nonTaxableOptionsSum = 0; // 如家充桩
+    let batteryUpgradeFee = 0;
+    let batmanFee = 0;
     const pickedOptionNames = [];
 
-    // 轮毂 + 卡钳官方打包单选
-    if (!trim.wheelStandardTop) {
-      const wb = WHEEL_BUNDLES.find((b) => b.id === state.wheelBundleId);
+    // 2027款电池包升级（选装 103kWh 麒麟）
+    const activeBat = is27
+      ? (get2027BatteryOptions().find((b) => b.id === state.battery27Id) || get2027BatteryOptions()[0])
+      : null;
+    if (is27 && activeBat && activeBat.id === "bat_103") {
+      batteryUpgradeFee = Math.max(0, Number(getEffectiveBatteryPrice(activeBat)) || 0);
+      taxableOptionsSum += batteryUpgradeFee;
+      pickedOptionNames.push(`103kWh麒麟电池包(${fmtCurrency(batteryUpgradeFee)})`);
+    }
+
+    // 2027款蝙蝠侠限量套装（标准版 / Plus 进阶版）
+    if (is27 && batmanActive) {
+      batmanFee = Math.max(0, Number(getEffectiveBatmanPrice(bm)) || 0);
+      taxableOptionsSum += batmanFee;
+      pickedOptionNames.push(`${bm.shortName}(${fmtCurrency(batmanFee)})`);
+    }
+
+    // 轮毂 + 卡钳官方打包单选（蝙蝠侠套装或已标配顶配轮毂时不重复收费）
+    const activeWheelBundles = getActiveWheelBundles();
+    if (!trim.wheelStandardTop && !(bm && bm.includesWheel)) {
+      const wb = activeWheelBundles.find((b) => b.id === state.wheelBundleId);
       if (wb && wb.price > 0) {
         taxableOptionsSum += wb.price;
         pickedOptionNames.push(`${wb.name}(${fmtCurrency(wb.price)})`);
       }
     }
 
-    // 外观车漆单选（部分免费 / 部分 ¥6,000；5周年纪念版原厂冰川银不重复计费）
-    const currentPaint = PAINT_COLORS.find((p) => p.id === state.paintId) || PAINT_COLORS[0];
-    if (!trim.standardOptions.includes("paint")) {
-      if (currentPaint && currentPaint.price > 0) {
+    // 外观车漆单选（蝙蝠侠套装已含极夜黑/哑光岩灰，不重复收费）
+    const activePaints = getActivePaints();
+    const currentPaint = activePaints.find((p) => p.id === state.paintId) || activePaints[0];
+    if (!(trim.standardOptions || []).includes("paint")) {
+      if (bm && bm.includesPaint) {
+        pickedOptionNames.push(`专属车漆·${currentPaint.name}(套装含)`);
+      } else if (currentPaint && currentPaint.price > 0) {
         taxableOptionsSum += currentPaint.price;
         pickedOptionNames.push(`车漆·${currentPaint.name}(${fmtCurrency(currentPaint.price)})`);
+      } else if (currentPaint && is27) {
+        pickedOptionNames.push(`车漆·${currentPaint.name}(免费)`);
       }
     }
 
-    OPTIONS.forEach((opt) => {
-      if (trim.standardOptions.includes(opt.id)) return;
-      if (opt.id === "contrastRoof" && !trim.standardOptions.includes("paint") && !currentPaint.allowContrastRoof) return;
+    // 2027款内饰记录
+    let interiorLabel = "";
+    if (is27) {
+      if (bm && bm.includesInterior) {
+        interiorLabel = "哥谭暗夜黄麂皮座舱";
+      } else {
+        const itObj = get2027Interiors().find((it) => it.id === state.interior27Id) || get2027Interiors()[0];
+        interiorLabel = `${itObj.name}内饰`;
+        pickedOptionNames.push(`内饰·${itObj.name}(免费)`);
+      }
+    }
+
+    const activeOptions = getActiveOptions();
+    activeOptions.forEach((opt) => {
+      if ((trim.standardOptions || []).includes(opt.id)) return;
+      if (opt.requiresKW && !trim.supportsKW) return;
+      if (batmanActive && (opt.id === "contrastRoof" || opt.id === "greenBelt")) return;
+      if (opt.id === "contrastRoof" && !(trim.standardOptions || []).includes("paint") && !currentPaint.allowContrastRoof) return;
       if (state.selectedOptions.has(opt.id)) {
-        pickedOptionNames.push(`${opt.name}(${fmtCurrency(opt.price)})`);
+        pickedOptionNames.push(`${opt.name}(${opt.price === 0 ? "免费" : fmtCurrency(opt.price)})`);
         if (opt.taxable) taxableOptionsSum += opt.price;
         else nonTaxableOptionsSum += opt.price;
       }
@@ -2728,11 +4225,17 @@
       }
     }
 
-    // 2) 新购 / 置换 / 报废三选一：全部按当前折后开票价只读自动计算 + 更新官方来源栏
+    // 2) 新购 / 置换 / 报废三选一：按 LIVE_DATA 政策费率动态精算
+    const natRates = LIVE_DATA.policies?.nationalRates || DEFAULT_LIVE_DATA.policies.nationalRates;
+    const tradeInRate = natRates.tradeInRate ?? 0.08;
+    const tradeInCap = natRates.tradeInCap ?? 15000;
+    const scrapRate = natRates.scrapRate ?? 0.12;
+    const scrapCap = natRates.scrapCap ?? 20000;
+
     const nbReg = NEW_BUY_REGIONS.find((r) => r.key === state.newBuyRegionKey) || NEW_BUY_REGIONS[0];
     const nbCalc = nbReg.calc(vehicleNet);
-    const autoTradeIn = Math.min(Math.round(vehicleNet * 0.08), 15000);
-    const autoScrap = Math.min(Math.round(vehicleNet * 0.12), 20000);
+    const autoTradeIn = Math.min(Math.round(vehicleNet * tradeInRate), tradeInCap);
+    const autoScrap = Math.min(Math.round(vehicleNet * scrapRate), scrapCap);
 
     // 更新新购面板只读展示与来源链接
     const nbDisp = document.getElementById("newBuySubsidyDisplay");
@@ -2769,16 +4272,16 @@
     const tiHint = document.getElementById("tradeInAutoHint");
     if (tiHint) {
       tiHint.textContent =
-        vehicleNet * 0.08 >= 15000
-          ? `当前开票价 ${fmtCurrency(vehicleNet)} × 8% = ${fmtCurrency(vehicleNet * 0.08)}，已达 2026 置换国补封顶 ¥15,000`
-          : `按当前开票价 ${fmtCurrency(vehicleNet)} × 8% 自动计算为 ${fmtCurrency(autoTradeIn)}`;
+        vehicleNet * tradeInRate >= tradeInCap
+          ? `当前开票价 ${fmtCurrency(vehicleNet)} × ${(tradeInRate * 100).toFixed(0)}% = ${fmtCurrency(vehicleNet * tradeInRate)}，已达国补封顶 ${fmtCurrency(tradeInCap)}`
+          : `按当前开票价 ${fmtCurrency(vehicleNet)} × ${(tradeInRate * 100).toFixed(0)}% 自动计算为 ${fmtCurrency(autoTradeIn)}`;
     }
     const scHint = document.getElementById("scrapAutoHint");
     if (scHint) {
       scHint.textContent =
-        vehicleNet * 0.12 >= 20000
-          ? `当前开票价 ${fmtCurrency(vehicleNet)} × 12% = ${fmtCurrency(vehicleNet * 0.12)}，已达 2026 报废国补封顶 ¥20,000`
-          : `按当前开票价 ${fmtCurrency(vehicleNet)} × 12% 自动计算为 ${fmtCurrency(autoScrap)}`;
+        vehicleNet * scrapRate >= scrapCap
+          ? `当前开票价 ${fmtCurrency(vehicleNet)} × ${(scrapRate * 100).toFixed(0)}% = ${fmtCurrency(vehicleNet * scrapRate)}，已达国补封顶 ${fmtCurrency(scrapCap)}`
+          : `按当前开票价 ${fmtCurrency(vehicleNet)} × ${(scrapRate * 100).toFixed(0)}% 自动计算为 ${fmtCurrency(autoScrap)}`;
     }
 
     let policySubsidy = 0;
@@ -2901,7 +4404,53 @@
           ? `${shortCity}参考`
           : `${shortProv}·${shortCity}参考`;
 
+    const sumEyebrow = document.getElementById("sumEyebrow");
+    if (sumEyebrow) {
+      sumEyebrow.textContent = is27
+        ? (pub27 ? "2027 OFFICIAL LIVE BUDGET" : "2027 CONFIGURATOR · PRESET ESTIMATE")
+        : "2026 CLASSIC LIVE BUDGET";
+    }
     document.getElementById("sumTrimName").textContent = trim.fullName;
+
+    // 2027款专属配置预设摘要条
+    const dashPresetTags = document.getElementById("dashPresetTags");
+    const dashTbdNote = document.getElementById("dashPriceTbdNote");
+    if (is27 && dashPresetTags) {
+      const cltcNow = activeBat?.id === "bat_103" ? trim.cltc103 : trim.cltc95;
+      const tags = [
+        `${activeBat?.short || "95度金砖"} (${cltcNow}km)`,
+        `车漆·${currentPaint.name}`,
+        interiorLabel,
+        batmanActive ? `🦇 ${bm.shortName}` : "常规外观"
+      ];
+      dashPresetTags.innerHTML = tags.map((t) => `<span class="dps-tag">${t}</span>`).join("");
+      if (dashTbdNote) {
+        dashTbdNote.textContent = pub27
+          ? `✅ 已同步 2027款官方首发真价（数据更新：${LIVE_DATA.meta?.lastUpdated || "2026-12-25"}）`
+          : "⏳ 2027款正式首发价待 1月8日 公布，当前为配置预设试算；官宣后每日自动刷新真价";
+        dashTbdNote.classList.toggle("is-published", pub27);
+      }
+    }
+
+    // 逐项明细（含 2027 电池包 & 蝙蝠侠套装单独明细展示）
+    const bdVehicleLabel = document.getElementById("bdVehiclePriceLabel");
+    if (bdVehicleLabel) {
+      bdVehicleLabel.textContent = is27 && !pub27 ? "预设车价（含全部车体选装）" : "车辆指导价（含车体选装）";
+    }
+    const bdBatRow = document.getElementById("bdBatteryRow");
+    if (bdBatRow) {
+      bdBatRow.hidden = !(is27 && batteryUpgradeFee > 0);
+      const batVal = document.getElementById("bdBattery");
+      if (batVal) batVal.textContent = `+${fmtCurrency(batteryUpgradeFee)}`;
+    }
+    const bdBmRow = document.getElementById("bdBatmanRow");
+    if (bdBmRow) {
+      bdBmRow.hidden = !(is27 && batmanActive);
+      const bmLbl = document.getElementById("bdBatmanLabel");
+      const bmVal = document.getElementById("bdBatman");
+      if (bmLbl && bm) bmLbl.textContent = `${bm.shortName}（${pub27 ? "官方选装" : "预设参考"}）`;
+      if (bmVal) bmVal.textContent = `+${fmtCurrency(batmanFee)}`;
+    }
     document.getElementById("sumPlanBadge").textContent = plan.isCash
       ? "全款购车"
       : plan.isFree2Of5
@@ -2989,8 +4538,10 @@
     noThrRow.hidden = noThresholdDiscount <= 0;
     const noThrCfg = getPlanNoThresholdConfig(state.planId);
     noThrRow.querySelector("span").textContent = state.noThresholdManual
-      ? "当前无门槛补贴（手填直减）"
-      : `当前无门槛补贴（${state.planId === "cash" ? "全款1万险+1.2万金+200礼" : state.planId === "loan5_free2" ? "贷5免2·1万险+1万金+200礼" : "1万险+200礼"}）`;
+      ? "官方/小订直减（手填）"
+      : is27
+        ? `小订权益直减（${noThrCfg.shortDesc}）`
+        : `当前无门槛补贴（${state.planId === "cash" ? "全款1万险+1.2万金+200礼" : state.planId === "loan5_free2" ? "贷5免2·1万险+1万金+200礼" : "1万险+200礼"}）`;
     document.getElementById("bdNoThreshold").textContent = `-${fmtCurrency(noThresholdDiscount)}`;
     document.getElementById("bdInvoicePrice").textContent = fmtCurrency(vehicleNet);
 
@@ -3043,7 +4594,11 @@
 
     // 保存最新快照用于一键复制预算单
     state.lastSnapshot = {
+      modelYear: state.modelYear,
+      pricingPublished: is27 ? pub27 : true,
       trimName: trim.fullName,
+      batteryDesc: is27 && activeBat ? `${activeBat.short}（CLTC ${activeBat.id === "bat_103" ? trim.cltc103 : trim.cltc95}km）` : "",
+      interiorLabel,
       planName: plan.name,
       isCash: plan.isCash,
       isFree2Of5: Boolean(plan.isFree2Of5),
@@ -3101,10 +4656,11 @@
       }
     }
     const lines = [
-      `【极氪 001 购车预算单】`,
-      `车型：${s.trimName}`,
+      `【极氪 001 购车预算单 · ${s.modelYear === "2027" ? (s.pricingPublished ? "2027款官方价" : "2027款配置预设/待1.8公布真价") : "2026款现款"}】`,
+      `车型：${s.trimName}${s.batteryDesc ? ` · ${s.batteryDesc}` : ""}`,
+      s.interiorLabel ? `座舱内饰：${s.interiorLabel}` : null,
       `选装：${opts}`,
-      `车价明细：指导价含选装 ${fmtCurrency(s.vehicleGross)}${s.noThresholdDiscount > 0 ? ` - 当前无门槛补贴 ${fmtCurrency(s.noThresholdDiscount)}（${getPlanNoThresholdConfig(state.planId).shortDesc}）= 折后开票价 ${fmtCurrency(s.vehicleNet)}` : ""}`,
+      `车价明细：${s.modelYear === "2027" && !s.pricingPublished ? "预设参考价含选装" : "指导价含选装"} ${fmtCurrency(s.vehicleGross)}${s.noThresholdDiscount > 0 ? ` - 官方/小订直减 ${fmtCurrency(s.noThresholdDiscount)}（${getPlanNoThresholdConfig(state.planId).shortDesc}）= 折后开票价 ${fmtCurrency(s.vehicleNet)}` : ""}`,
       `金融方案：${financeDesc}`,
       `--------------------------------`,
       `・${s.isCash ? "全车款" : "车辆首付"}：${fmtCurrency(s.downPayment)}`,
@@ -3263,6 +4819,47 @@
     // 分享本页
     document.getElementById("sharePageBtn")?.addEventListener("click", () => {
       copyText(window.location.href, "已复制本攻略网页链接，可直接发给车友浏览！");
+    });
+
+    // 新旧款车型年代全局切换（顶部年代栏 + 计算器内切换胶囊 + 旧款提示条按钮）
+    document.querySelectorAll("[data-model-year]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setModelYear(btn.dataset.modelYear);
+      });
+    });
+
+    // 蝙蝠侠专题卡片一键带入 2027款计算器
+    document.querySelectorAll("[data-pick-batman]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!is2027Mode()) setModelYear("2027", true);
+        applyBatmanPackage(btn.dataset.pickBatman);
+        document.getElementById("batmanPickerSection")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        const pkg = getCurrentBatmanPackage();
+        showToast(`已将「${pkg?.shortName || "蝙蝠侠套装"}」带入 2027款选配器！`);
+      });
+    });
+
+    // 2027款 103度麒麟电池包自定义参考价
+    document.getElementById("customBatteryUpgradeInput")?.addEventListener("input", (e) => {
+      const val = Number(e.target.value);
+      if (!Number.isNaN(val) && val >= 0) {
+        state.battery27UpgradePrice = val;
+        const priceEl = document.querySelector('[data-battery-id="bat_103"] .wb-price');
+        if (priceEl) priceEl.textContent = `预估 +${fmtCurrency(val)}`;
+        recalculate();
+      }
+    });
+
+    // 2027款 蝙蝠侠限量套装自定义参考价
+    document.getElementById("customBatmanPriceInput")?.addEventListener("input", (e) => {
+      const val = Number(e.target.value);
+      if (!Number.isNaN(val) && val >= 0 && state.batman27Id !== "none") {
+        state.batman27Prices[state.batman27Id] = val;
+        // 同步卡片顶部价签显示而不丢失输入框焦点
+        const cardPrice = document.querySelector(`[data-batman-id="${state.batman27Id}"] .boc-price`);
+        if (cardPrice) cardPrice.textContent = `预估 +${fmtCurrency(val)}`;
+        recalculate();
+      }
     });
 
     // 外观车漆可展开按钮
@@ -3552,7 +5149,7 @@
     });
 
     // 滚动高亮当前导航项（同时联动 PC 顶栏与移动端底部 6 格导航栏）
-    const sections = ["countdown", "prices", "specs", "calculator", "guides", "accessories"]
+    const sections = ["countdown", "modelYearBar", "prices", "specs", "calculator", "guides", "accessories"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const navAnchors = Array.from(document.querySelectorAll(".nav-links a"));
@@ -3631,19 +5228,18 @@
   function init() {
     initHeroGallery();
     startCountdowns();
-    renderTrimCards();
-    initMobileSpecSelectors();
-    renderSpecTable();
+    render2027IntelligenceHub();
     populateSubsidySelects();
     populateProvinceSelect();
     renderFinancePlans();
-    selectTrim("95awd");
     applyFinancePlan("loan5_free2");
     setPolicyType("none");
+    setModelYear("2027", true);
     renderAccessories();
     setupInfiniteAccessoryScroll();
     bindEvents();
     detectVisitorCity();
+    loadLiveData();
   }
 
   if (document.readyState === "loading") {

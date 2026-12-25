@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>极氪 001 购车全攻略｜2027款倒计时・配置对比・金融落地计算器・小红书提车秘籍</title>
+  <title>极氪 001 购车全攻略｜2027款小订最新动态・蝙蝠侠套装选配・新旧款配置对比・落地计算器</title>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <meta name="description" content="2027款极氪001购车全攻略：预售与正式上市双倒计时、95四驱/103后驱/103四驱/顶配/5周年纪念版深度配置对比、2026-2027购置税减半+城市车险定位+官方金融方案+6988终身延保计算器，以及小红书找销售要福利、极分返现、延保咸鱼攻略与高赞配件推荐。" />
-  <link rel="stylesheet" href="styles.css?v=2026122204" />
+  <meta name="description" content="极氪001新旧款全攻略：2027款已开启小订（2000抵7000）、蝙蝠侠限量套装双方案、95度12C/103度810km、9车漆5内饰选配预设、1月8日10点大定/19点上市直播倒计时，支持一键切换2026款焕新版配置与每日刷新的国补/区补/车险金融落地计算器。" />
+  <link rel="stylesheet" href="styles.css?v=2026122501" />
 </head>
 <body>
   <!-- 顶部吸顶导航 -->
@@ -18,10 +18,11 @@
         <span class="brand-title">001 购车全攻略</span>
       </a>
       <nav class="nav-links" aria-label="主导航">
-        <a href="#countdown">倒计时</a>
-        <a href="#prices">车价预估</a>
-        <a href="#specs">配置详情</a>
-        <a href="#calculator">落地计算器</a>
+        <a href="#countdown">上市节奏</a>
+        <a href="#modelYearBar">27款新动态</a>
+        <a href="#prices">版型车价</a>
+        <a href="#specs">配置对比</a>
+        <a href="#calculator">选配算价</a>
         <a href="#guides">提车攻略</a>
         <a href="#accessories">小红书配件</a>
       </nav>
@@ -42,49 +43,49 @@
       <div class="hero-top-meta">
         <span class="live-pill">
           <span class="live-dot"></span>
-          <span>2027款新款极氪 001 已官宣日程 · 全系 900V 兆瓦智充</span>
+          <span id="heroLivePillText">2027款极氪 001 已开启小订（2000抵7000）· 全系 900V 12C 兆瓦智充</span>
         </span>
-        <span class="date-note">更新基准：2026年12月21日官方节奏</span>
+        <span class="date-note" id="globalRefreshMeta">每日自动核验刷新 · 最近更新：2026-12-25</span>
       </div>
 
-      <!-- 核心双倒计时面板 -->
-      <div class="countdown-grid" role="region" aria-label="购车关键节点倒计时">
-        <!-- 预售倒计时 -->
-        <div class="countdown-card countdown-presale">
+      <!-- 核心双面板：左「已开启小订」状态卡 + 右「1月8日正式上市大定倒计时 & 19点直播预告」 -->
+      <div class="countdown-grid" role="region" aria-label="购车关键节点与正式上市倒计时">
+        <!-- 左卡：已开启小订（停止预售倒计时） -->
+        <div class="countdown-card countdown-presale is-live-open" id="presaleCard">
           <div class="cd-card-header">
             <div>
-              <span class="cd-tag cd-tag-orange">PHASE 01 · 预售开启</span>
-              <h2 class="cd-title">2027款极氪 001 预售时间</h2>
+              <span class="cd-tag cd-tag-green">PHASE 01 · 已开启小订</span>
+              <h2 class="cd-title" id="presaleCardTitle">2027款极氪 001 已开启小订</h2>
             </div>
             <div class="cd-target-date">
-              <strong>2026.12.24 19:00</strong>
-              <span>预售直播 &amp; 展车到店</span>
+              <strong class="cd-live-now">进行中</strong>
+              <span>12.24 开启 · 展车已陆续到店</span>
             </div>
           </div>
-          <div class="cd-timer" id="presaleTimer" aria-live="polite">
-            <div class="cd-unit"><span class="cd-num" data-unit="days">--</span><span class="cd-label">天</span></div>
-            <span class="cd-colon">:</span>
-            <div class="cd-unit"><span class="cd-num" data-unit="hours">--</span><span class="cd-label">时</span></div>
-            <span class="cd-colon">:</span>
-            <div class="cd-unit"><span class="cd-num" data-unit="minutes">--</span><span class="cd-label">分</span></div>
-            <span class="cd-colon">:</span>
-            <div class="cd-unit"><span class="cd-num" data-unit="seconds">--</span><span class="cd-label">秒</span></div>
+          <div class="presale-open-body">
+            <div class="pob-status-row">
+              <span class="pob-live-badge"><i class="live-dot"></i> 小订通道已开启</span>
+              <span class="pob-benefit-pill" id="presaleBenefitPill">2,000元意向金 抵 7,000元尾款</span>
+            </div>
+            <p class="pob-highlights" id="presaleOpenDesc">
+              常规版型精简为 <strong>Max / Ultra / Ultra+</strong> 三档，全系标配 <strong>95度 12C 金砖电池（5.5分钟快充）</strong> 与 <strong>副驾零重力</strong>，同步推出全系可选 <strong>蝙蝠侠限量套装（标准版 / Plus版）</strong>。
+            </p>
           </div>
           <div class="cd-status-bar">
-            <span id="presaleStatusText">官方将于 12月24日 19:00 举行预售直播并开启预售</span>
+            <span id="presaleStatusText">12月24日 19:00 已开启预售直播与小订 · 下方可提前预设 2027款选配并对比 2026款现款</span>
           </div>
         </div>
 
-        <!-- 正式上市倒计时 -->
-        <div class="countdown-card countdown-launch">
+        <!-- 右卡：1月8日正式上市大定倒计时（暂定10:00大定 + 预告19:00官方直播） -->
+        <div class="countdown-card countdown-launch" id="launchCard">
           <div class="cd-card-header">
             <div>
-              <span class="cd-tag cd-tag-silver">PHASE 02 · 正式上市</span>
-              <h2 class="cd-title">2027款极氪 001 正式上市</h2>
+              <span class="cd-tag cd-tag-orange">PHASE 02 · 正式上市 &amp; 大定</span>
+              <h2 class="cd-title">2027款极氪 001 正式上市大定</h2>
             </div>
             <div class="cd-target-date">
-              <strong>2027.01.08</strong>
-              <span>上市即开启交付</span>
+              <strong id="launchDateLabel">2027.01.08 10:00</strong>
+              <span id="launchSubLabel">暂定早 10:00 开启大定 · 上市即交付</span>
             </div>
           </div>
           <div class="cd-timer" id="launchTimer" aria-live="polite">
@@ -96,8 +97,12 @@
             <span class="cd-colon">:</span>
             <div class="cd-unit"><span class="cd-num" data-unit="seconds">--</span><span class="cd-label">秒</span></div>
           </div>
+          <div class="cd-live-forecast" id="launchLiveBanner">
+            <span class="clf-badge">直播预告</span>
+            <span id="launchLiveText">1月8日 晚上 19:00 将举行官方上市发布会直播 · 揭晓全系首发价与蝙蝠侠套装售价</span>
+          </div>
           <div class="cd-status-bar">
-            <span id="launchStatusText">官方已官宣 2027年1月8日正式上市并同步交付（默认按 19:30 发布会计时）</span>
+            <span id="launchStatusText">正式上市日期 2027年1月8日（大定暂定早上 10:00 计时），公布首发价后本页将自动同步更新真价</span>
           </div>
         </div>
       </div>
@@ -105,33 +110,33 @@
       <!-- 视觉主舞台 -->
       <div class="hero-stage">
         <div class="hero-copy">
-          <p class="hero-eyebrow">ZEEKR 001 BUYER'S PLAYBOOK</p>
-          <h1 class="hero-heading">全能猎装轿跑<br />一站式购车决策与落地攻略</h1>
+          <p class="hero-eyebrow">ZEEKR 001 · 2027 NEW &amp; 2026 CLASSIC PLAYBOOK</p>
+          <h1 class="hero-heading">极氪 001 新旧款<br />全能选配与落地决策攻略</h1>
           <p class="hero-desc">
-            集齐 <strong>95四驱 / 103后驱 / 103四驱 / 顶配 Ultra+ / 5周年纪念版</strong> 全系配置解析、
-            <strong>2026-2027 新能源购置税减半精算</strong>、城市车险智能定位、极氪官网金融利率测算，以及小红书高赞提车省钱与配件实测清单。
+            一键切换 <strong>2027款最新改款（Max / Ultra / Ultra+ / 蝙蝠侠双方案）</strong> 与 <strong>2026款在售现款（含5周年纪念版）</strong>，
+            集成最新官方情报、全网价格推测、<strong>9车漆/5内饰/电池包/KW绞牙</strong>个性化选配预设，以及<strong>每日自动刷新</strong>的国补/区补/车险与金融落地精算。
           </p>
           <div class="hero-highlights">
             <div class="hl-item">
-              <span class="hl-val">900V</span>
-              <span class="hl-key">全系兆瓦智充架构</span>
+              <span class="hl-val">2000<small>抵7000</small></span>
+              <span class="hl-key">2027款小订立省¥5000</span>
             </div>
             <div class="hl-item">
               <span class="hl-val">5.5<small>min</small></span>
-              <span class="hl-key">10%-80% 最快补能</span>
+              <span class="hl-key">95度12C兆瓦快充</span>
             </div>
             <div class="hl-item">
               <span class="hl-val">700<small>TOPS</small></span>
-              <span class="hl-key">Thor-U + 192线激光雷达</span>
+              <span class="hl-key">Thor-U + 激光雷达</span>
             </div>
             <div class="hl-item">
-              <span class="hl-val">50%</span>
-              <span class="hl-key">购置税减半（封顶1.5万）</span>
+              <span class="hl-val">双方案</span>
+              <span class="hl-key">全系可选蝙蝠侠套装</span>
             </div>
           </div>
           <div class="hero-cta-row">
-            <a href="#calculator" class="btn-primary btn-lg">立即测算我的落地价</a>
-            <a href="#specs" class="btn-outline-light btn-lg">查看五款配置对比</a>
+            <a href="#modelYearBar" class="btn-primary btn-lg">看 2027款最新情报与选配</a>
+            <a href="#calculator" class="btn-outline-light btn-lg">直达新旧款落地计算器</a>
           </div>
         </div>
         <div class="hero-visual">
@@ -160,45 +165,151 @@
           </div>
         </div>
         <div class="tl-line"></div>
-        <div class="tl-node tl-active">
+        <div class="tl-node tl-done">
           <span class="tl-dot"></span>
           <div class="tl-info">
             <strong>2026.12.24 19:00</strong>
-            <span>2027款预售直播开启 &amp; 展车到店</span>
+            <span>2027款已开启小订（2000抵7000）&amp; 展车到店</span>
           </div>
         </div>
         <div class="tl-line"></div>
-        <div class="tl-node">
+        <div class="tl-node tl-active">
           <span class="tl-dot"></span>
           <div class="tl-info">
-            <strong>2027.01.08</strong>
-            <span>2027款正式上市即交付</span>
+            <strong>2027.01.08 · 10:00 大定 / 19:00 直播</strong>
+            <span>2027款正式上市公布真价 · 上市即交付</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- 全局车型年代切换栏（2027款最新改款 vs 2026款在售现款） -->
+  <section class="model-year-bar-section" id="modelYearBar">
+    <div class="container">
+      <div class="model-year-bar">
+        <div class="myb-tabs" role="tablist" aria-label="切换 2027款新款 或 2026款现款">
+          <button type="button" class="myb-tab active" data-model-year="2027" role="tab" aria-selected="true">
+            <span class="myb-pill is-new">NEW · 小订中</span>
+            <div class="myb-text">
+              <strong>2027款 极氪 001（最新改款）</strong>
+              <small>最新爆料/小订权益 · Max/Ultra/Ultra+ · 蝙蝠侠双方案 · 9车漆5内饰</small>
+            </div>
+          </button>
+          <button type="button" class="myb-tab" data-model-year="2026" role="tab" aria-selected="false">
+            <span class="myb-pill is-classic">在售现款</span>
+            <div class="myb-text">
+              <strong>2026款 焕新极氪 001（含5周年）</strong>
+              <small>完整 5 款现款指导价 · 现行官方直减补贴（最高 ¥22,200）</small>
+            </div>
+          </button>
+        </div>
+        <div class="myb-sync-status" id="liveSyncStatusPill">
+          <span class="myb-sync-dot"></span>
+          <div>
+            <strong id="syncStatusDate">数据已同步：2026-12-25</strong>
+            <small id="syncStatusSub">每日自动刷新首发价 · 国补 · 区补 · 车险</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2027款专属置顶专区：最新消息动态 + 蝙蝠侠限量套装双方案 + 全网价格推测 -->
+  <section class="section news2027-section" id="news2027Section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="section-eyebrow">2027 ZEEKR 001 · LIVE INTELLIGENCE HUB</p>
+          <h2 class="section-title">2027款极氪 001 最新官方情报与全网爆料汇总</h2>
+          <p class="section-subtitle" id="news2027Subtitle">
+            已汇总 12月24日 小订开启及全网实车爆料：小订权益、蝙蝠侠双选装方案、版型/车漆/内饰革新与全网价格走势预测
+          </p>
+        </div>
+        <div class="price-notice-pill" id="news2027StatusPill">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="news2027StatusText"><strong>待 1月8日 公布正式首发价：</strong>当前可提前预设全套 2027款配置，上市公布真价后本页每日刷新自动同步真实售价</span>
+        </div>
+      </div>
+
+      <!-- A. 最新动态快讯流 -->
+      <div class="news-feed-grid" id="news2027Feed">
+        <!-- 由 app.js 从 live-data.json 动态渲染 -->
+      </div>
+
+      <!-- B. 🦇 蝙蝠侠限量套装双方案专题对比 -->
+      <div class="batman-showcase-card" id="batmanShowcase">
+        <div class="bs-header">
+          <div>
+            <span class="bs-eyebrow">DC × ZEEKR · BATMAN EDITION</span>
+            <h3>🦇 蝙蝠侠限量套装（全系 Max / Ultra / Ultra+ 均可加装 · 原厂免备案）</h3>
+            <p>极氪 × 华纳兄弟 DC 深度联名打造国内首款量产“蝙蝠战车”，提供<strong>标准版</strong>与<strong>Plus 进阶版</strong>两个选装档次，具体选装价与限量台数将于 2027.01.08 正式上市揭晓。</p>
+          </div>
+          <span class="bs-tbd-badge" id="batmanPriceStatusBadge">选装价待 1.8 揭晓 · 支持下方预设</span>
+        </div>
+
+        <div class="bs-plans-grid" id="batmanPlansShowcase">
+          <!-- 由 app.js 动态渲染标准版 vs Plus 版对比卡 -->
+        </div>
+
+        <div class="bs-common-bar">
+          <div class="bsc-left">
+            <strong>两方案共通 · 全车 70+ 处哥谭暗夜座舱彩蛋：</strong>
+            <span>大面积 Dinamica 麂皮绒 + 暗夜黄缝线/安全带/方向盘12点回正标 · 头枕/门槛蝙蝠徽标与哥谭夜景剪影 · 四屏联动专属开机动画/哥谭主题壁纸/解闭锁音效 · 戴面罩与披风的专属 EVA 助手 · 限定交车礼盒（纪念车标/主题卡片钥匙/EVA摆件）。</span>
+          </div>
+          <div class="bsc-actions">
+            <button type="button" class="btn-batman-pick" data-pick-batman="batman_std">带「标准版」去选配试算 ↓</button>
+            <button type="button" class="btn-batman-pick is-plus" data-pick-batman="batman_plus">带「Plus版」去选配试算 ↓</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- C. 全网价格推测与配置预设对照面板 -->
+      <div class="price-pred-card">
+        <div class="ppc-header">
+          <div>
+            <h3>全网价格预测汇总 &amp; 上市自动更新机制</h3>
+            <p>综合 2026款价格锚点、95度金砖标配成本结构及懂车帝/小红书主流车评预测；下方预设价可直接带入计算器微调，<strong>1月8日官宣后自动切换官方首发价</strong>。</p>
+          </div>
+          <span class="ppc-tag" id="ppcModeTag">当前模式：配置预设 + 推测参考价</span>
+        </div>
+        <div class="price-pred-grid" id="pricePredGrid">
+          <!-- 由 app.js 动态渲染 -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2026旧款模式下显示的轻提示条（一键切回看 2027款新消息） -->
+  <div class="classic-banner-wrap" id="classicSwitchBanner" hidden>
+    <div class="container">
+      <div class="classic-banner">
+        <span>当前正在查看 <strong>2026款焕新极氪 001（在售现款 · 5款版型）</strong> 完整配置与官方补贴算价。</span>
+        <button type="button" class="btn-tiny is-accent" data-model-year="2027">切回 2027款最新改款 &amp; 蝙蝠侠套装 →</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 车价与预估价板块 -->
   <section class="section" id="prices">
     <div class="container">
       <div class="section-header">
         <div>
-          <p class="section-eyebrow">PRICING &amp; ESTIMATES</p>
-          <h2 class="section-title">全系车价参考：往年指导价 &amp; 2027款预估价</h2>
+          <p class="section-eyebrow" id="pricesEyebrow">2027 TRIMS &amp; PRESET PRICING</p>
+          <h2 class="section-title" id="pricesSectionTitle">2027款三大主力版型：Max / Ultra / Ultra+</h2>
         </div>
         <div class="price-notice-pill">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          <span>2027款正式指导价尚未官宣，以下以 <strong>2026款官方指导价</strong> 为往年基准给出预估价（计算器内支持手动改为实价）</span>
+          <span id="priceNoticeText">2027款正式指导价将于 <strong>2027.01.08</strong> 公布，以下展示配置预设与全网预测参考价（上市后自动同步官方首发价，计算器支持随时改价）</span>
         </div>
       </div>
 
       <div class="trim-cards-grid" id="trimCardsGrid">
-        <!-- 由 app.js 动态渲染 5 款核心车型卡片 -->
+        <!-- 由 app.js 动态渲染 2027款 3大版型 或 2026款 5款车型卡片 -->
       </div>
 
-      <div class="info-strip-note">
-        <strong>补充动态：</strong>根据工信部最新申报信息，2027款极氪 001 后驱版另传将新增磷酸铁锂金砖电池入门规格（370kW 单电机），正式上市时入门门槛或有望下探至 <strong>25万级</strong>；5周年纪念版已于 2026年4月10日 以 <strong>36.50万元</strong> 限量发售，作为全系性能图腾一并纳入对比与测算。
+      <div class="info-strip-note" id="pricesInfoStrip">
+        <strong>2027款选型速览：</strong>常规版型已从 5 款精简收拢为 <strong>Max（后驱）/ Ultra（四驱空悬）/ Ultra+（四驱满配）</strong> 三档，全系标配 95kWh 12C 神盾金砖电池（最快 5.5 分钟快充），并均支持按需选装 <strong>103kWh 麒麟电池（最高 810km）</strong> 与 <strong>蝙蝠侠限量套装（标准版 / Plus 版）</strong>。
       </div>
     </div>
   </section>
@@ -209,15 +320,15 @@
       <div class="section-header">
         <div>
           <p class="section-eyebrow">SPECIFICATION MATRIX</p>
-          <h2 class="section-title">五款车型配置详情对比</h2>
-          <p class="section-subtitle">覆盖 95四驱 Max、103后驱 Max、103四驱 Ultra、常规顶配 Ultra+ 及 5周年纪念版核心参数</p>
+          <h2 class="section-title" id="specsSectionTitle">2027款三大版型配置详情对比</h2>
+          <p class="section-subtitle" id="specsSectionSub">覆盖 2027款 Max 后驱、Ultra 四驱、Ultra+ 四驱旗舰核心参数与选装边界（可点击上方切换看 2026款现款 5 车对比）</p>
         </div>
         <div class="spec-controls">
           <div class="filter-pills" id="specCategoryPills" role="tablist" aria-label="配置分类筛选">
             <button type="button" class="pill active" data-cat="all">全部参数</button>
             <button type="button" class="pill" data-cat="power">三电与性能</button>
             <button type="button" class="pill" data-cat="chassis">底盘与智驾</button>
-            <button type="button" class="pill" data-cat="luxury">豪华与外观</button>
+            <button type="button" class="pill" data-cat="luxury">豪华与选装</button>
           </div>
           <label class="toggle-chip">
             <input type="checkbox" id="diffOnlyToggle" />
@@ -226,38 +337,13 @@
         </div>
       </div>
 
-      <!-- PC端：完整六列横排对比矩阵表 -->
+      <!-- PC端：动态列数横排对比矩阵表 -->
       <div class="table-card desktop-only">
         <div class="table-scroll">
           <table class="spec-table" id="specTable">
             <thead>
-              <tr>
-                <th class="sticky-col">配置维度</th>
-                <th>
-                  <span class="th-badge">超快充四驱</span>
-                  <strong>95四驱 Max</strong>
-                  <small>预估 26.98万</small>
-                </th>
-                <th>
-                  <span class="th-badge">最长续航</span>
-                  <strong>103后驱 Max</strong>
-                  <small>预估 26.98万</small>
-                </th>
-                <th>
-                  <span class="th-badge th-badge-accent">均衡首选</span>
-                  <strong>103四驱 Ultra</strong>
-                  <small>预估 29.98万</small>
-                </th>
-                <th>
-                  <span class="th-badge">常规顶配</span>
-                  <strong>103四驱 Ultra+</strong>
-                  <small>预估 32.98万</small>
-                </th>
-                <th class="th-special">
-                  <span class="th-badge th-badge-gold">FR性能图腾</span>
-                  <strong>5周年纪念版</strong>
-                  <small>官方 36.50万</small>
-                </th>
+              <tr id="specTableHeadRow">
+                <!-- 由 app.js 按 2027款(3车) / 2026款(5车) 动态渲染表头 -->
               </tr>
             </thead>
             <tbody id="specTableBody">
@@ -295,23 +381,9 @@
         </div>
       </div>
 
-      <!-- 一句话选车决策卡片 -->
-      <div class="decision-grid">
-        <div class="decision-card">
-          <span class="decision-num">01</span>
-          <h3>95四驱 vs 103后驱（同价怎么选？）</h3>
-          <p><strong>95四驱 Max</strong> 赢在 925马力暴躁四驱 + 12C 7分钟极速补能，适合城市代步/家里或周边超充方便、看重操控的人；<strong>103后驱 Max</strong> 赢在 810km 全系最长续航与低电耗，适合高频跑高速长途的务实买家。</p>
-        </div>
-        <div class="decision-card">
-          <span class="decision-num">02</span>
-          <h3>Max vs Ultra（多花 3 万值不值？）</h3>
-          <p><strong>103四驱 Ultra</strong> 一步到位补齐「103度麒麟大电池 + 925马力四驱 + 闭式双腔空气悬架 + 魔毯悬架 + 21寸大轮毂」，是极氪 001 最经典、二手保值率也最均衡的“甜点版本”。</p>
-        </div>
-        <div class="decision-card">
-          <span class="decision-num">03</span>
-          <h3>Ultra+ vs 5周年纪念版（顶配怎么挑？）</h3>
-          <p>想要<strong>家用科技拉满</strong>（自动门+浩瀚星空顶+后排2K娱乐屏）选 <strong>Ultra+</strong>；追求<strong>极致操控与收藏辨识度</strong>（原厂 001 FR 同款 KW 绞牙避震 + 碳纤维套件 + Brembo 六活塞 + 冰川银撞顶）直接上 <strong>5周年纪念版</strong>。</p>
-        </div>
+      <!-- 一句话选车决策卡片（随新旧款动态渲染） -->
+      <div class="decision-grid" id="decisionGrid">
+        <!-- 由 app.js 动态渲染 -->
       </div>
     </div>
   </section>
@@ -321,11 +393,15 @@
     <div class="container">
       <div class="section-header">
         <div>
-          <p class="section-eyebrow">FINANCIAL &amp; LANDING CALCULATOR</p>
-          <h2 class="section-title">极氪 001 选配与金融落地预算计算器</h2>
+          <p class="section-eyebrow">FINANCIAL &amp; CONFIGURATOR CALCULATOR</p>
+          <h2 class="section-title">极氪 001 新旧款选配与金融落地预算计算器</h2>
           <p class="section-subtitle">
-            按 2026-2027 新能源购置税减半政策（封顶减免 1.5 万）、极氪官网金融费率与当地车险自动精算
+            支持一键切换 <strong>2027款新款配置预设</strong> 与 <strong>2026款现款实价测算</strong> · 每日自动刷新国补/区补/车险与上市首发价
           </p>
+        </div>
+        <div class="calc-year-switcher" id="calcYearSwitcher" role="tablist" aria-label="计算器内切换车型年代">
+          <button type="button" class="cys-btn active" data-model-year="2027">🆕 2027款最新选配</button>
+          <button type="button" class="cys-btn" data-model-year="2026">📦 2026款现款配置</button>
         </div>
       </div>
 
@@ -337,48 +413,73 @@
             <div class="calc-block-head">
               <span class="step-badge">01</span>
               <div>
-                <h3>选择车型版本与裸车价</h3>
-                <p>默认采用预估价，预售/上市出真价或有官方尾款立减时可直接修改</p>
+                <h3 id="step1Title">选择 2027款车型版型、电池包与参考价</h3>
+                <p id="step1Desc">2027款当前按预测预设价试算（可手动改价），1月8日官宣首发价后每日同步自动切换为真实官方售价</p>
               </div>
             </div>
             <div class="trim-selector-row" id="calcTrimSelector">
               <!-- 由 app.js 动态生成 -->
             </div>
+
+            <!-- 2027款专属：电池包选择（标配95度12C金砖 vs 选装103度麒麟6C） -->
+            <div class="battery-picker-section" id="batteryPickerSection">
+              <div class="wbs-title">
+                电池包选择（2027款全系标配 95度 12C 金砖，可选装 103度麒麟长续航）
+              </div>
+              <div class="battery-bundle-grid" id="batteryBundleGrid">
+                <!-- 由 app.js 动态渲染 -->
+              </div>
+              <div class="tbd-inline-edit" id="batteryPriceEditRow" hidden>
+                <label for="customBatteryUpgradeInput">103度麒麟电池包选装参考价（待 1.8 官宣，可手动试算）：</label>
+                <div class="input-with-unit input-compact">
+                  <span class="unit-prefix">+¥</span>
+                  <input type="number" id="customBatteryUpgradeInput" value="20000" min="0" max="60000" step="1000" />
+                </div>
+              </div>
+            </div>
+
             <div class="dual-input-row">
               <div class="field-group">
-                <label for="customBasePrice">裸车指导价 / 基础价（元）</label>
+                <label for="customBasePrice">
+                  <span id="basePriceLabel">2027款基础参考价（待 1.8 公布，可手改）</span>
+                  <span class="price-tbd-pill" id="priceTbdPill">预设试算价 · 上市自动刷新</span>
+                </label>
                 <div class="input-with-unit">
                   <span class="unit-prefix">¥</span>
                   <input type="number" id="customBasePrice" min="150000" max="600000" step="100" />
                 </div>
-                <span class="field-hint" id="basePriceRefHint">往年官方指导价参考：¥269,800</span>
+                <span class="field-hint" id="basePriceRefHint">预测参考区间：25.98 – 26.98万</span>
               </div>
               <div class="field-group">
-                <label for="noThresholdInput">当前无门槛补贴（官方直减）<span class="policy-live-tag" id="noThresholdBadge">贷5年免2年 -¥20,200</span></label>
+                <label for="noThresholdInput"><span id="noThresholdTitle">小订权益 / 官方直减补贴</span><span class="policy-live-tag" id="noThresholdBadge">2000抵7000 净省 ¥5,000</span></label>
                 <div class="input-with-unit">
                   <span class="unit-prefix">-¥</span>
-                  <input type="number" id="noThresholdInput" value="20200" min="0" max="100000" step="100" />
+                  <input type="number" id="noThresholdInput" value="5000" min="0" max="100000" step="100" />
                 </div>
                 <div class="mini-quick-btns">
                   <label class="inline-switch-chip">
                     <input type="checkbox" id="noThresholdToggle" checked />
-                    <span id="noThresholdToggleText">计入官方立减 ¥20,200</span>
+                    <span id="noThresholdToggleText">计入官方立减 ¥5,000</span>
                   </label>
                   <button type="button" class="mini-btn" id="resetNoThresholdBtn">恢复当前方案补贴</button>
                 </div>
-                <span class="field-hint" id="noThresholdBreakdown">构成：10,000 保险补贴 + 10,000 金融补贴（选5年贷2年免息专享）+ 200 见面礼金；若选全款则为 10,000 保险补贴 + 12,000 金融补贴 + 200 见面礼金（共 ¥22,200），切换下方金融方案自动联动。后续正式上市按正式政策为准。</span>
+                <span class="field-hint" id="noThresholdBreakdown">2027款小订限时权益：支付 ¥2,000 意向金抵扣 ¥7,000 尾款（实际净省 ¥5,000）；若 1月8日 正式上市追加保险/金融补贴，每日自动刷新将同步更新。</span>
               </div>
             </div>
           </div>
 
-          <!-- Step 1.5 -> 补贴政策专区：区补 + 三选一（新购 / 置换 / 报废） -->
+          <!-- Step 2 -> 补贴政策专区：区补 + 三选一（新购 / 置换 / 报废） -->
           <div class="calc-block">
             <div class="calc-block-head">
               <span class="step-badge">02</span>
               <div>
                 <h3>地方区补 &amp; 国家/地方补贴政策（新购 / 置换 / 报废 三选一）</h3>
-                <p>区补可下拉选择或手填；新购、置换、报废三大政策严格互斥，仅展示并计入当前选中项</p>
+                <p>区补可下拉选择；新购、置换、报废三大政策严格互斥，每日定时自动核验时效与 2027 最新细则</p>
               </div>
+            </div>
+            <div class="policy-live-strip" id="policyLiveStrip">
+              <span class="pls-badge">每日核验</span>
+              <span id="policyLiveText">政策核验基准：2026-12-25 · 2026–2027 购置税继续减半（5%，封顶减 1.5 万）；2027 以旧换新国补细则公布后将自动刷新。</span>
             </div>
 
             <!-- 额外区补政策（核实后的2026真实在途区补，按开票价自动分档计算 + 官方政策来源链接） -->
@@ -554,30 +655,55 @@
             <div class="calc-block-head">
               <span class="step-badge">03</span>
               <div>
-                <h3>勾选个性化选装配置</h3>
-                <p>已按所选版本自动隐藏原厂标配项（内饰配色全系免费 ¥0 不加价），下方仅列仍需付费选装的项目</p>
+                <h3 id="step3Title">2027款个性化选配（蝙蝠侠套装 / 9车漆 / 5内饰 / 轮毂与硬件）</h3>
+                <p id="step3Desc">已按所选版型与蝙蝠侠方案自动联动：不重复收车漆/轮毂/标配项费用；上市公布实价后自动同步</p>
               </div>
             </div>
-            <!-- 当前版本自带高阶标配摘要条（Ultra+ / 5周年等高配自动显示） -->
+            <!-- 当前版本自带高阶标配摘要条 -->
             <div class="trim-included-bar" id="trimIncludedBar" hidden>
               <span class="tib-title" id="trimIncludedTitle">当前版本原厂已标配（已从下方付费选配中移除，无需重复花钱）：</span>
               <div class="tib-tags" id="trimIncludedTags"></div>
             </div>
-            <!-- 轮毂 + 卡钳打包单选区（仅未标配22寸+六活塞的车型显示） -->
+
+            <!-- 2027款专属：🦇 蝙蝠侠限量套装选装区（不选 / 标准版 / Plus进阶版） -->
+            <div class="batman-picker-section" id="batmanPickerSection">
+              <div class="wbs-title batman-title">
+                <span>🦇 蝙蝠侠限量套装选装（2027款全系可选 · 两种官方方案 · 原厂免备案）</span>
+                <span class="wbs-sub-tag" id="batmanPickerPriceNote">选装价待 1.8 公布，当前可设参考价试算</span>
+              </div>
+              <div class="batman-option-grid" id="batmanOptionGrid">
+                <!-- 由 app.js 动态渲染 3 选 1 -->
+              </div>
+              <div class="batman-active-detail" id="batmanActiveDetail" hidden>
+                <div class="bad-top">
+                  <strong id="batmanActiveTitle">已选：蝙蝠侠限量套装</strong>
+                  <div class="tbd-inline-edit is-dark">
+                    <label for="customBatmanPriceInput">套装参考价（可手改）：</label>
+                    <div class="input-with-unit input-compact">
+                      <span class="unit-prefix">+¥</span>
+                      <input type="number" id="customBatmanPriceInput" value="18000" min="0" max="100000" step="1000" />
+                    </div>
+                  </div>
+                </div>
+                <ul class="bad-list" id="batmanActiveList"></ul>
+              </div>
+            </div>
+
+            <!-- 轮毂 + 卡钳打包单选区（仅未标配22寸+六活塞且未选蝙蝠侠套装时显示） -->
             <div class="wheel-bundle-section" id="wheelBundleSection">
               <div class="wbs-title">轮毂 + Brembo 制动卡钳套装（官方打包三选一）</div>
               <div class="wheel-bundle-grid" id="wheelBundleGrid">
                 <!-- 由 app.js 动态渲染 -->
               </div>
             </div>
-            <!-- 外观车漆可展开选配按钮（部分免费 / 部分付费，点击展开选择具体车漆并写明价格） -->
+            <!-- 外观车漆可展开选配按钮（2027款9色 / 2026款7色） -->
             <div class="paint-picker-section" id="paintPickerSection">
               <button type="button" class="paint-toggle-btn" id="paintToggleBtn" aria-expanded="false">
                 <div class="ptb-left">
                   <span class="paint-swatch-dot" id="paintCurrentSwatch"></span>
                   <div>
                     <span class="ptb-title">外观车漆选择 <span class="ptb-badge" id="paintCurrentName">极昼白</span></span>
-                    <span class="ptb-desc" id="paintCurrentDesc">部分车漆免费 · 点击展开选择 7 款官方车漆并查看价格</span>
+                    <span class="ptb-desc" id="paintCurrentDesc">部分车漆免费 · 点击展开选择官方车漆并查看价格</span>
                   </div>
                 </div>
                 <div class="ptb-right">
@@ -589,10 +715,23 @@
                 <div class="paint-options-grid" id="paintOptionsGrid">
                   <!-- 由 app.js 动态渲染 -->
                 </div>
-                <p class="paint-note">说明：极昼白、极夜黑为官方免费标配（¥0）；晨雾米/星穹灰/猎装绿/暗夜紫/星际紫常规选装价 ¥6,000（如遇官方限时大定免选装费权益，请直接选免费色按 ¥0 试算）。</p>
+                <p class="paint-note" id="paintNoteText">说明：极昼白、极夜黑为官方免费标配（¥0）；其余个性高定车漆常规选装价 ¥6,000（2027款新增主打色「哑光岩灰」；选装蝙蝠侠套装时专属极夜黑/哑光岩灰已含于套装内不再重复收费）。</p>
               </div>
             </div>
-            <!-- 其他独立选装项（自动过滤当前车型已标配项） -->
+
+            <!-- 2027款专属：座舱内饰配色选择（5款免费内饰 / 蝙蝠侠套装自动切哥谭暗夜座舱） -->
+            <div class="interior-picker-section" id="interiorPickerSection">
+              <div class="wbs-title">座舱内饰风格搭配（2027款 5 款官方内饰 · 全系免费 ¥0）</div>
+              <div class="interior-options-grid" id="interiorOptionsGrid">
+                <!-- 由 app.js 动态渲染 -->
+              </div>
+              <div class="interior-batman-lock" id="interiorBatmanLock" hidden>
+                <strong>🦇 已随蝙蝠侠限量套装自动升级为「哥谭暗夜黄 Dinamica 麂皮绒专属座舱」</strong>
+                <span>包含大面积麂皮绒、暗夜黄缝线/安全带/方向盘回正标、70+处蝙蝠侠IP彩蛋及四屏哥谭数字联动主题（已含在套装内 ¥0）。</span>
+              </div>
+            </div>
+
+            <!-- 其他独立选装项（自动过滤当前车型已标配项及蝙蝠侠已含项） -->
             <div class="options-grid" id="optionsGrid">
               <!-- 由 app.js 动态渲染 -->
             </div>
@@ -761,10 +900,16 @@
           <div class="summary-dashboard" id="summaryDashboard">
             <div class="dash-header">
               <div>
-                <span class="dash-eyebrow">LIVE BUDGET SUMMARY</span>
-                <h3 id="sumTrimName">95度四驱 Max 版</h3>
+                <span class="dash-eyebrow" id="sumEyebrow">2027 CONFIGURATOR · PRESET ESTIMATE</span>
+                <h3 id="sumTrimName">2027款 极氪 001 Max 版</h3>
               </div>
               <span class="dash-plan-badge" id="sumPlanBadge">贷5年前2年免息</span>
+            </div>
+
+            <!-- 2027款配置预设速览条（仅2027款显示：电池/车漆/内饰/蝙蝠侠套装 + 待上市官宣提示） -->
+            <div class="dash-preset-strip" id="dashPresetStrip">
+              <div class="dps-tags" id="dashPresetTags"></div>
+              <div class="dps-tbd-note" id="dashPriceTbdNote">⏳ 2027款正式首发价待 1月8日 公布，届时本页自动刷新为真价</div>
             </div>
 
             <!-- 核心高亮：提车落地价 -->
@@ -800,8 +945,16 @@
             <!-- 逐项明细清单 -->
             <div class="dash-breakdown">
               <div class="bd-row">
-                <span>车辆指导价（含车体选装）</span>
+                <span id="bdVehiclePriceLabel">车辆指导价（含车体选装）</span>
                 <strong id="bdVehiclePrice">¥269,800</strong>
+              </div>
+              <div class="bd-row bd-sub-detail" id="bdBatteryRow" hidden>
+                <span id="bdBatteryLabel">103kWh 麒麟电池包选装</span>
+                <strong id="bdBattery">+¥20,000</strong>
+              </div>
+              <div class="bd-row bd-sub-detail" id="bdBatmanRow" hidden>
+                <span id="bdBatmanLabel">蝙蝠侠限量套装选装</span>
+                <strong id="bdBatman">+¥18,000</strong>
               </div>
               <div class="bd-row bd-sub" id="bdNoThresholdRow">
                 <span>当前无门槛补贴（直减开票价）</span>
@@ -828,7 +981,7 @@
                 <strong id="bdWarranty">未计入 (¥0)</strong>
               </div>
               <div class="bd-row" id="bdChargerRow" hidden>
-                <span>7kW 智能家充桩（不计购置税）</span>
+                <span>官方家充桩套餐（不计购置税）</span>
                 <strong id="bdCharger">¥2,999</strong>
               </div>
               <div class="bd-row bd-sub" id="bdDistrictRow" hidden>
@@ -1173,8 +1326,8 @@
           <span class="brand-sep">/</span>
           <span class="brand-title">001 购车全攻略</span>
         </div>
-        <p class="footer-note">
-          本页面数据综合整理自极氪官方公告（2026年12月21日官宣 2027款 12.24 预售 / 1.8 上市）、2026款焕新极氪 001 配置价目表、财政部/税务总局《2026-2027 新能源汽车购置税减半征收公告》及小红书车友圈公开实操经验。最终指导价、金融贴息与限时权益请以极氪官网与官方 App 锁单页面为准。
+        <p class="footer-note" id="footerNoteText">
+          本页面数据综合整理自极氪官方公告（2026年12月24日 2027款极氪 001 小订开启与蝙蝠侠限量套装发布、2027年1月8日正式上市）、2026款焕新极氪 001 配置价目表、财政部/税务总局《2026-2027 新能源汽车购置税减半征收公告》及小红书车友圈公开实操经验，并通过 <code>data/live-data.json</code> 每日定时自动刷新首发价、国补、区补与保险政策。最终指导价、金融贴息与限时权益请以极氪官网与官方 App 锁单页面为准。
         </p>
       </div>
       <div class="footer-right">
@@ -1197,11 +1350,11 @@
     <nav class="mobile-tabbar" aria-label="移动端快捷导航">
       <a href="#countdown" class="mtab-item active" data-mtab="countdown">
         <span class="mtab-icon">⏱</span>
-        <span>倒计时</span>
+        <span>上市</span>
       </a>
-      <a href="#prices" class="mtab-item" data-mtab="prices">
-        <span class="mtab-icon">🏷</span>
-        <span>车价</span>
+      <a href="#modelYearBar" class="mtab-item" data-mtab="modelYearBar">
+        <span class="mtab-icon">🦇</span>
+        <span>27款</span>
       </a>
       <a href="#specs" class="mtab-item" data-mtab="specs">
         <span class="mtab-icon">⚙</span>
@@ -1225,6 +1378,6 @@
   <!-- 全局 Toast 提示 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=2026122204"></script>
+  <script src="app.js?v=2026122501"></script>
 </body>
 </html>
