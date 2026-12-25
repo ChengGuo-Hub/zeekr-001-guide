@@ -4516,26 +4516,20 @@ input[type="range"] {
 
 .news-feed-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin-bottom: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 6px;
 }
 
 .news-card {
   background: #ffffff;
   border: 1px solid var(--border-light);
-  border-radius: 16px;
-  padding: 18px;
+  border-radius: 14px;
+  padding: 16px 18px;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 10px;
-}
-
-.news-card:first-child {
-  grid-column: span 2;
-  border-color: rgba(232, 78, 27, 0.3);
-  background: linear-gradient(135deg, #fff8f5 0%, #ffffff 65%);
+  gap: 8px;
 }
 
 .nc-top {
@@ -5241,9 +5235,6 @@ input[type="range"] {
   .trim-cards-grid.is-grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .news-card:first-child {
-    grid-column: span 2;
-  }
   .interior-options-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -5258,9 +5249,6 @@ input[type="range"] {
   .batman-option-grid,
   .trim-cards-grid.is-grid-3 {
     grid-template-columns: 1fr;
-  }
-  .news-card:first-child {
-    grid-column: span 1;
   }
   .interior-options-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -6509,5 +6497,368 @@ html[data-theme="batman"] .stn-top-btn:hover {
     background: linear-gradient(135deg, #ffd400, #e5ad00);
     border-color: #ffd400;
     color: #06070a;
+  }
+}
+
+/* =====================================================================
+   清爽排版重设计：3-Tab 情报面板、紧凑小订勾选条、单行对齐控件 & 呼吸感优化
+   ===================================================================== */
+
+/* 1. 板块标题紧凑横排，减少无效留白与阅读负担 */
+.section {
+  padding: 52px 0;
+}
+
+.section-header.compact-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.section-header.compact-header .section-eyebrow {
+  margin-bottom: 4px;
+}
+
+.section-header.compact-header .section-title {
+  margin-bottom: 0;
+}
+
+/* 2. Hero 左卡（已开启小订）三枚精炼要点标签 */
+.pob-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pob-chips span {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* 3. 2027款 3-Tab 情报切换条（核心变动 / 蝙蝠侠双方案 / 价格预测） */
+.intel-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.06);
+  border: 1px solid var(--border-light);
+}
+
+.intel-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.intel-tab:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.intel-tab.active {
+  background: #ffffff;
+  color: var(--accent);
+  border-color: var(--accent-border);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+}
+
+.intel-pane .batman-showcase-card {
+  margin-bottom: 0;
+}
+
+.news-card p {
+  font-size: 12.8px;
+  line-height: 1.55;
+}
+
+/* 4. Step 01：3版型等宽单行不换行 + 电池包双行清爽卡片 */
+.trim-selector-row.is-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.trim-selector-row.is-grid-3 .trim-radio-btn {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.trim-selector-row.is-grid-3 .trim-radio-btn strong {
+  font-size: 13.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trim-selector-row.is-grid-3 .trim-radio-btn span {
+  margin-top: 0;
+  font-size: 13px;
+}
+
+.battery-picker-section {
+  margin: 12px 0 14px;
+  padding: 12px 14px;
+}
+
+.battery-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 12px 14px;
+}
+
+.bat-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+
+.bat-card-top strong {
+  font-size: 13.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.bat-card-top .wb-price {
+  margin-top: 0;
+  font-size: 12.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.battery-card .wb-desc {
+  margin-top: 0;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* 5. Step 01：紧凑单行小订勾选条（已付小订 2000 抵 7000，勾选直减 ¥5,000） */
+.presale-check-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 11px;
+  border: 1.5px solid rgba(15, 159, 110, 0.34);
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.09), rgba(16, 185, 129, 0.03));
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.18s ease;
+}
+
+.presale-check-bar:hover {
+  border-color: rgba(15, 159, 110, 0.58);
+}
+
+.presale-check-bar:not(.is-checked) {
+  border-color: var(--border-light);
+  background: #f8fafc;
+  opacity: 0.85;
+}
+
+.pcb-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.pcb-left input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #10b981;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.pcb-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.pcb-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.pcb-amount {
+  font-size: 14px;
+  font-weight: 800;
+  color: #059669;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.presale-check-bar:not(.is-checked) .pcb-amount {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+/* 6. Step 01 双输入框标签行：严禁 2-3 行错位折行，左右完全水平对齐 */
+.field-group label.field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 24px;
+  white-space: nowrap;
+  flex-wrap: nowrap;
+}
+
+.field-group label.field-label-row > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.field-label-row .price-tbd-pill,
+.field-label-row .policy-live-tag,
+.field-label-row .irr-inline-tag {
+  margin-left: 0;
+  padding: 2px 8px;
+  font-size: 11px;
+  line-height: 1.35;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* 7. 暗夜 DC 蝙蝠侠主题适配（高对比、金黑克制统一） */
+html[data-theme="batman"] .intel-tabs {
+  background: rgba(12, 15, 22, 0.88);
+  border-color: rgba(245, 196, 0, 0.24);
+}
+
+html[data-theme="batman"] .intel-tab {
+  color: #94a3b8;
+}
+
+html[data-theme="batman"] .intel-tab:hover {
+  color: #ffd400;
+  background: rgba(245, 196, 0, 0.08);
+}
+
+html[data-theme="batman"] .intel-tab.active {
+  background: linear-gradient(135deg, #ffd400, #e5ad00);
+  color: #06070a;
+  border-color: #ffd400;
+  box-shadow: 0 4px 14px rgba(245, 196, 0, 0.25);
+}
+
+html[data-theme="batman"] .presale-check-bar {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.16), rgba(16, 20, 30, 0.90));
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+html[data-theme="batman"] .presale-check-bar:hover {
+  border-color: rgba(52, 211, 153, 0.72);
+}
+
+html[data-theme="batman"] .presale-check-bar:not(.is-checked) {
+  background: rgba(16, 20, 30, 0.72);
+  border-color: rgba(245, 196, 0, 0.16);
+}
+
+html[data-theme="batman"] .pcb-title {
+  color: #f8fafc;
+}
+
+html[data-theme="batman"] .pcb-sub {
+  color: #94a3b8;
+}
+
+html[data-theme="batman"] .pcb-amount {
+  color: #34d399;
+}
+
+html[data-theme="batman"] .presale-check-bar:not(.is-checked) .pcb-amount {
+  color: #64748b;
+}
+
+html[data-theme="batman"] .price-tbd-pill {
+  background: rgba(245, 196, 0, 0.14);
+  color: #fde047;
+  border-color: rgba(245, 196, 0, 0.36);
+}
+
+html[data-theme="batman"] .policy-live-tag {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.34);
+}
+
+/* 8. 移动端紧凑适配 */
+@media (max-width: 768px) {
+  .section {
+    padding: 36px 0;
+  }
+
+  .intel-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .intel-tab {
+    padding: 7px 6px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .trim-selector-row.is-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .trim-selector-row.is-grid-3 .trim-radio-btn {
+    padding: 9px 7px;
+  }
+
+  .trim-selector-row.is-grid-3 .trim-radio-btn strong {
+    font-size: 12px;
+  }
+
+  .trim-selector-row.is-grid-3 .trim-radio-btn span {
+    font-size: 11.5px;
+  }
+
+  .presale-check-bar {
+    padding: 9px 11px;
+  }
+
+  .pcb-sub {
+    display: none;
+  }
+
+  .field-group label.field-label-row {
+    font-size: 12.5px;
   }
 }

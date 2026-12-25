@@ -1538,250 +1538,247 @@
   const DEFAULT_LIVE_DATA = {
     meta: {
       lastUpdated: "2026-12-25",
-      lastUpdatedTime: "2026-12-25 17:30 CST",
-      refreshCadence: "每日自动联网核验（09:30）",
+      lastUpdatedTime: "2026-12-25 19:20 CST",
+      refreshCadence: "每日自动同步",
       priceStatus: "presale_tbd",
-      priceStatusLabel: "小订进行中 · 正式价待 2027.01.08 揭晓"
+      priceStatusLabel: "小订中 · 1.8 公布真价"
     },
     schedule: {
       presaleStarted: true,
       presaleStartDate: "2026-12-24 19:00",
-      presaleTitle: "2027款极氪 001 已开启小订",
-      presaleBenefitHighlight: "2,000元意向金 抵 7,000元尾款",
-      presaleSubText: "12月24日 19:00 已开启预售直播与小订 · 下方可提前预设 2027款选配并对比 2026款现款",
+      presaleTitle: "2027款 已开启小订",
+      presaleBenefitHighlight: "2,000 抵 7,000（立省 ¥5,000）",
+      presaleSubText: "12.24 已开启小订 · 展车陆续到店",
       launchOrderTargetISO: "2027-01-08T10:00:00+08:00",
       launchDateLabel: "2027.01.08 10:00",
-      launchSubLabel: "暂定早 10:00 开启大定 · 上市即交付",
-      launchLiveTimeText: "1月8日 晚上 19:00 将举行官方上市发布会直播 · 揭晓全系首发价与蝙蝠侠套装售价"
+      launchSubLabel: "暂定早 10:00 大定 · 上市即交付",
+      launchLiveTimeText: "1月8日 19:00 官方上市发布会直播（公布首发价与权益）"
     },
     model2027: {
       pricingPublished: false,
-      officialLaunchAnnouncement: "截至 2026年12月25日，2027款极氪 001 已开启小订但尚未公布最终售价；下方配置均可提前预设试算，1月8日官方公布首发价后本页每日刷新自动同步真实指导价。",
+      officialLaunchAnnouncement: "当前为预设参考价，1月8日公布真价后自动同步。",
       presaleBenefit: {
         enabledByDefault: true,
         deposit: 2000,
         credit: 7000,
         netSave: 5000,
-        badge: "小订权益 2000抵7000（净省 ¥5,000）",
-        desc: "2026年12月24日–2027年1月8日上市前支付 ¥2,000 意向金，锁单时可抵扣 ¥7,000 购车尾款（实际净省 ¥5,000）；正式上市追加现金/保险权益后本页将自动同步。"
+        badge: "小订 2000抵7000",
+        desc: "支付 ¥2,000 意向金抵 ¥7,000 尾款（实省 ¥5,000）"
+      },
+      expectedOfficialBenefit: {
+        enabledByDefault: true,
+        insuranceSubsidy: 6000,
+        tailDiscount: 7000,
+        total: 13000,
+        badge: "保6000+尾7000",
+        desc: "首发保险补贴 ¥6,000 + 尾款立减 ¥7,000（支持手改，上市自动同步）"
       },
       newsFeed: [
         {
-          id: "news-20261224-presale",
-          date: "2026-12-24",
-          tag: "官方重磅",
+          id: "news-presale",
+          date: "12.24",
+          tag: "上市节奏",
           tagType: "hot",
-          title: "2027款极氪 001 正式开启小订：2,000元意向金抵7,000元尾款",
-          summary: "官方于 12月24日 晚间开启 2027款极氪 001 小订并同步推进展车到店。正式上市定档 2027年1月8日 并实现“上市即交付”，暂定早 10:00 开启大定、当晚 19:00 举行官方上市直播揭晓最终售价。"
+          title: "小订已开（2000抵7000），1.8 上市即交付",
+          summary: "12.24 开启小订并推进展车到店；1月8日暂定 10:00 开启大定、19:00 官宣首发价与全系权益。"
         },
         {
-          id: "news-20261224-batman",
-          date: "2026-12-24",
-          tag: "DC联名",
-          tagType: "gold",
-          title: "全系可选「蝙蝠侠限量套装」：标准版与 Plus 碳纤版双方案，含70+哥谭彩蛋",
-          summary: "极氪 × 华纳兄弟 DC 深度联名，Max/Ultra/Ultra+ 全系均可加装且原厂资质免备案。001 FR 同款暗夜空力包围 + 锻造碳纤维尾翼最高带来 178kg 下压力；座舱埋藏小丑紫冷暖冰箱内衬/后排杯架、前备箱限定黄玻璃水盖、19:39 哥谭仪表及披风 EVA 机器人等 70+ 彩蛋。"
-        },
-        {
-          id: "news-20261224-trims",
-          date: "2026-12-24",
-          tag: "版型精简",
+          id: "news-trims",
+          date: "12.24",
+          tag: "版型三电",
           tagType: "info",
-          title: "版型收拢为 Max / Ultra / Ultra+ 三档，全系标配 95度 12C 金砖电池",
-          summary: "Max（370kW单电机后驱+CCD）、Ultra（680kW双电机四驱+标配双腔空悬）、Ultra+（四驱满配：星空顶/分区调光天幕/自动门/16寸3.5K旋转屏）。全系标配 900V 兆瓦智充与 95kWh 12C 金砖（5.5分钟快充），均可选装 103kWh 麒麟电池（最高 810km，百公里电耗低至 13.6kWh）。"
+          title: "精简为 Max / Ultra / Ultra+，全系 95度 12C",
+          summary: "Max 后驱(370kW) / Ultra 四驱空悬(680kW) / Ultra+ 旗舰满配。标配 95度金砖(5.5min快充)，全系可选 103度麒麟(最高 810km)。"
         },
         {
-          id: "news-20261224-luxury",
-          date: "2026-12-24",
-          tag: "标配升级",
+          id: "news-config",
+          date: "12.24",
+          tag: "选配变化",
           tagType: "green",
-          title: "21寸+四活塞/4680W音响全系下放 · 零重力/伊姆斯躺椅互斥选配 & 9车漆5内饰",
-          summary: "常规版标配 21英寸轮毂+四活塞卡钳（支持免费降级 19寸，或升级 22寸锻造+Brembo六活塞）、全车 3D 按摩、29扬 4680W 音响与 Thor-U 700TOPS 智驾；提供「副驾零重力座椅」与后排「伊姆斯躺椅」互斥选配（二选一），四驱版可选原厂 KW 绞牙避震（选后取消标配双腔空悬），并支持 001 FR 同款碳纤维尾翼/后视镜选装。"
+          title: "标配 21寸四活塞，新增 9 车漆 / 5 内饰",
+          summary: "21寸+四活塞标配（可免费降 19寸 / 升 22寸六活塞）；副驾零重力与伊姆斯躺椅二选一互斥；四驱可选 KW 绞牙（取消标配空悬）。"
         },
         {
-          id: "news-20261225-price-guess",
-          date: "2026-12-25",
-          tag: "硬件对账预测",
-          tagType: "warn",
-          title: "定价逻辑重算：95度后驱 Max 门槛大概率低于 26.98万，Ultra 锚定 26.98–27.98万",
-          summary: "按硬件对账：27款 Max 相比老款 26.98万 95四驱少了前电机、相比老款 103后驱少了三元锂电池差价，合理起步价大概率下探至 24.98–25.98万；Ultra 相当于老款 95四驱 Max 标配送双腔空悬（或老款 29.98万 Ultra 减电池差价），落在 26.98–27.98万；Ultra+ 同理看齐 29.98–30.98万——三档加选 103度麒麟电池(+2万)后正好精准对齐老款 26.98 / 29.98 / 32.98万！"
+          id: "news-batman",
+          date: "12.24",
+          tag: "DC 联名",
+          tagType: "gold",
+          title: "全系可选「蝙蝠侠限量套装」（双方案免备案）",
+          summary: "极夜黑/哑光岩灰双色，含 001 FR 同款暗夜包围、70+ 哥谭座舱彩蛋与披风 EVA；Plus 版再加锻碳尾翼/后视镜与 22寸六活塞。"
         }
       ],
       pricePredictions: [
         {
-          target: "2027款 Max 版（95度单电机后驱 · CCD）",
+          target: "Max（95度后驱）",
           range: "24.98 – 25.98 万",
           presetPrice: 249800,
-          basis: "对比老款 26.98万 95四驱少了前电机、对比老款 26.98万 103后驱电池改为 95度磷酸铁锂金砖，起步门槛必然低于 26.98万；预设 24.98万（选装 103度麒麟电池 +2万正好 26.98万对齐老款 103后驱 Max）。"
+          basis: "较老款 26.98万少前电机/三元锂差价，选 103度(+2万)正好对齐 26.98万。"
         },
         {
-          target: "2027款 Ultra 版（95度双电机四驱 · 标配双腔空悬）",
+          target: "Ultra（95度四驱空悬）",
           range: "26.98 – 27.98 万",
           presetPrice: 279800,
-          basis: "等于老款 95四驱 Max（26.98万）升级标配送闭式双腔空悬，同时等于老款 103四驱 Ultra（29.98万）将 103度三元锂换为 95度金砖省出约 2万差价；叠加竞品蔚来新 ET5T 27.88万压力，预计锁定 26.98–27.98万（选 103度电池后回到 29.98万）。"
+          basis: "≈ 老款 95四驱 Max 送双腔空悬（或老款 29.98万 Ultra 减电池差价），正面迎战 27.88万 ET5T。"
         },
         {
-          target: "2027款 Ultra+ 版（95度四驱满配旗舰）",
+          target: "Ultra+（95度四驱旗舰）",
           range: "29.98 – 30.98 万",
           presetPrice: 309800,
-          basis: "拉满星空顶、分区调光天幕、智能感应自动门与 16寸旋转屏，相比老款 32.98万 103四驱 Ultra+ 标配改为 95度金砖（约省 2万电池差价），合理区间 29.98–30.98万（选 103度电池后正好回到 32.98万）。"
+          basis: "满配星空顶/自动门/16寸旋转屏，选 103度(+2万)对齐老款 32.98万顶配。"
         },
         {
-          target: "103度宁德时代麒麟电池包（全系可选装）",
+          target: "103度麒麟电池包",
           range: "+1.50 – 2.00 万",
           presetPrice: 20000,
-          basis: "95度磷酸铁锂金砖升级至 103度宁德时代三元锂麒麟电池的常规成本价差，三档选装后与 2026款 103度对应版型形成严丝合缝的价格锚点。"
+          basis: "95度磷酸铁锂升 103度宁德时代三元锂常规价差，以 1.8 选配器为准。"
         },
         {
-          target: "🦇 蝙蝠侠限量套装（标准版 / Plus 碳纤版）",
-          range: "标准版约 1.5–2.2 万 / Plus 约 2.8–3.8 万",
+          target: "蝙蝠侠套装（标准 / Plus）",
+          range: "1.5–2.2 万 / 2.8–3.8 万",
           presetPrice: 18000,
-          basis: "标准版含暗黑专属车漆+FR同款暗夜空力包围+21寸熏黑四活塞黄卡钳+70+哥谭麂皮座舱与车机皮肤；Plus 版再升级锻造碳纤维尾翼/后视镜壳+22寸暗影黑锻造轮毂+Brembo六活塞黄卡钳打孔盘。"
+          basis: "标准版含包围+21寸四活塞+哥谭座舱；Plus 版额外含锻碳尾翼/后视镜+22寸六活塞打孔盘。"
         }
       ],
       trims: [
         {
           id: "27_max",
-          shortName: "27款 Max 后驱",
-          fullName: "2027款 极氪 001 Max 版（单电机后驱）",
-          badge: "拉低门槛 · 最高 810km",
+          shortName: "Max 后驱",
+          fullName: "2027款 极氪 001 Max 版（后驱）",
+          badge: "入门务实 · 最高 810km",
           featured: false,
           special: false,
           officialPrice: null,
           estPrice: 249800,
-          estRange: "预测 24.98 – 25.98万（待1.8官宣）",
+          estRange: "预测 24.98 – 25.98万",
           driveType: "后置单电机 370kW（503马力）",
           accel: "4.98 秒",
           cltc95: 760,
           cltc103: 810,
-          summary: "标配 95度12C金砖(760km) · 后驱CCD · 选103度麒麟达810km(电耗13.6度)",
+          summary: "370kW 后驱 · CCD 魔毯 · 760 / 810km",
           highlights: [
-            "对比26款减配为单电机后驱+95度金砖，起步价预计显著低于 26.98 万",
-            "标配 95kWh 12C 金砖（1.32MW 5.5min快充 · 760km），可选 103kWh 麒麟（810km）",
-            "标配 21寸轮毂+四活塞卡钳（可免费降19寸）、全车3D按摩 + 29扬 4680W 音响",
-            "支持选配「副驾零重力」或「伊姆斯躺椅」（互斥二选一）及全系可选蝙蝠侠限量套装"
+            "95度 12C(760km) / 可选 103度(810km)",
+            "370kW 后驱 4.98s · CCD 电磁减振",
+            "标配 21寸四活塞 · 4680W音响 · Thor-U"
           ],
           standardOptions: [],
           wheelStandardTop: false,
           supportsKW: false,
           includedBadges: [
-            "全栈 900V 兆瓦智充（峰值 1.32MW · 95度 12C 最快 5.5 分钟）+ 220V/6kW 外放电",
-            "标配 21英寸轮毂 + 四活塞卡钳（支持免费降级 19寸长续航轮毂）",
-            "全车座椅 3D 深层按摩 + 前后通风加热 + 29扬 4680W 音响 + 39.3寸 AR-HUD",
-            "激光雷达 + 英伟达 Thor-U 700TOPS 智驾 + CCD 电磁减振 + 智能魔毯"
+            "900V 12C 兆瓦快充(5.5min)",
+            "标配 21寸轮毂+四活塞",
+            "全车3D按摩 + 4680W音响",
+            "激光雷达 + Thor-U 700TOPS"
           ],
           insFactor: 0.94,
-          insNote: "27款后驱 Max · 单电机+25万级车损基准系数"
+          insNote: "27款 Max 后驱系数"
         },
         {
           id: "27_ultra",
-          shortName: "27款 Ultra 四驱",
-          fullName: "2027款 极氪 001 Ultra 版（双电机四驱）",
-          badge: "四驱空悬 · 性价比甜点",
+          shortName: "Ultra 四驱",
+          fullName: "2027款 极氪 001 Ultra 版（四驱）",
+          badge: "四驱空悬 · 均衡首选",
           featured: true,
           special: false,
           officialPrice: null,
           estPrice: 279800,
-          estRange: "预测 26.98 – 27.98万（待1.8官宣）",
+          estRange: "预测 26.98 – 27.98万",
           driveType: "双电机四驱 680kW（925马力）",
           accel: "2.83 秒",
           cltc95: 710,
           cltc103: 762,
-          summary: "≈老款95四驱Max标配送双腔空悬 · 925马力(2.83s) · 可选103度/KW绞牙",
+          summary: "925马力四驱 · 双腔空悬 · 710 / 762km",
           highlights: [
-            "硬件≈26款95四驱Max升级标配双腔空悬（或老款29.98万Ultra换95度金砖）",
-            "680kW / 925马力双电机四驱 · 零百加速 2.83 秒 · 极速 280km/h",
-            "标配闭式双腔空气悬架（85mm行程 / 121-206mm离地间隙）+ CCD + 魔毯",
-            "标配 95kWh 12C 金砖（710km），可选 103kWh 麒麟（762km）及原厂 KW 绞牙避震"
+            "680kW 双电机四驱 · 2.83s 破百",
+            "标配闭式双腔空气悬架（85mm 行程）",
+            "可选 103度(762km) / 原厂 KW 绞牙"
           ],
           standardOptions: [],
           wheelStandardTop: false,
           supportsKW: true,
           includedBadges: [
-            "680kW 双电机四驱（2.83s 破百）+ 闭式双腔空气悬架（85mm行程，选KW绞牙将取消）",
-            "标配 21英寸轮毂 + 四活塞卡钳（可免费降 19寸 或 升级 22寸六活塞）",
-            "全栈 900V 兆瓦智充 + 全车 3D 按摩 + 29扬 4680W 音响 + 39.3寸 AR-HUD",
-            "激光雷达 + Thor-U 700TOPS + 支持选配零重力/伊姆斯躺椅(二选一)及 KW 绞牙"
+            "680kW 四驱 2.83s",
+            "闭式双腔空气悬架",
+            "标配 21寸轮毂+四活塞",
+            "4680W音响 + Thor-U 700TOPS"
           ],
           insFactor: 1.05,
-          insNote: "27款四驱 Ultra · 925马力四驱+双腔空悬系数"
+          insNote: "27款 Ultra 四驱空悬系数"
         },
         {
           id: "27_ultraplus",
-          shortName: "27款 Ultra+ 旗舰",
-          fullName: "2027款 极氪 001 Ultra+ 版（四驱豪华旗舰）",
+          shortName: "Ultra+ 旗舰",
+          fullName: "2027款 极氪 001 Ultra+ 版（旗舰）",
           badge: "满配旗舰 · 星空顶/自动门",
           featured: false,
           special: true,
           officialPrice: null,
           estPrice: 309800,
-          estRange: "预测 29.98 – 30.98万（待1.8官宣）",
+          estRange: "预测 29.98 – 30.98万",
           driveType: "双电机四驱 680kW（925马力）",
           accel: "2.83 秒",
           cltc95: 690,
           cltc103: 730,
-          summary: "四驱双腔空悬 + 标配星空顶/分区调光天幕/智能自动门/16寸3.5K旋转屏",
+          summary: "四驱双腔空悬 · 星空顶/自动门全标配",
           highlights: [
-            "硬件≈老款32.98万Ultra+标配切为95度金砖，起步价有望下探至 29.98–30.98万",
-            "原厂标配浩瀚星空顶 + 新一代 LV 分区调光天幕",
-            "原厂标配智能感应自动门（4门无框+脚踢尾门）+ 16英寸 3.5K 旋转中控屏",
-            "标配 95kWh 12C 金砖（690km），可选 103kWh 麒麟（730km）、KW 绞牙及蝙蝠侠套装"
+            "标配浩瀚星空顶 + 10区调光天幕",
+            "标配智能感应自动门 + 16寸旋转屏",
+            "四驱双腔空悬 · 690 / 730km 续航"
           ],
           standardOptions: ["autoDoor", "skyRoof"],
           wheelStandardTop: false,
           supportsKW: true,
           includedBadges: [
-            "原厂标配：浩瀚星空顶（500颗星光）+ 水墨色 LV 分区调光天幕（10区10挡）",
-            "原厂标配：智能感应自动门（4门无框 + 脚踢尾门）",
-            "原厂标配：16英寸 3.5K 向日葵旋转中控屏 + 8英寸 2K 后排娱乐控制屏",
-            "680kW 四驱 2.83s + 闭式双腔空气悬架（选KW绞牙将取消）+ 21寸四活塞 + 4680W 音响"
+            "浩瀚星空顶 + 分区调光天幕",
+            "智能感应自动门 + 16寸旋转屏",
+            "闭式双腔空气悬架",
+            "标配 21寸四活塞 + 4680W音响"
           ],
           insFactor: 1.13,
-          insNote: "27款四驱 Ultra+ · 自动门/星空顶/双腔空悬高配系数"
+          insNote: "27款 Ultra+ 高配系数"
         }
       ],
       batteryOptions: [
         {
           id: "bat_95",
-          name: "95kWh 神盾金砖电池（全系标配）",
+          name: "95kWh 神盾金砖",
           short: "95度 12C 金砖",
-          chemistry: "磷酸铁锂 · 12C 兆瓦超充",
-          chargeTime: "10%–80% 最快 5.5 分钟",
+          chemistry: "磷酸铁锂 · 12C",
+          chargeTime: "5.5 分钟快充",
           officialPrice: 0,
           estPrice: 0,
-          desc: "全系标配无需加价，支持 900V 兆瓦桩 12C 极速补能，Max 760km / Ultra 710km / Ultra+ 690km"
+          desc: "标配免费 · 兆瓦极速补能"
         },
         {
           id: "bat_103",
-          name: "103kWh 宁德时代麒麟电池（长续航选装）",
+          name: "103kWh 麒麟电池",
           short: "103度 6C 麒麟",
-          chemistry: "三元锂 · 6C 超快充",
-          chargeTime: "10%–80% 约 10 分钟",
+          chemistry: "三元锂 · 6C",
+          chargeTime: "10 分钟快充",
           officialPrice: null,
           estPrice: 20000,
-          desc: "长途刚需选装，CLTC 续航跃升至 Max 810km / Ultra 762km / Ultra+ 730km（选装价待 1.8 公布，预设参考 +¥20,000）"
+          desc: "选装长续航 · 最高 810km"
         }
       ],
       batmanPackages: [
         {
           id: "none",
-          name: "不选装蝙蝠侠套装（常规版）",
-          shortName: "常规猎装外观",
-          badge: "标准选配",
+          name: "常规猎装外观",
+          shortName: "常规外观",
+          badge: "默认",
           officialPrice: 0,
           estPrice: 0,
           includesPaint: false,
           includesWheel: false,
           includesInterior: false,
           includesCarbon: false,
-          summary: "自由搭配 9 款常规车漆、5 款内饰与各尺寸轮毂",
+          summary: "自由搭配 9 款车漆、5 款内饰与轮毂",
           items: []
         },
         {
           id: "batman_std",
-          name: "🦇 蝙蝠侠限量套装（标准版）",
+          name: "🦇 蝙蝠侠标准版",
           shortName: "蝙蝠侠标准版",
-          badge: "DC联名 · 原厂免备案",
+          badge: "DC联名 · 免备案",
           officialPrice: null,
           estPrice: 18000,
           includesPaint: true,
@@ -1789,21 +1786,21 @@
           includesInterior: true,
           includesCarbon: false,
           allowedPaints: ["black", "matte_rock_gray"],
-          summary: "专属暗黑车漆 + 暗夜黑黄空力包围 + 21寸熏黑四活塞黄卡钳 + 70+处哥谭麂皮座舱与车机主题",
+          summary: "黑/灰专属漆 + 暗夜包围 + 21寸四活塞黄卡钳 + 哥谭座舱",
           items: [
-            "专属暗黑车漆二选一：极夜黑 / 哑光岩灰（已含在套装内，不重复收车漆费）",
-            "暗夜空气动力学包围：熏黑破风前唇 + 侧裙空气分离器 + 尾部扩散器（暗夜黄饰条）",
-            "21英寸星环运动熏黑轮毂 + Brembo 四活塞黄色制动卡钳",
-            "C柱专属蝙蝠徽标包围 + 外后视镜蝙蝠标志照地迎宾灯",
-            "哥谭暗夜座舱：大面积 Dinamica 麂皮绒 + 暗夜黄缝线/安全带/方向盘12点回正标 + 70+处IP彩蛋",
-            "四屏数字联动（专属开机动画/哥谭壁纸/解闭锁音效/披风 EVA 助手）+ 限定交车礼盒"
+            "专属车漆：极夜黑 / 哑光岩灰二选一（免漆费）",
+            "001 FR 同款暗夜包围（+44kg 下压力，暗夜黄饰条）",
+            "21寸星环熏黑轮毂 + Brembo 四活塞黄色卡钳",
+            "C柱蝙蝠标 + 照地迎宾灯 + 尾门隐藏联名签名",
+            "Dinamica 麂皮暗夜黄座舱 + 小丑紫冰箱内衬/杯架",
+            "19:39 哥谭四屏主题 + 披风 EVA 助手 + 限定礼盒"
           ]
         },
         {
           id: "batman_plus",
-          name: "🦇 蝙蝠侠限量套装 Plus（进阶碳纤赛道版）",
-          shortName: "蝙蝠侠 Plus 版",
-          badge: "满血蝙蝠战车 · 锻碳+六活塞",
+          name: "🦇 蝙蝠侠 Plus 版",
+          shortName: "蝙蝠侠 Plus",
+          badge: "锻碳 + 六活塞",
           officialPrice: null,
           estPrice: 32000,
           includesPaint: true,
@@ -1811,13 +1808,12 @@
           includesInterior: true,
           includesCarbon: true,
           allowedPaints: ["black", "matte_rock_gray"],
-          summary: "标准版全套 + 锻造碳纤维尾翼 & 后视镜壳 + 22寸暗影黑锻造轮毂 + Brembo 六活塞黄卡钳打孔盘",
+          summary: "标准版全套 + 锻碳尾翼/后视镜壳 + 22寸暗影黑六活塞打孔盘",
           items: [
-            "包含「蝙蝠侠限量套装（标准版）」全部外观、哥谭麂皮座舱、四屏数字联动与限定礼盒",
-            "核心升级：原厂大理石纹理「锻造碳纤维风刃滑翔运动尾翼」（提供额外下压力）",
-            "核心升级：原厂「锻造碳纤维轻量化外后视镜壳体」",
-            "核心升级：22英寸暗影黑锻造轮毂 + Brembo 六活塞黄色卡钳 + 大尺寸打孔制动盘",
-            "全系 Max / Ultra / Ultra+ 均可加装，原厂公告合法上路免备案"
+            "含「蝙蝠侠标准版」全部包围、70+ 彩蛋座舱与礼盒",
+            "升级：锻造碳纤维「风刃滑翔」尾翼（最高 178kg 下压力）",
+            "升级：锻造碳纤维轻量化外后视镜壳体",
+            "升级：22寸暗影黑锻造轮毂 + Brembo 六活塞黄卡钳打孔盘"
           ]
         }
       ],
@@ -1826,100 +1822,100 @@
           id: "matte_rock_gray",
           name: "哑光岩灰",
           isNew: true,
-          tag: "27款新增主打",
+          tag: "27款新增",
           price: 6000,
           allowContrastRoof: true,
           swatch: "linear-gradient(135deg, #68707a 0%, #3d434b 55%, #555d66 100%)",
           border: "#475569",
-          desc: "2027款全新主打哑光磨砂车漆（灵感源自地理风貌，蝙蝠侠套装专属可选色之一）"
+          desc: "新增主打哑光磨砂车漆"
         },
         {
           id: "white",
           name: "极昼白",
           isNew: false,
-          tag: "经典免费",
+          tag: "免费标配",
           price: 0,
           allowContrastRoof: true,
           swatch: "linear-gradient(135deg, #ffffff 0%, #e7ecf2 100%)",
           border: "#cbd5e1",
-          desc: "官方免费标配车漆（经典耐看，可搭撞色黑顶）"
+          desc: "官方免费车漆"
         },
         {
           id: "black",
           name: "极夜黑",
           isNew: false,
-          tag: "经典免费",
+          tag: "免费标配",
           price: 0,
           allowContrastRoof: false,
           swatch: "linear-gradient(135deg, #2d3138 0%, #0d0f12 100%)",
           border: "#1f2937",
-          desc: "官方免费标配车漆（蝙蝠侠套装专属可选色之一，原厂同色黑顶）"
+          desc: "官方免费车漆（同色黑顶）"
         },
         {
           id: "glacier_silver",
           name: "冰川银",
           isNew: false,
-          tag: "高质感金属",
+          tag: "金属漆",
           price: 6000,
           allowContrastRoof: true,
           swatch: "linear-gradient(135deg, #dce4ee 0%, #9aa7b8 100%)",
           border: "#94a3b8",
-          desc: "液态金属质感银灰车漆，猎装线条光影感拉满"
+          desc: "液态金属银灰"
         },
         {
           id: "star_gray",
           name: "星穹灰",
           isNew: false,
-          tag: "高定车漆",
+          tag: "高定漆",
           price: 6000,
           allowContrastRoof: true,
           swatch: "linear-gradient(135deg, #8b95a5 0%, #565f6d 100%)",
           border: "#4b5563",
-          desc: "低饱和科技金属灰，耐脏高级"
+          desc: "低饱和科技灰"
         },
         {
           id: "green",
           name: "猎装绿",
           isNew: false,
-          tag: "招牌车色",
+          tag: "招牌色",
           price: 6000,
           allowContrastRoof: true,
           swatch: "linear-gradient(135deg, #3c6e57 0%, #1c3a2d 100%)",
           border: "#14532d",
-          desc: "极氪 001 招牌复古猎装绿，阳光下呈墨绿金属光泽"
+          desc: "经典复古猎装绿"
         },
         {
           id: "beige",
           name: "晨雾米",
           isNew: false,
-          tag: "温润轻奢",
+          tag: "轻奢米",
           price: 6000,
           allowContrastRoof: true,
           swatch: "linear-gradient(135deg, #eee6d8 0%, #cfc3ae 100%)",
           border: "#b8ab96",
-          desc: "温和雅致莫兰迪暖米色"
+          desc: "雅致暖米色"
         },
         {
           id: "purple_star",
           name: "星际紫",
           isNew: false,
-          tag: "个性亮紫",
+          tag: "亮紫",
           price: 6000,
           allowContrastRoof: true,
           swatch: "linear-gradient(135deg, #7c5fa8 0%, #48326b 100%)",
           border: "#5b4282",
-          desc: "年轻潮流星际紫，极具回头率"
+          desc: "潮流星际紫"
         },
         {
           id: "purple_dark",
           name: "暗夜紫",
           isNew: false,
-          tag: "神秘深紫",
+          tag: "深紫",
           price: 6000,
           allowContrastRoof: true,
           swatch: "linear-gradient(135deg, #4b3869 0%, #241938 100%)",
           border: "#3b2c54",
-          desc: "深邃暗夜神秘紫，暗光近黑、强光泛紫"
+          desc: "深邃暗夜紫"
         }
       ],
       interiors: [
@@ -1930,7 +1926,7 @@
           price: 0,
           swatch: "linear-gradient(135deg, #e5eaef 0%, #b7c2ce 100%)",
           border: "#94a3b8",
-          desc: "2027款全新清爽通透浅灰内饰（全系免费选配）"
+          desc: "27款新增清爽浅灰"
         },
         {
           id: "polar_white",
@@ -1939,7 +1935,7 @@
           price: 0,
           swatch: "linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%)",
           border: "#cbd5e1",
-          desc: "高洁轻奢纯白座舱，视觉空间显大"
+          desc: "轻奢纯白座舱"
         },
         {
           id: "moon_blue",
@@ -1948,7 +1944,7 @@
           price: 0,
           swatch: "linear-gradient(135deg, #4f647d 0%, #253345 100%)",
           border: "#334155",
-          desc: "沉稳冷调蓝灰撞色，兼顾质感与耐脏"
+          desc: "沉稳蓝灰撞色"
         },
         {
           id: "wild_green",
@@ -1957,7 +1953,7 @@
           price: 0,
           swatch: "linear-gradient(135deg, #4a6b5c 0%, #243930 100%)",
           border: "#1e3a2f",
-          desc: "自然高级墨绿座舱，低调沉稳有质感"
+          desc: "低调墨绿座舱"
         },
         {
           id: "star_purple",
@@ -1966,37 +1962,37 @@
           price: 0,
           swatch: "linear-gradient(135deg, #64537a 0%, #312540 100%)",
           border: "#4c3d61",
-          desc: "深紫轻奢氛围座舱，夜色氛围灯效果出众"
+          desc: "深紫氛围座舱"
         }
       ],
       wheelBundles: [
         {
           id: "w21_brembo4_std",
-          name: "原厂标配：21英寸轮毂 + 四活塞卡钳",
-          desc: "2027款默认标配 21英寸运动轮毂并附带四活塞制动卡钳（颜值与制动兼顾，免费标配）",
+          name: "21寸轮毂 + 四活塞",
+          desc: "原厂默认标配",
           price: 0,
           priceLabel: "标配 ¥0"
         },
         {
           id: "w19_downgrade",
-          name: "19英寸舒适长续航轮毂（免费降级）",
-          desc: "免费降级为 19英寸轮毂（255/55 R19 厚胎壁，续航更长、滤震更软、换胎成本更低；不含四活塞大卡钳）",
+          name: "19寸长续航轮毂",
+          desc: "更软更省电 · 无四活塞",
           price: 0,
-          priceLabel: "免费降级 ¥0"
+          priceLabel: "免费降级"
         },
         {
           id: "w22_brembo6_27",
-          name: "22英寸锻造轮毂 + Brembo 六活塞卡钳",
-          desc: "升级 22英寸锻造大轮毂 + Brembo 六活塞高性能制动卡钳与大尺寸刹车盘（参考选装价，待 1.8 公布实价）",
+          name: "22寸锻造 + 六活塞",
+          desc: "Brembo 六活塞打孔盘",
           price: 14000,
-          priceLabel: "升级 +¥14,000"
+          priceLabel: "+¥14,000"
         }
       ],
       options: [
         {
           id: "zeroGravity",
-          name: "副驾零重力座椅（与伊姆斯躺椅互斥）",
-          desc: "前排副驾 146° 靠背最大躺角 + 120° 腰部零压角，一键深睡零压姿态（⚠️ 与后排「伊姆斯躺椅」不能同时选配；参考价待 1.8 公布）",
+          name: "副驾零重力座椅",
+          desc: "前排 146° 躺角 + 120° 零压角（不可与伊姆斯同选）",
           price: 6000,
           taxable: true,
           priceTbd: true,
@@ -2005,8 +2001,8 @@
         },
         {
           id: "eamesSeat",
-          name: "「伊姆斯躺椅」模式（与副驾零重力互斥）",
-          desc: "后排 125° 最大座椅躺角 + 4向电动超长腿托 + 2向电动脚踏 + 1002mm 腿部空间（⚠️ 与「副驾零重力座椅」不能同时选配；参考价待 1.8 公布）",
+          name: "「伊姆斯躺椅」模式",
+          desc: "后排 125° 躺角 + 4向腿托 + 2向脚踏（不可与零重力同选）",
           price: 6000,
           taxable: true,
           priceTbd: true,
@@ -2015,8 +2011,8 @@
         },
         {
           id: "kwCoilover",
-          name: "原厂 KW 高性能绞牙避震（Ultra / Ultra+ 四驱专属 · 取消空悬）",
-          desc: "001 FR 同源原厂定制 KW 绞牙避震（16段回弹/12段压缩/35mm高度可调；⚠️ 选装后将取消原厂标配的闭式双腔空气悬架，参考价待 1.8 公布）",
+          name: "原厂 KW 绞牙避震",
+          desc: "四驱专属 16段回弹/12段压缩（选后取消标配空悬）",
           price: 20000,
           taxable: true,
           priceTbd: true,
@@ -2025,70 +2021,70 @@
         },
         {
           id: "contrastRoof",
-          name: "运动悬浮黑色撞色车顶",
-          desc: "个性双色车身外观（极夜黑/蝙蝠侠套装自带暗黑风格无需重复选装）",
+          name: "黑色撞色车顶",
+          desc: "双色悬浮车顶（极夜黑/蝙蝠侠无需选）",
           price: 2000,
           taxable: true
         },
         {
           id: "carbonWing",
-          name: "001 FR 同款碳纤维风刃滑翔运动尾翼",
-          desc: "官方碳纤维运动尾翼，高速可为车身增加至多 134kg 下压力（选蝙蝠侠 Plus 版时已包含，不重复计费）",
+          name: "碳纤维运动尾翼",
+          desc: "001 FR 同款，最高 +134kg 下压力",
           price: 14000,
           taxable: true,
           includedInBatmanPlus: true
         },
         {
           id: "carbonMirror",
-          name: "001 FR 同款碳纤维轻量化外后视镜壳体",
-          desc: "官方轻量化真碳纤维后视镜壳体（选蝙蝠侠 Plus 版时已包含，不重复计费）",
+          name: "碳纤维后视镜壳",
+          desc: "001 FR 同款轻量化真碳纤维",
           price: 8000,
           taxable: true,
           includedInBatmanPlus: true
         },
         {
           id: "autoDoor",
-          name: "智能感应自动门套装",
-          desc: "4门感应式无框自动门 + 脚踢式感应电动尾门（Ultra+ 原厂标配；常规选装参考，待 1.8 公布最终价）",
+          name: "智能感应自动门",
+          desc: "4门无框感应开合 + 脚踢尾门",
           price: 16000,
           taxable: true,
           priceTbd: true
         },
         {
           id: "skyRoof",
-          name: "浩瀚星空顶 + 水墨色 LV 分区调光天幕",
-          desc: "500颗独立星光 + 10区10挡调光天幕（Ultra+ 原厂标配；常规选装参考，待 1.8 公布最终价）",
+          name: "浩瀚星空顶 + 调光天幕",
+          desc: "500颗星光 + 10区10挡水墨调光",
           price: 20000,
           taxable: true,
           priceTbd: true
         },
         {
           id: "towHook",
-          name: "智能电动拖车钩套装",
-          desc: "原厂隐藏式电动拖钩，合法 2 吨牵引资质与拖挂模式",
+          name: "智能电动拖车钩",
+          desc: "隐藏式电动拖钩，合法 2 吨牵引",
           price: 7000,
           taxable: true
         },
         {
           id: "fridge",
-          name: "智能冷暖恒温车载冰箱（选装参考）",
-          desc: "6.8L 容量 / -6℃~50℃ / App 离车控温（具体标配或选装口径以 1.8 正式上市配置表为准）",
+          name: "6.8L 冷暖车载冰箱",
+          desc: "-6℃~50℃ / App 控温（口径待 1.8 确认）",
           price: 2999,
           taxable: true,
           priceTbd: true
         },
         {
           id: "charger7kw",
-          name: "7kW 极氪交流家充桩套餐",
-          desc: "含基础安装服务（单独开票不计购置税；与 20kW 桩互斥）",
+          name: "7kW 交流家充桩",
+          desc: "含基础安装，不计购置税",
           price: 2999,
           taxable: false,
           exclusiveGroup: "charger"
         },
         {
           id: "charger20kw",
-          name: "20kW 极氪直流家充桩套餐",
-          desc: "380V 三相电高速家充桩含基础安装（单独开票不计购置税；与 7kW 桩互斥）",
+          name: "20kW 直流家充桩",
+          desc: "380V 三相电含安装，不计购置税",
           price: 13800,
           taxable: false,
           exclusiveGroup: "charger"
@@ -2097,206 +2093,146 @@
     },
     policies: {
       policyLastChecked: "2026-12-25",
-      purchaseTaxNote: "2026年1月1日–2027年12月31日新能源乘用车购置税统一减半征收（税率5%，单车减税封顶 ¥15,000）；纯电乘用车 2027年继续免征车船税。",
-      nationalSubsidyNote: "2026年以旧换新国补（置换 8% 封顶 ¥15,000 / 报废 12% 封顶 ¥20,000）执行至 2026.12.31；中央已明确 2027年延续并优化以旧换新，待新细则发布后每日自动同步！",
+      purchaseTaxNote: "2026–2027 购置税减半（5%，封顶减 ¥15,000），纯电免车船税。",
+      nationalSubsidyNote: "国补置换 8%(封顶1.5万) / 报废 12%(封顶2万)，2027 新细则出台后自动刷新。",
       nationalRates: {
         tradeInRate: 0.08,
         tradeInCap: 15000,
         scrapRate: 0.12,
         scrapCap: 20000,
-        effectiveLabel: "2026现行标准（2027细则出台后自动同步）"
+        effectiveLabel: "2026现行标准（2027新政自动同步）"
       },
       insuranceLastChecked: "2026-12-25",
-      insuranceNote: "2026年12月核验：交强险全国法定统一 ¥950；各地首年全险基准按杭州 ¥8,500 梯度建模。"
+      insuranceNote: "交强险 ¥950 + 城市车损系数估算，支持手填。"
     }
   };
 
   let LIVE_DATA = JSON.parse(JSON.stringify(DEFAULT_LIVE_DATA));
 
-  // 2027款三版型配置对比矩阵（Max / Ultra / Ultra+）
   const SPEC_ROWS_2027 = [
-    { group: "三电架构与补能效率（全系 900V 兆瓦智充）", category: "power" },
+    { group: "三电与性能", category: "power" },
     {
-      label: "高压平台与快充",
+      label: "电池与补能",
       category: "power",
       diff: false,
       values: [
-        "全栈 900V 兆瓦智充（标配95度支持 12C 超充）",
-        "全栈 900V 兆瓦智充（标配95度支持 12C 超充）",
-        "全栈 900V 兆瓦智充（标配95度支持 12C 超充）"
+        "标配 95度 12C(5.5min) / 可选 103度 6C(10min)",
+        "标配 95度 12C(5.5min) / 可选 103度 6C(10min)",
+        "标配 95度 12C(5.5min) / 可选 103度 6C(10min)"
       ]
     },
     {
-      label: "电池方案（标配 / 选装）",
-      category: "power",
-      diff: false,
-      values: [
-        "标配 95kWh 金砖(12C·5.5min) / 可选 103kWh 麒麟(6C·10min)",
-        "标配 95kWh 金砖(12C·5.5min) / 可选 103kWh 麒麟(6C·10min)",
-        "标配 95kWh 金砖(12C·5.5min) / 可选 103kWh 麒麟(6C·10min)"
-      ]
-    },
-    {
-      label: "CLTC 综合续航（95度 / 103度）",
+      label: "CLTC 续航（95 / 103度）",
       category: "power",
       diff: true,
-      values: [
-        "760 km（95度） / 810 km（103度 · 全系最长）",
-        "710 km（95度） / 762 km（103度）",
-        "690 km（95度） / 730 km（103度）"
-      ],
+      values: ["760 / 810 km（最长）", "710 / 762 km", "690 / 730 km"],
       highlightIdx: [0]
     },
     {
-      label: "驱动电机与综合功率",
+      label: "驱动与加速",
       category: "power",
       diff: true,
-      values: [
-        "后置单电机 · 370kW（503马力）",
-        "双电机四驱 · 680kW（925马力）",
-        "双电机四驱 · 680kW（925马力）"
-      ],
-      highlightIdx: [1, 2]
-    },
-    {
-      label: "0–100km/h 加速",
-      category: "power",
-      diff: true,
-      values: ["4.98 秒", "2.83 秒", "2.83 秒"],
+      values: ["370kW 后驱 · 4.98s", "680kW 四驱 · 2.83s", "680kW 四驱 · 2.83s"],
       highlightIdx: [1, 2]
     },
 
-    { group: "底盘操控与辅助驾驶", category: "chassis" },
+    { group: "底盘与智驾", category: "chassis" },
     {
-      label: "悬架与减振系统",
+      label: "悬架系统",
       category: "chassis",
       diff: true,
       values: [
-        "前双叉臂后多连杆 + CCD 电磁减振 + 智能魔毯",
-        "闭式双腔空气悬架（85mm行程）+ CCD + 智能魔毯",
-        "闭式双腔空气悬架（85mm行程）+ CCD + 智能魔毯"
+        "CCD 电磁减振 + 魔毯",
+        "闭式双腔空悬(85mm) + CCD",
+        "闭式双腔空悬(85mm) + CCD"
       ],
       highlightIdx: [1, 2]
     },
     {
-      label: "轮毂与制动卡钳（常规版）",
+      label: "轮毂与卡钳",
       category: "chassis",
       diff: false,
       values: [
-        "标配 21寸轮毂 + 四活塞卡钳（可免费降级 19寸 / 升级 22寸六活塞）",
-        "标配 21寸轮毂 + 四活塞卡钳（可免费降级 19寸 / 升级 22寸六活塞）",
-        "标配 21寸轮毂 + 四活塞卡钳（可免费降级 19寸 / 升级 22寸六活塞）"
+        "标配 21寸+四活塞（可降19寸 / 升22寸六活塞）",
+        "标配 21寸+四活塞（可降19寸 / 升22寸六活塞）",
+        "标配 21寸+四活塞（可降19寸 / 升22寸六活塞）"
       ]
     },
     {
-      label: "原厂 KW 绞牙避震",
+      label: "KW 绞牙避震",
       category: "chassis",
       diff: true,
-      values: [
-        "不支持",
-        "支持原厂选装（⚠️ 选装后取消标配闭式双腔空气悬架）",
-        "支持原厂选装（⚠️ 选装后取消标配闭式双腔空气悬架）"
-      ],
+      values: ["不支持", "可选（取消标配空悬）", "可选（取消标配空悬）"],
       goldIdx: [1, 2]
     },
     {
-      label: "智能驾驶硬件与算力",
+      label: "智驾硬件",
       category: "chassis",
       diff: false,
       values: [
-        "激光雷达（31颗感知硬件）+ 英伟达 Thor-U（700TOPS）+ 千里浩瀚 H7",
-        "激光雷达（31颗感知硬件）+ 英伟达 Thor-U（700TOPS）+ 千里浩瀚 H7",
-        "激光雷达（31颗感知硬件）+ 英伟达 Thor-U（700TOPS）+ 千里浩瀚 H7"
+        "激光雷达 + Thor-U 700TOPS",
+        "激光雷达 + Thor-U 700TOPS",
+        "激光雷达 + Thor-U 700TOPS"
       ]
     },
 
-    { group: "座舱豪华与个性化选装", category: "luxury" },
+    { group: "座舱与选装", category: "luxury" },
     {
-      label: "座椅舒适选配（零重力 / 伊姆斯互斥）",
+      label: "座椅舒适",
       category: "luxury",
       diff: false,
       values: [
-        "标配全车 3D 深层按摩+通风加热；可选「副驾零重力(146°)」或后排「伊姆斯躺椅(125°+腿托脚踏)」（互斥二选一）",
-        "标配全车 3D 深层按摩+通风加热；可选「副驾零重力(146°)」或后排「伊姆斯躺椅(125°+腿托脚踏)」（互斥二选一）",
-        "标配全车 3D 深层按摩+通风加热；可选「副驾零重力(146°)」或后排「伊姆斯躺椅(125°+腿托脚踏)」（互斥二选一）"
+        "标配 3D 按摩；零重力 / 伊姆斯互斥二选一",
+        "标配 3D 按摩；零重力 / 伊姆斯互斥二选一",
+        "标配 3D 按摩；零重力 / 伊姆斯互斥二选一"
       ]
     },
     {
-      label: "音响与四屏全景交互",
-      category: "luxury",
-      diff: false,
-      values: [
-        "全系标配：29扬 4680W 海豚音剧院级音响 + 39.3寸 20,000尼特 AR-HUD + 8寸 2K 后排屏",
-        "全系标配：29扬 4680W 海豚音剧院级音响 + 39.3寸 20,000尼特 AR-HUD + 8寸 2K 后排屏",
-        "全系标配：29扬 4680W 海豚音剧院级音响 + 39.3寸 20,000尼特 AR-HUD + 16寸 3.5K 旋转屏 + 8寸后排屏"
-      ]
-    },
-    {
-      label: "星空顶 / 分区调光天幕",
-      category: "luxury",
-      diff: true,
-      values: ["可选装", "可选装", "原厂标配（浩瀚星空顶 + LV 分区调光天幕）"],
-      goldIdx: [2]
-    },
-    {
-      label: "智能感应自动门 & 16寸旋转屏",
+      label: "音响与屏显",
       category: "luxury",
       diff: true,
       values: [
-        "感应自动门可选装 · 8295 芯片 + 39.3寸 AR-HUD",
-        "感应自动门可选装 · 8295 芯片 + 39.3寸 AR-HUD",
-        "原厂标配智能感应自动门 + 16寸 3.5K 向日葵旋转屏 + 8寸后排屏"
+        "4680W 音响 + 39.3寸 AR-HUD",
+        "4680W 音响 + 39.3寸 AR-HUD",
+        "4680W 音响 + 16寸 3.5K 旋转屏 + 8寸后排屏"
       ],
       goldIdx: [2]
     },
     {
-      label: "车漆与内饰自由搭配",
+      label: "星空顶 / 自动门",
       category: "luxury",
-      diff: false,
-      values: [
-        "9种外观车漆（新增哑光岩灰）+ 5种免费内饰（新增冰川灰）",
-        "9种外观车漆（新增哑光岩灰）+ 5种免费内饰（新增冰川灰）",
-        "9种外观车漆（新增哑光岩灰）+ 5种免费内饰（新增冰川灰）"
-      ]
+      diff: true,
+      values: ["可选装", "可选装", "原厂全标配"],
+      goldIdx: [2]
     },
     {
-      label: "🦇 蝙蝠侠限量套装（双方案）",
+      label: "外观与蝙蝠侠套装",
       category: "luxury",
       diff: false,
       values: [
-        "全系可选：标准版 / Plus进阶碳纤版（原厂免备案）",
-        "全系可选：标准版 / Plus进阶碳纤版（原厂免备案）",
-        "全系可选：标准版 / Plus进阶碳纤版（原厂免备案）"
+        "9车漆 / 5内饰 · 可选蝙蝠侠(标准/Plus)",
+        "9车漆 / 5内饰 · 可选蝙蝠侠(标准/Plus)",
+        "9车漆 / 5内饰 · 可选蝙蝠侠(标准/Plus)"
       ],
       goldIdx: [0, 1, 2]
-    },
-    {
-      label: "核心推荐人群",
-      category: "luxury",
-      diff: true,
-      values: [
-        "预算敏感、看重 12C 5.5分钟快充或 810km 超长续航的家用务实买家",
-        "既要 2.83s 四驱双腔空悬、又可按需加蝙蝠侠或 KW 绞牙的销量甜点",
-        "一步到位家庭科技旗舰，星空顶+自动门+大屏全标配不留遗憾"
-      ]
     }
   ];
 
   const DECISION_CARDS_2027 = [
     {
       num: "01",
-      title: "95度 12C 金砖 vs 选装 103度 麒麟怎么选？",
-      html: "<strong>标配 95度金砖</strong> 拥有 12C 兆瓦超充（5.5分钟 10%-80%），周边有超充桩或城市代步为主直接省下选装费；常跑冬季高速/跨省长途的，强烈建议加选 <strong>103度麒麟三元锂（最高 810km）</strong>。"
+      title: "95度 vs 103度怎么选？",
+      html: "城市代步/超充方便选 <strong>标配 95度（5.5分钟快充）</strong>最省钱；高频冬季高速或长途刚需再加选 <strong>103度麒麟（最高 810km）</strong>。"
     },
     {
       num: "02",
-      title: "Max / Ultra / Ultra+ 三版型怎么挑？",
-      html: "追求门槛最低与 810km 续航选 <strong>Max（后驱+CCD）</strong>；追求 2.83s 四驱暴躁性能 + 双腔空气悬架直接闭眼冲 <strong>Ultra</strong>；想要星空顶、智能感应自动门和 16寸旋转屏一步到位选 <strong>Ultra+</strong>。"
+      title: "Max / Ultra / Ultra+ 怎么挑？",
+      html: "追求低门槛长续航选 <strong>Max</strong>；要四驱 2.83s + 双腔空悬选 <strong>Ultra</strong>；要星空顶与感应自动门一步到位选 <strong>Ultra+</strong>。"
     },
     {
       num: "03",
-      title: "🦇 蝙蝠侠标准版 vs Plus 版差在哪？",
-      html: "全系都能选且免备案！<strong>标准版</strong>已含暗夜车漆、黑黄空力包围、21寸四活塞黄卡钳和全套 70+ 处哥谭麂皮座舱与车机皮肤；预算充足且迷恋<strong>锻造碳纤维尾翼/后视镜壳 + 22寸锻造轮毂六活塞</strong>，直接上 <strong>Plus 版</strong>。"
+      title: "🦇 蝙蝠侠标准版 vs Plus 版？",
+      html: "<strong>标准版</strong>已含暗夜包围、21寸黄卡钳与全套哥谭座舱；钟爱<strong>锻碳尾翼/后视镜 + 22寸六活塞</strong>直接上 <strong>Plus</strong>。"
     }
   ];
 
@@ -2336,8 +2272,9 @@
     batman27Id: "none",
     batman27Prices: { none: 0, batman_std: 18000, batman_plus: 32000 },
     interior27Id: "glacier_gray",
+    hasPresaleOrder: true, // 2027款是否已付小订（勾选即减 ¥5,000）
     noThresholdEnabled: true,
-    noThresholdAmount: 5000,
+    noThresholdAmount: 13000,
     noThresholdManual: false,
     districtKey: "none",
     policyType: "none", // none | newbuy | tradein | scrap（三选一互斥）
@@ -2797,29 +2734,23 @@
 
     if (is27) {
       const pub = is2027PricingPublished();
-      if (pricesEyebrow) pricesEyebrow.textContent = pub ? "2027 OFFICIAL PRICING" : "2027 TRIMS & PRESET PRICING";
-      if (pricesTitle) pricesTitle.textContent = "2027款三大主力版型：Max / Ultra / Ultra+";
+      if (pricesEyebrow) pricesEyebrow.textContent = pub ? "2027 OFFICIAL" : "2027 TRIMS";
+      if (pricesTitle) pricesTitle.textContent = "2027款 三大版型参考价";
       if (priceNotice) {
         priceNotice.innerHTML = pub
-          ? "2027款极氪 001 官方指导价已发布并自动同步至下方卡片与计算器。"
-          : "2027款正式指导价将于 <strong>2027.01.08</strong> 公布，以下展示配置预设与全网预测参考价（上市后自动同步官方首发价，计算器支持随时改价）";
+          ? "2027款官方指导价已公布并自动同步。"
+          : "售价待 <strong>1月8日</strong> 官宣，以下为预测预设价（上市自动同步）";
       }
-      if (pricesStrip) {
-        pricesStrip.innerHTML = "<strong>2027款选型速览：</strong>常规版型精简收拢为 <strong>Max（后驱）/ Ultra（四驱空悬）/ Ultra+（四驱满配）</strong> 三档，全系标配 95kWh 12C 神盾金砖电池（最快 5.5 分钟快充），全系均可按需选装 <strong>103kWh 麒麟电池（最高 810km）</strong> 与 <strong>蝙蝠侠限量套装（标准版 / Plus 版）</strong>。";
-      }
-      if (specsTitle) specsTitle.textContent = "2027款三大版型配置详情对比";
-      if (specsSub) specsSub.textContent = "覆盖 2027款 Max 后驱、Ultra 四驱、Ultra+ 四驱旗舰核心参数与选装边界（点击上方可一键切回 2026款现款 5 车对比）";
+      if (specsTitle) specsTitle.textContent = "2027款 配置对比";
+      if (specsSub) specsSub.textContent = "Max 后驱 / Ultra 四驱 / Ultra+ 旗舰核心参数与选装边界";
     } else {
-      if (pricesEyebrow) pricesEyebrow.textContent = "2026 CLASSIC OFFICIAL PRICING";
-      if (pricesTitle) pricesTitle.textContent = "2026款焕新极氪 001 全系五款官方指导价";
+      if (pricesEyebrow) pricesEyebrow.textContent = "2026 CLASSIC";
+      if (pricesTitle) pricesTitle.textContent = "2026款 现款五款官方价";
       if (priceNotice) {
-        priceNotice.innerHTML = "以下为 <strong>2026款焕新极氪 001（在售现款）</strong> 官方指导价（含 5周年纪念版 36.50万），计算器自动联动现款无门槛直减最高 ¥22,200";
+        priceNotice.innerHTML = "<strong>2026款在售现款</strong> 官方指导价（含 5周年版），直减最高 ¥22,200";
       }
-      if (pricesStrip) {
-        pricesStrip.innerHTML = "<strong>2026款现款说明：</strong>在售 2026款包含 95四驱 Max、103后驱 Max、103四驱 Ultra、103四驱 Ultra+ 与 5周年纪念版共 5 款车型；现款提车周期短且享当前官方直减政策，适合与 2027款横向对比性价比。";
-      }
-      if (specsTitle) specsTitle.textContent = "2026款现款五款车型配置详情对比";
-      if (specsSub) specsSub.textContent = "覆盖 95四驱 Max、103后驱 Max、103四驱 Ultra、常规顶配 Ultra+ 及 5周年纪念版核心参数";
+      if (specsTitle) specsTitle.textContent = "2026款 配置对比";
+      if (specsSub) specsSub.textContent = "2026款五款在售车型核心参数对照";
     }
 
     // 切换计算器标题与 2027 专属面板显隐
@@ -2828,21 +2759,23 @@
     const step3Title = document.getElementById("step3Title");
     const step3Desc = document.getElementById("step3Desc");
     if (is27) {
-      if (step1Title) step1Title.textContent = "选择 2027款版型、电池包与参考价";
+      if (step1Title) step1Title.textContent = "选版型、电池与购车权益";
       if (step1Desc) step1Desc.textContent = is2027PricingPublished()
-        ? "已自动同步 2027款官方正式指导价，支持自由搭配 95度/103度 电池包与官方权益"
-        : "2027款当前按预测预设价试算（可手动改价），1月8日官宣首发价后每日同步自动切换真实官方售价";
-      if (step3Title) step3Title.textContent = "2027款个性化选配（蝙蝠侠套装 / 9车漆 / 5内饰 / 轮毂与硬件）";
-      if (step3Desc) step3Desc.textContent = "已按所选版型与蝙蝠侠方案自动联动：不重复收车漆/轮毂/标配项费用；上市公布实价后自动同步";
+        ? "已同步官方首发价，支持勾选小订并调整权益"
+        : "参考价与权益均可手改，1月8日官宣后自动同步真价";
+      if (step3Title) step3Title.textContent = "个性化选配";
+      if (step3Desc) step3Desc.textContent = "已自动过滤标配与套装已含项，避免重复计费";
     } else {
-      if (step1Title) step1Title.textContent = "选择 2026款现款车型版本与裸车价";
-      if (step1Desc) step1Desc.textContent = "默认采用 2026款官方指导价，有门店额外优惠或尾款立减时可直接修改";
-      if (step3Title) step3Title.textContent = "勾选 2026款个性化选装配置";
-      if (step3Desc) step3Desc.textContent = "已按所选版本自动隐藏原厂标配项（内饰配色全系免费 ¥0 不加价），下方仅列仍需付费选装的项目";
+      if (step1Title) step1Title.textContent = "选 2026款车型与官方直减";
+      if (step1Desc) step1Desc.textContent = "默认 2026款官方指导价，可按门店实价手改";
+      if (step3Title) step3Title.textContent = "2026款个性化选装";
+      if (step3Desc) step3Desc.textContent = "已隐藏当前版本原厂标配项";
     }
 
     const batSec = document.getElementById("batteryPickerSection");
     if (batSec) batSec.hidden = !is27;
+    const presaleBar = document.getElementById("presaleCheckBar");
+    if (presaleBar) presaleBar.hidden = !is27;
     const bmSec = document.getElementById("batmanPickerSection");
     if (bmSec) bmSec.hidden = !is27;
     const intSec = document.getElementById("interiorPickerSection");
@@ -3237,11 +3170,11 @@
         : (pub && b.officialPrice != null ? `+${fmtCurrency(price)}` : `预估 +${fmtCurrency(price)}`);
       return `
         <button type="button" class="wheel-bundle-card battery-card ${active ? "active" : ""}" data-battery-id="${b.id}">
-          <div>
+          <div class="bat-card-top">
             <strong>${b.name}</strong>
-            <span class="wb-desc">${b.chemistry} · ${b.chargeTime} · 当前版型 CLTC <strong>${cltc}km</strong></span>
+            <span class="wb-price">${priceText}</span>
           </div>
-          <span class="wb-price">${priceText}</span>
+          <span class="wb-desc">${b.chemistry} · ${b.chargeTime} · CLTC <strong>${cltc}km</strong></span>
         </button>
       `;
     }).join("");
@@ -3413,24 +3346,22 @@
 
     if (is2027Mode()) {
       const pub = is2027PricingPublished();
-      if (baseLabel) baseLabel.textContent = pub ? "2027款官方指导价（元）" : "2027款基础参考价（待 1.8 公布，可手改）";
+      if (baseLabel) baseLabel.textContent = pub ? "官方指导价" : "基础参考价";
       if (tbdPill) {
         tbdPill.hidden = false;
-        tbdPill.textContent = pub ? "官方首发价已同步" : "预设试算价 · 上市自动刷新";
+        tbdPill.textContent = pub ? "官方真价" : "待1.8官宣";
         tbdPill.classList.toggle("is-published", pub);
       }
       if (refHint) {
         refHint.textContent = pub
-          ? `2027款官方首发指导价：${fmtCurrency(state.basePrice)}（支持手动微调）`
-          : `${trim.estRange} · 标配95度金砖电池`;
+          ? `官方首发指导价 ${fmtCurrency(state.basePrice)}（可手改）`
+          : `${trim.estRange} · 标配 95度金砖（可手改）`;
       }
     } else {
-      if (baseLabel) baseLabel.textContent = "2026款裸车指导价（元）";
+      if (baseLabel) baseLabel.textContent = "裸车指导价";
       if (tbdPill) tbdPill.hidden = true;
       if (refHint) {
-        refHint.textContent = trim.special
-          ? `2026年4月官方限量指导价：${fmtCurrency(trim.oldPrice)}（支持手动微调）`
-          : `2026款官方指导价：${fmtCurrency(trim.oldPrice)}（支持按门店优惠手改）`;
+        refHint.textContent = `2026款官方价 ${fmtCurrency(trim.oldPrice)}（可手改）`;
       }
     }
 
@@ -3532,6 +3463,7 @@
     const trims = getActiveTrims();
     const is27 = is2027Mode();
     const pub = is2027PricingPublished();
+    container.classList.toggle("is-grid-3", trims.length === 3);
     container.innerHTML = trims.map((t) => {
       const pVal = getEffectiveTrimPrice(t);
       const pText = is27 && !pub ? `预估 ${fmtWan(pVal)}万` : `${fmtWan(pVal)}万`;
@@ -3849,43 +3781,60 @@
 
   function getPlanNoThresholdConfig(planId) {
     if (is2027Mode()) {
-      const pb = LIVE_DATA.model2027?.presaleBenefit || DEFAULT_LIVE_DATA.model2027.presaleBenefit;
+      const eb = LIVE_DATA.model2027?.expectedOfficialBenefit || DEFAULT_LIVE_DATA.model2027.expectedOfficialBenefit;
+      const total = eb.total ?? 13000;
+      const insSub = eb.insuranceSubsidy ?? 6000;
+      const tailSub = eb.tailDiscount ?? 7000;
       return {
-        amount: pb.netSave ?? 5000,
-        title: "2027款小订权益 / 官方直减",
-        badge: pb.badge || "2000抵7000（净省 ¥5,000）",
-        shortDesc: `小订 ${pb.deposit} 抵 ${pb.credit}（净省 ${fmtCurrency(pb.netSave ?? 5000)}）`,
-        breakdown: pb.desc || "2027款小订限时权益：支付 ¥2,000 意向金抵扣 ¥7,000 尾款（实际净省 ¥5,000）；正式上市若有新增官方大定现金/金融贴息，本页每日刷新后自动更新。"
+        amount: total,
+        title: is2027PricingPublished() ? "官方首发权益" : "预计官方首发权益",
+        badge: eb.badge || `保${insSub}+尾${tailSub}`,
+        shortDesc: `首发保险补贴 ${fmtCurrency(insSub)} + 尾款立减 ${fmtCurrency(tailSub)}`,
+        breakdown: eb.desc || `首发保险补贴 ${fmtCurrency(insSub)} + 尾款立减 ${fmtCurrency(tailSub)}（支持手改）`
       };
     }
     if (planId === "cash") {
       return {
         amount: 22200,
-        title: "当前无门槛补贴（26款官方直减）",
-        badge: "全款专享 -¥22,200",
-        shortDesc: "10,000保险补贴 + 12,000全款金融补贴 + 200见面礼金",
-        breakdown: "构成：10,000 保险补贴 + 12,000 金融补贴（选择全款购车专享）+ 200 见面礼金 = ¥22,200（若改选5年贷2年免息则为 ¥20,200）。"
+        title: "26款官方直减",
+        badge: "全款 -¥22,200",
+        shortDesc: "保险1万 + 全款金融1.2万 + 200礼",
+        breakdown: "保险补贴 ¥10,000 + 全款金融补贴 ¥12,000 + 见面礼 ¥200"
       };
     }
     if (planId === "loan5_free2") {
       return {
         amount: 20200,
-        title: "当前无门槛补贴（26款官方直减）",
-        badge: "贷5年免2年 -¥20,200",
-        shortDesc: "10,000保险补贴 + 10,000贷5年免2年金融补贴 + 200见面礼金",
-        breakdown: "构成：10,000 保险补贴 + 10,000 金融补贴（选择5年贷款2年免息专享）+ 200 见面礼金 = ¥20,200（若改选全款购车则为 10,000+12,000+200 = ¥22,200）。"
+        title: "26款官方直减",
+        badge: "贷5免2 -¥20,200",
+        shortDesc: "保险1万 + 金融1万 + 200礼",
+        breakdown: "保险补贴 ¥10,000 + 贷5免2金融补贴 ¥10,000 + 见面礼 ¥200"
       };
     }
     return {
       amount: 10200,
-      title: "当前无门槛补贴（26款官方直减）",
-      badge: "基础直减 -¥10,200",
-      shortDesc: "10,000保险补贴 + 200见面礼金（不含专属金融补贴）",
-      breakdown: "当前为标准分期贷：含 10,000 保险补贴 + 200 见面礼金 = ¥10,200（10,000 金融补贴需选“贷款5年前2年免息”，12,000 金融补贴需选“全款购车”，也可按实际报价手动修改）。"
+      title: "26款官方直减",
+      badge: "基础 -¥10,200",
+      shortDesc: "保险1万 + 200礼",
+      breakdown: "保险补贴 ¥10,000 + 见面礼 ¥200（可手改）"
     };
   }
 
+  function syncPresaleOrderUI() {
+    const bar = document.getElementById("presaleCheckBar");
+    const cb = document.getElementById("presaleOrderCheckbox");
+    const amt = document.getElementById("presaleOrderAmt");
+    const netSave = LIVE_DATA.model2027?.presaleBenefit?.netSave ?? 5000;
+    if (bar) {
+      bar.hidden = !is2027Mode();
+      bar.classList.toggle("is-checked", state.hasPresaleOrder);
+    }
+    if (cb) cb.checked = state.hasPresaleOrder;
+    if (amt) amt.textContent = state.hasPresaleOrder ? `-${fmtCurrency(netSave)}` : "未勾选 ¥0";
+  }
+
   function syncNoThresholdUIForPlan(forceReset = false) {
+    syncPresaleOrderUI();
     const cfg = getPlanNoThresholdConfig(state.planId);
     if (forceReset || !state.noThresholdManual) {
       state.noThresholdAmount = cfg.amount;
@@ -3897,7 +3846,7 @@
     const badge = document.getElementById("noThresholdBadge");
     if (badge) badge.textContent = cfg.badge;
     const toggleText = document.getElementById("noThresholdToggleText");
-    if (toggleText) toggleText.textContent = `计入官方立减 ${fmtCurrency(state.noThresholdAmount)}`;
+    if (toggleText) toggleText.textContent = `计入直减 ${fmtCurrency(state.noThresholdAmount)}`;
     const breakdown = document.getElementById("noThresholdBreakdown");
     if (breakdown) breakdown.textContent = cfg.breakdown;
   }
@@ -4433,9 +4382,12 @@
     });
 
     const vehicleGross = Math.max(0, state.basePrice + taxableOptionsSum);
-    const noThresholdDiscount = state.noThresholdEnabled
+    const presaleNetSave = LIVE_DATA.model2027?.presaleBenefit?.netSave ?? 5000;
+    const presaleDiscount = is27 && state.hasPresaleOrder ? presaleNetSave : 0;
+    const officialBenefitDiscount = state.noThresholdEnabled
       ? Math.max(0, Number(state.noThresholdAmount) || 0)
       : 0;
+    const noThresholdDiscount = presaleDiscount + officialBenefitDiscount;
     const vehicleNet = Math.max(0, vehicleGross - noThresholdDiscount);
 
     // 2026-2027 减半购置税（按折后开票车价算）
@@ -4707,7 +4659,8 @@
     const landingTitle = document.getElementById("sumLandingTitle");
     const landingFormula = document.getElementById("sumLandingFormula");
     const landingNote = document.getElementById("sumLandingNote");
-    const noThrNote = noThresholdDiscount > 0 ? `已含无门槛补贴 -${fmtCurrency(noThresholdDiscount)}` : "未计入无门槛补贴";
+    const noThrLabel = is2027 ? "小订+首发直减" : "官方直减";
+    const noThrNote = noThresholdDiscount > 0 ? `已含${noThrLabel} -${fmtCurrency(noThresholdDiscount)}` : `未计入${noThrLabel}`;
 
     if (plan.isCash) {
       landingTitle.textContent = "预估全款落地价（补贴发放前）";
@@ -4781,15 +4734,21 @@
 
     // 逐项明细
     document.getElementById("bdVehiclePrice").textContent = fmtCurrency(vehicleGross);
+    const presaleRow = document.getElementById("bdPresaleRow");
+    if (presaleRow) {
+      presaleRow.hidden = presaleDiscount <= 0;
+      const bdPresaleEl = document.getElementById("bdPresale");
+      if (bdPresaleEl) bdPresaleEl.textContent = `-${fmtCurrency(presaleDiscount)}`;
+    }
     const noThrRow = document.getElementById("bdNoThresholdRow");
-    noThrRow.hidden = noThresholdDiscount <= 0;
+    noThrRow.hidden = officialBenefitDiscount <= 0;
     const noThrCfg = getPlanNoThresholdConfig(state.planId);
     noThrRow.querySelector("span").textContent = state.noThresholdManual
-      ? "官方/小订直减（手填）"
+      ? (is27 ? "官方首发权益（手填）" : "官方直减（手填）")
       : is27
-        ? `小订权益直减（${noThrCfg.shortDesc}）`
-        : `当前无门槛补贴（${state.planId === "cash" ? "全款1万险+1.2万金+200礼" : state.planId === "loan5_free2" ? "贷5免2·1万险+1万金+200礼" : "1万险+200礼"}）`;
-    document.getElementById("bdNoThreshold").textContent = `-${fmtCurrency(noThresholdDiscount)}`;
+        ? `${noThrCfg.title}（${noThrCfg.badge}）`
+        : `官方直减（${noThrCfg.shortDesc}）`;
+    document.getElementById("bdNoThreshold").textContent = `-${fmtCurrency(officialBenefitDiscount)}`;
     document.getElementById("bdInvoicePrice").textContent = fmtCurrency(vehicleNet);
 
     document.getElementById("bdDownPayLabel").textContent = plan.isCash
@@ -4851,6 +4810,8 @@
       isFree2Of5: Boolean(plan.isFree2Of5),
       earlyPayoffAt2Y: state.earlyPayoffAt2Y,
       vehicleGross,
+      presaleDiscount,
+      officialBenefitDiscount,
       noThresholdDiscount,
       vehicleNet,
       pickedOptionNames,
@@ -4907,7 +4868,7 @@
       `车型：${s.trimName}${s.batteryDesc ? ` · ${s.batteryDesc}` : ""}`,
       s.interiorLabel ? `座舱内饰：${s.interiorLabel}` : null,
       `选装：${opts}`,
-      `车价明细：${s.modelYear === "2027" && !s.pricingPublished ? "预设参考价含选装" : "指导价含选装"} ${fmtCurrency(s.vehicleGross)}${s.noThresholdDiscount > 0 ? ` - 官方/小订直减 ${fmtCurrency(s.noThresholdDiscount)}（${getPlanNoThresholdConfig(state.planId).shortDesc}）= 折后开票价 ${fmtCurrency(s.vehicleNet)}` : ""}`,
+      `车价明细：${s.modelYear === "2027" && !s.pricingPublished ? "预设参考价含选装" : "指导价含选装"} ${fmtCurrency(s.vehicleGross)}${s.presaleDiscount > 0 ? ` - 小订直减 ${fmtCurrency(s.presaleDiscount)}` : ""}${s.officialBenefitDiscount > 0 ? ` - 官方权益 ${fmtCurrency(s.officialBenefitDiscount)}` : ""}${s.noThresholdDiscount > 0 ? ` = 折后开票价 ${fmtCurrency(s.vehicleNet)}` : ""}`,
       `金融方案：${financeDesc}`,
       `--------------------------------`,
       `・${s.isCash ? "全车款" : "车辆首付"}：${fmtCurrency(s.downPayment)}`,
@@ -5096,6 +5057,28 @@
       });
     });
 
+    // 2027款情报区 3-Tab 切换（核心变动 / 蝙蝠侠双方案 / 价格预测）
+    document.querySelectorAll("#intelTabs .intel-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.intelTab;
+        document.querySelectorAll("#intelTabs .intel-tab").forEach((b) => {
+          const on = b.dataset.intelTab === key;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", String(on));
+        });
+        document.querySelectorAll("[data-intel-pane]").forEach((pane) => {
+          pane.hidden = pane.dataset.intelPane !== key;
+        });
+      });
+    });
+
+    // 2027款紧凑单行「已付小订」勾选开关（勾选即减 ¥5,000）
+    document.getElementById("presaleOrderCheckbox")?.addEventListener("change", (e) => {
+      state.hasPresaleOrder = e.target.checked;
+      syncPresaleOrderUI();
+      recalculate();
+    });
+
     // 蝙蝠侠专题卡片一键带入 2027款计算器
     document.querySelectorAll("[data-pick-batman]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -5197,7 +5180,7 @@
         const cb = document.getElementById("noThresholdToggle");
         if (cb) cb.checked = state.noThresholdEnabled;
         const toggleText = document.getElementById("noThresholdToggleText");
-        if (toggleText) toggleText.textContent = `计入官方立减 ${fmtCurrency(val)}`;
+        if (toggleText) toggleText.textContent = `计入直减 ${fmtCurrency(val)}`;
         recalculate();
       }
     });
@@ -5625,6 +5608,10 @@
     applyFinancePlan("loan5_free2");
     setPolicyType("none");
     setModelYear("2027", true);
+    // 提车攻略默认仅展开第一项「找销售要福利」，大幅降低页面冗长感
+    document.querySelectorAll(".guide-module").forEach((panel) => {
+      panel.classList.toggle("is-hidden", panel.dataset.guidePanel !== "sales");
+    });
     renderAccessories();
     setupInfiniteAccessoryScroll();
     bindEvents();
