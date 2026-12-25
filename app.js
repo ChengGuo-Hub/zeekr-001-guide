@@ -5,43 +5,43 @@
 (() => {
   "use strict";
 
-  // 2026款极氪 001 官方及汽车媒体实拍原图图集（全部为真实拍摄原图，非 AI 生成）
+  // 2027款极氪 001 蝙蝠侠限量套装（Batman Edition）官方高清棚拍原图图集（全部 1600×1067 无水印原图）
   const HERO_GALLERY = [
     {
-      src: "assets/zeekr26-5th-front.jpg",
-      short: "5周年官图",
-      caption: "2026款 极氪 001 五周年纪念版 · 冰川银官方棚拍原图",
-      badge: "官方原图"
+      src: "assets/zeekr27-batman-hero.jpg",
+      short: "蝙蝠战车",
+      caption: "2027款 极氪 001 蝙蝠侠限量套装 · DC 联名暗夜战车官方全景原图",
+      badge: "蝙蝠侠官图"
     },
     {
-      src: "assets/zeekr26-ext-front.jpg",
-      short: "26款前脸",
-      caption: "2026款 焕新极氪 001 · 星际紫前45°户外实拍原图（来源：新出行）",
-      badge: "26款实拍"
+      src: "assets/zeekr27-batman-side.jpg",
+      short: "暗夜侧颜",
+      caption: "2027款 极氪 001 蝙蝠侠限量套装 · 暗夜空力包围与哥谭侧身拉花官图",
+      badge: "全系可选"
     },
     {
-      src: "assets/zeekr26-ext-side.jpg",
-      short: "26款侧颜",
-      caption: "2026款 焕新极氪 001 · 暗夜紫猎装侧面与22寸轮毂实拍（来源：新出行）",
-      badge: "26款实拍"
+      src: "assets/zeekr27-batman-wheel.jpg",
+      short: "22寸六活塞",
+      caption: "2027款 蝙蝠侠限量套装 Plus · 22英寸暗影黑锻造轮毂 + Brembo 六活塞黄卡钳打孔盘",
+      badge: "Plus 专属"
     },
     {
-      src: "assets/zeekr26-interior.jpg",
-      short: "26款座舱",
-      caption: "2026款 焕新极氪 001 · 全新豪华座舱与向日葵中控屏实拍（来源：新出行）",
-      badge: "26款内饰"
+      src: "assets/zeekr27-batman-wing.jpg",
+      short: "锻碳尾翼",
+      caption: "2027款 蝙蝠侠限量套装 Plus · 大理石纹锻造碳纤维「风刃滑翔」运动尾翼（最高178kg下压力）",
+      badge: "锻造碳纤"
     },
     {
-      src: "assets/zeekr26-5th-rear.jpg",
-      short: "5周年车尾",
-      caption: "2026款 极氪 001 五周年纪念版 · 碳纤维尾翼与贯穿尾灯官方原图",
-      badge: "官方原图"
+      src: "assets/zeekr27-batman-cabin.jpg",
+      short: "哥谭座舱",
+      caption: "2027款 蝙蝠侠限量套装 · Dinamica 麂皮暗夜黄座舱 & 19:39 哥谭主题四屏联动",
+      badge: "70+彩蛋"
     },
     {
-      src: "assets/zeekr26-5th-interior.jpg",
-      short: "黑曜红内饰",
-      caption: "2026款 极氪 001 五周年纪念版 · 黑曜红 FR-LINE 性能座舱官方原图",
-      badge: "官方原图"
+      src: "assets/zeekr27-batman-eva.jpg",
+      short: "披风 EVA",
+      caption: "2027款 蝙蝠侠限量套装 · 戴蝙蝠头套与黑色披风的专属 EVA 语音助手特写",
+      badge: "限定周边"
     }
   ];
 
@@ -1579,64 +1579,64 @@
           date: "2026-12-24",
           tag: "DC联名",
           tagType: "gold",
-          title: "全系可选「蝙蝠侠限量套装」曝光：分标准版与 Plus 版两大选装方案",
-          summary: "极氪 × 华纳兄弟 DC 深度联名打造国内首款量产“蝙蝠战车”，Max/Ultra/Ultra+ 全系均可加装且原厂资质免备案。标准版主打黑黄空力包围+21寸熏黑四活塞黄卡钳+70+处哥谭麂皮彩蛋；Plus 版再加锻造碳纤维尾翼/后视镜壳+22寸锻造轮毂+Brembo 六活塞黄卡钳打孔盘。"
+          title: "全系可选「蝙蝠侠限量套装」：标准版与 Plus 碳纤版双方案，含70+哥谭彩蛋",
+          summary: "极氪 × 华纳兄弟 DC 深度联名，Max/Ultra/Ultra+ 全系均可加装且原厂资质免备案。001 FR 同款暗夜空力包围 + 锻造碳纤维尾翼最高带来 178kg 下压力；座舱埋藏小丑紫冷暖冰箱内衬/后排杯架、前备箱限定黄玻璃水盖、19:39 哥谭仪表及披风 EVA 机器人等 70+ 彩蛋。"
         },
         {
           id: "news-20261224-trims",
           date: "2026-12-24",
           tag: "版型精简",
           tagType: "info",
-          title: "常规版型收拢为 Max / Ultra / Ultra+ 三档，全系标配 95度 12C 金砖电池",
-          summary: "2027款精简 SKU：Max（370kW单电机后驱）、Ultra（680kW双电机四驱+双腔空悬）、Ultra+（四驱满配：星空顶/自动门/16寸3.5K旋转屏）。全系标配 900V 兆瓦智充与 95kWh 12C 金砖电池（最快 5.5 分钟快充），均可选装 103kWh 麒麟电池（最高 810km）。"
+          title: "版型收拢为 Max / Ultra / Ultra+ 三档，全系标配 95度 12C 金砖电池",
+          summary: "Max（370kW单电机后驱+CCD）、Ultra（680kW双电机四驱+标配双腔空悬）、Ultra+（四驱满配：星空顶/分区调光天幕/自动门/16寸3.5K旋转屏）。全系标配 900V 兆瓦智充与 95kWh 12C 金砖（5.5分钟快充），均可选装 103kWh 麒麟电池（最高 810km，百公里电耗低至 13.6kWh）。"
         },
         {
           id: "news-20261224-luxury",
           date: "2026-12-24",
-          tag: "配置下放",
+          tag: "标配升级",
           tagType: "green",
-          title: "高阶配置全面下放 + 新增「哑光岩灰」车漆与「冰川灰」内饰",
-          summary: "全系标配副驾零重力座椅（146°躺角+腿托脚踏）、全车座椅 3D 深层按摩、29扬声器 4680W 音响、高通 8295、39.3寸 AR-HUD、激光雷达 + 700TOPS Thor-U。车漆扩至 9 种（新增主打哑光岩灰），内饰扩至 5 种（新增冰川灰），四驱版支持原厂选装 KW 绞牙避震。"
+          title: "21寸+四活塞/副驾零重力/4680W音响全系下放 + 新增「哑光岩灰」与「冰川灰」",
+          summary: "常规版标配 21英寸轮毂+四活塞卡钳（支持免费降级 19寸长续航轮毂，或升级 22寸锻造+Brembo六活塞），全系标配副驾零重力、全车 3D 按摩、29扬 4680W 音响、Thor-U 700TOPS 智驾；9款车漆新增哑光岩灰、5款免费内饰新增冰川灰，四驱版支持原厂选装 KW 绞牙避震。"
         },
         {
           id: "news-20261225-price-guess",
           date: "2026-12-25",
-          tag: "全网价格预测",
+          tag: "硬件对账预测",
           tagType: "warn",
-          title: "车友圈与媒体价格预测：Max 后驱或下探 25.98–26.98 万，主打加量不加价",
-          summary: "结合 95度磷酸铁锂标配与老款 26.98–32.98万 价格锚点，懂车帝/小红书主流预测：27款 Max 约 25.98–26.98万、Ultra 约 28.98–29.98万、Ultra+ 约 31.98–32.98万；103度麒麟电池选装预计 +1.5万~2万，蝙蝠侠标准/Plus 套装预计 1.5万~3.8万区间。"
+          title: "定价逻辑重算：95度后驱 Max 门槛大概率低于 26.98万，Ultra 锚定 26.98–27.98万",
+          summary: "按硬件对账：27款 Max 相比老款 26.98万 95四驱少了前电机、相比老款 103后驱少了三元锂电池差价，合理起步价大概率下探至 24.98–25.98万；Ultra 相当于老款 95四驱 Max 标配送双腔空悬（或老款 29.98万 Ultra 减电池差价），落在 26.98–27.98万；Ultra+ 同理看齐 29.98–30.98万——三档加选 103度麒麟电池(+2万)后正好精准对齐老款 26.98 / 29.98 / 32.98万！"
         }
       ],
       pricePredictions: [
         {
-          target: "2027款 Max 版（95度后驱）",
-          range: "25.98 – 26.98 万",
-          presetPrice: 259800,
-          basis: "标配 95度金砖磷酸铁锂 + 370kW 单电机，成本较老款 103度三元锂后驱更有下探空间，看好 25.98 万起或 26.98 万叠小订权益。"
+          target: "2027款 Max 版（95度单电机后驱 · CCD）",
+          range: "24.98 – 25.98 万",
+          presetPrice: 249800,
+          basis: "对比老款 26.98万 95四驱少了前电机、对比老款 26.98万 103后驱电池改为 95度磷酸铁锂金砖，起步门槛必然低于 26.98万；预设 24.98万（选装 103度麒麟电池 +2万正好 26.98万对齐老款 103后驱 Max）。"
         },
         {
-          target: "2027款 Ultra 版（95度四驱+双腔空悬）",
-          range: "28.98 – 29.98 万",
-          presetPrice: 289800,
-          basis: "对标老款 29.98 万 103四驱 Ultra，因标配切为 95度金砖，起步价有望看齐 28.98–29.98 万；选装 103度麒麟对标 30 万级。"
+          target: "2027款 Ultra 版（95度双电机四驱 · 标配双腔空悬）",
+          range: "26.98 – 27.98 万",
+          presetPrice: 279800,
+          basis: "等于老款 95四驱 Max（26.98万）升级标配送闭式双腔空悬，同时等于老款 103四驱 Ultra（29.98万）将 103度三元锂换为 95度金砖省出约 2万差价；叠加竞品蔚来新 ET5T 27.88万压力，预计锁定 26.98–27.98万（选 103度电池后回到 29.98万）。"
         },
         {
-          target: "2027款 Ultra+ 版（95度四驱旗舰）",
-          range: "31.98 – 32.98 万",
-          presetPrice: 319800,
-          basis: "拉满星空顶、分区调光天幕、智能感应自动门与 16寸 3.5K 旋转屏，对标老款 32.98 万常规顶配，主打“加量不加价”。"
+          target: "2027款 Ultra+ 版（95度四驱满配旗舰）",
+          range: "29.98 – 30.98 万",
+          presetPrice: 309800,
+          basis: "拉满星空顶、分区调光天幕、智能感应自动门与 16寸旋转屏，相比老款 32.98万 103四驱 Ultra+ 标配改为 95度金砖（约省 2万电池差价），合理区间 29.98–30.98万（选 103度电池后正好回到 32.98万）。"
         },
         {
-          target: "103度宁德时代麒麟电池包（选装）",
+          target: "103度宁德时代麒麟电池包（全系可选装）",
           range: "+1.50 – 2.00 万",
           presetPrice: 20000,
-          basis: "参考磷酸铁锂与 100/103 三元锂电池包常规价差约 1.5万–2万，具体以 1月8日 官方选配器为准。"
+          basis: "95度磷酸铁锂金砖升级至 103度宁德时代三元锂麒麟电池的常规成本价差，三档选装后与 2026款 103度对应版型形成严丝合缝的价格锚点。"
         },
         {
-          target: "蝙蝠侠限量套装（标准版 / Plus 版）",
+          target: "🦇 蝙蝠侠限量套装（标准版 / Plus 碳纤版）",
           range: "标准版约 1.5–2.2 万 / Plus 约 2.8–3.8 万",
           presetPrice: 18000,
-          basis: "标准版含专属车漆+空力包围+21寸熏黑四活塞+哥谭麂皮座舱；Plus 版额外含锻碳尾翼/后视镜壳+22寸锻造轮毂+六活塞打孔盘。"
+          basis: "标准版含暗黑专属车漆+FR同款暗夜空力包围+21寸熏黑四活塞黄卡钳+70+哥谭麂皮座舱与车机皮肤；Plus 版再升级锻造碳纤维尾翼/后视镜壳+22寸暗影黑锻造轮毂+Brembo六活塞黄卡钳打孔盘。"
         }
       ],
       trims: [
@@ -1644,65 +1644,66 @@
           id: "27_max",
           shortName: "27款 Max 后驱",
           fullName: "2027款 极氪 001 Max 版（单电机后驱）",
-          badge: "入门满配 · 最高 810km",
+          badge: "拉低门槛 · 最高 810km",
           featured: false,
           special: false,
           officialPrice: null,
-          estPrice: 259800,
-          estRange: "预测 25.98 – 26.98万（待1.8官宣）",
+          estPrice: 249800,
+          estRange: "预测 24.98 – 25.98万（待1.8官宣）",
           driveType: "后置单电机 370kW（503马力）",
           accel: "4.98 秒",
           cltc95: 760,
           cltc103: 810,
-          summary: "标配 95度12C金砖(760km) · 可选103度麒麟(810km) · CCD电磁减振+魔毯",
+          summary: "标配 95度12C金砖(760km) · 后驱CCD · 选103度麒麟达810km(电耗13.6度)",
           highlights: [
-            "标配 95kWh 12C 神盾金砖（5.5min快充 · 760km），可选 103kWh 麒麟（810km）",
-            "370kW / 503马力单电机后驱（4.98s 破百）· 标配 CCD 电磁减振 + 智能魔毯",
-            "全系标配副驾零重力座椅 + 全车 3D 深层按摩 + 29扬 4680W 音响",
+            "对比26款减配为单电机后驱+95度金砖，起步价预计显著低于 26.98 万",
+            "标配 95kWh 12C 金砖（5.5min快充 · 760km），可选 103kWh 麒麟（810km）",
+            "标配 21寸轮毂+四活塞卡钳（可免费降19寸），副驾零重力+全车3D按摩+4680W音响",
             "全系标配激光雷达 + 700TOPS Thor-U 智驾 + 全系可选蝙蝠侠限量套装"
           ],
           standardOptions: [],
           wheelStandardTop: false,
           supportsKW: false,
           includedBadges: [
-            "全栈 900V 兆瓦智充（95度 12C 最快 5.5 分钟）",
-            "副驾零重力座椅 + 全车座椅 3D 深层按摩 + 前后通风加热",
-            "29扬声器 4680W 剧院级音响 + 8295 芯片 + 39.3寸 AR-HUD",
-            "激光雷达 + 英伟达 Thor-U 700TOPS 智驾 + CCD 电磁减振"
+            "全栈 900V 兆瓦智充（95度 12C 最快 5.5 分钟）+ 车内 220V / 6kW 外放电",
+            "标配 21英寸轮毂 + 四活塞卡钳（支持免费降级 19寸长续航轮毂）",
+            "副驾零重力座椅 + 全车座椅 3D 深层按摩 + 29扬 4680W 音响",
+            "激光雷达 + 英伟达 Thor-U 700TOPS 智驾 + CCD 电磁减振 + 智能魔毯"
           ],
-          insFactor: 0.96,
-          insNote: "27款后驱 Max · 单电机基准保费系数"
+          insFactor: 0.94,
+          insNote: "27款后驱 Max · 单电机+25万级车损基准系数"
         },
         {
           id: "27_ultra",
           shortName: "27款 Ultra 四驱",
           fullName: "2027款 极氪 001 Ultra 版（双电机四驱）",
-          badge: "四驱空悬 · 均衡甜点",
+          badge: "四驱空悬 · 性价比甜点",
           featured: true,
           special: false,
           officialPrice: null,
-          estPrice: 289800,
-          estRange: "预测 28.98 – 29.98万（待1.8官宣）",
+          estPrice: 279800,
+          estRange: "预测 26.98 – 27.98万（待1.8官宣）",
           driveType: "双电机四驱 680kW（925马力）",
           accel: "2.83 秒",
           cltc95: 710,
           cltc103: 762,
-          summary: "680kW 925马力四驱(2.83s) · 标配闭式双腔空悬 · 可选原厂KW绞牙避震",
+          summary: "≈老款95四驱Max标配送双腔空悬 · 925马力(2.83s) · 可选103度/KW绞牙",
           highlights: [
-            "680kW / 925马力双电机四驱 · 零百加速最快 2.83 秒",
+            "硬件≈26款95四驱Max升级标配双腔空悬（或老款29.98万Ultra换95度金砖）",
+            "680kW / 925马力双电机四驱 · 零百加速 2.83 秒 · 极速 280km/h",
             "标配闭式双腔空气悬架（85mm行程 / 121-206mm离地间隙）+ CCD + 魔毯",
-            "标配 95kWh 12C 金砖（710km），可选 103kWh 麒麟（762km）",
-            "支持原厂选装 KW 高性能绞牙避震 & 蝙蝠侠限量套装（标准/Plus）"
+            "标配 95kWh 12C 金砖（710km），可选 103kWh 麒麟（762km）及原厂 KW 绞牙避震"
           ],
           standardOptions: [],
           wheelStandardTop: false,
           supportsKW: true,
           includedBadges: [
             "680kW 双电机四驱（2.83s 破百）+ 闭式双腔空气悬架（85mm行程）",
+            "标配 21英寸轮毂 + 四活塞卡钳（可免费降 19寸 或 升级 22寸六活塞）",
             "全栈 900V 兆瓦智充 + 副驾零重力 + 全车 3D 按摩 + 4680W 音响",
             "激光雷达 + Thor-U 700TOPS + 支持原厂选装 KW 绞牙避震"
           ],
-          insFactor: 1.07,
+          insFactor: 1.05,
           insNote: "27款四驱 Ultra · 925马力四驱+双腔空悬系数"
         },
         {
@@ -1713,18 +1714,18 @@
           featured: false,
           special: true,
           officialPrice: null,
-          estPrice: 319800,
-          estRange: "预测 31.98 – 32.98万（待1.8官宣）",
+          estPrice: 309800,
+          estRange: "预测 29.98 – 30.98万（待1.8官宣）",
           driveType: "双电机四驱 680kW（925马力）",
           accel: "2.83 秒",
           cltc95: 690,
           cltc103: 730,
           summary: "四驱双腔空悬 + 标配星空顶/分区调光天幕/智能自动门/16寸3.5K旋转屏",
           highlights: [
-            "在 Ultra 四驱双腔空悬基础上，一步到位拉满全部座舱豪华与科技配置",
+            "硬件≈老款32.98万Ultra+标配切为95度金砖，起步价有望下探至 29.98–30.98万",
             "原厂标配浩瀚星空顶 + 新一代 LV 分区调光天幕",
             "原厂标配智能感应自动门（4门无框+脚踢尾门）+ 16英寸 3.5K 旋转中控屏",
-            "标配 95kWh 12C 金砖（690km），可选 103kWh 麒麟（730km）及蝙蝠侠套装"
+            "标配 95kWh 12C 金砖（690km），可选 103kWh 麒麟（730km）、KW 绞牙及蝙蝠侠套装"
           ],
           standardOptions: ["autoDoor", "skyRoof"],
           wheelStandardTop: false,
@@ -1733,9 +1734,9 @@
             "原厂标配：浩瀚星空顶 + LV 分区调光天幕",
             "原厂标配：智能感应自动门（4门无框 + 脚踢尾门）",
             "原厂标配：16英寸 3.5K 向日葵旋转中控屏 + 8英寸后排娱乐屏",
-            "680kW 四驱 2.83s + 闭式双腔空气悬架 + 4680W 音响 + 副驾零重力"
+            "680kW 四驱 2.83s + 闭式双腔空气悬架 + 21寸四活塞 + 4680W 音响 + 副驾零重力"
           ],
-          insFactor: 1.15,
+          insFactor: 1.13,
           insNote: "27款四驱 Ultra+ · 自动门/星空顶/双腔空悬高配系数"
         }
       ],
@@ -1956,7 +1957,7 @@
           price: 0,
           swatch: "linear-gradient(135deg, #4a6b5c 0%, #243930 100%)",
           border: "#1e3a2f",
-          desc: "自然高级墨绿座舱（部分个性化搭配复刻初代绿色安全带）"
+          desc: "自然高级墨绿座舱，低调沉稳有质感"
         },
         {
           id: "star_purple",
@@ -1970,29 +1971,32 @@
       ],
       wheelBundles: [
         {
-          id: "std_27",
-          name: "原厂标配轮毂（19/21英寸依版型）",
-          desc: "2027款对应版型标配轮毂与原厂制动（免费标配）",
-          price: 0
+          id: "w21_brembo4_std",
+          name: "原厂标配：21英寸轮毂 + 四活塞卡钳",
+          desc: "2027款默认标配 21英寸运动轮毂并附带四活塞制动卡钳（颜值与制动兼顾，免费标配）",
+          price: 0,
+          priceLabel: "标配 ¥0"
         },
         {
-          id: "w21_brembo4_27",
-          name: "21英寸运动轮毂 + Brembo 四活塞卡钳",
-          desc: "21寸大轮毂升级 + Brembo 四活塞高性能卡钳（参考选装价）",
-          price: 5000
+          id: "w19_downgrade",
+          name: "19英寸舒适长续航轮毂（免费降级）",
+          desc: "免费降级为 19英寸轮毂（255/55 R19 厚胎壁，续航更长、滤震更软、换胎成本更低；不含四活塞大卡钳）",
+          price: 0,
+          priceLabel: "免费降级 ¥0"
         },
         {
           id: "w22_brembo6_27",
           name: "22英寸锻造轮毂 + Brembo 六活塞卡钳",
-          desc: "22寸暗影黑/星辉锻造轮毂 + Brembo 六活塞大尺寸打孔盘（参考选装价）",
-          price: 14000
+          desc: "升级 22英寸锻造大轮毂 + Brembo 六活塞高性能制动卡钳与大尺寸刹车盘（参考选装价，待 1.8 公布实价）",
+          price: 14000,
+          priceLabel: "升级 +¥14,000"
         }
       ],
       options: [
         {
           id: "kwCoilover",
-          name: "原厂 KW 高性能绞牙避震（Ultra/Ultra+ 专属）",
-          desc: "001 FR 同源原厂定制 KW 绞牙避震（16段回弹/12段压缩/35mm高度可调，待1.8公布实价，暂参考）",
+          name: "原厂 KW 高性能绞牙避震（Ultra / Ultra+ 四驱专属）",
+          desc: "001 FR 同源原厂定制 KW 绞牙避震（16段回弹/12段压缩/35mm高度可调，待 1.8 公布正式选装价，暂参考）",
           price: 20000,
           taxable: true,
           priceTbd: true,
@@ -2006,17 +2010,9 @@
           taxable: true
         },
         {
-          id: "greenBelt",
-          name: "初代复刻 · 运动绿色安全带",
-          desc: "2027款个性化细节复刻元素（预计免费或低价选装，具体以 1.8 选配器为准）",
-          price: 0,
-          taxable: true,
-          priceTbd: true
-        },
-        {
           id: "autoDoor",
           name: "智能感应自动门套装",
-          desc: "4门感应式无框自动门 + 脚踢式感应电动尾门（Ultra+ 原厂标配；常规选装参考 ¥16,000）",
+          desc: "4门感应式无框自动门 + 脚踢式感应电动尾门（Ultra+ 原厂标配；常规选装参考，待 1.8 公布最终价）",
           price: 16000,
           taxable: true,
           priceTbd: true
@@ -2024,7 +2020,7 @@
         {
           id: "skyRoof",
           name: "浩瀚星空顶 + LV 分区调光天幕",
-          desc: "新一代 LV 分区智能调光天幕 + 星空氛围（Ultra+ 原厂标配；常规选装参考 ¥20,000）",
+          desc: "新一代 LV 分区智能调光天幕 + 星空氛围（Ultra+ 原厂标配；常规选装参考，待 1.8 公布最终价）",
           price: 20000,
           taxable: true,
           priceTbd: true
@@ -2038,10 +2034,11 @@
         },
         {
           id: "fridge",
-          name: "智能冷暖恒温车载冰箱",
-          desc: "6.8L 容量 / -6℃~50℃ / 支持 App 离车控温（参考价）",
+          name: "智能冷暖恒温车载冰箱（选装参考）",
+          desc: "6.8L 容量 / -6℃~50℃ / App 离车控温（具体标配或选装口径以 1.8 正式上市配置表为准）",
           price: 2999,
-          taxable: true
+          taxable: true,
+          priceTbd: true
         },
         {
           id: "charger7kw",
@@ -2143,6 +2140,16 @@
         "闭式双腔空气悬架（85mm行程）+ CCD + 智能魔毯"
       ],
       highlightIdx: [1, 2]
+    },
+    {
+      label: "轮毂与制动卡钳（常规版）",
+      category: "chassis",
+      diff: false,
+      values: [
+        "标配 21寸轮毂 + 四活塞卡钳（可免费降级 19寸 / 升级 22寸六活塞）",
+        "标配 21寸轮毂 + 四活塞卡钳（可免费降级 19寸 / 升级 22寸六活塞）",
+        "标配 21寸轮毂 + 四活塞卡钳（可免费降级 19寸 / 升级 22寸六活塞）"
+      ]
     },
     {
       label: "原厂 KW 绞牙避震",
@@ -2274,7 +2281,7 @@
     trimId: "27_max",
     lastTrim2027: "27_max",
     lastTrim2026: "95awd",
-    basePrice: 259800,
+    basePrice: 249800,
     battery27Id: "bat_95",
     battery27UpgradePrice: 20000,
     batman27Id: "none",
@@ -2288,7 +2295,7 @@
     newBuyRegionKey: "xian",
     oldCarValue: 0,
     scrapSalvage: 0,
-    wheelBundleId: "std_27",
+    wheelBundleId: "w21_brembo4_std",
     paintId: "white",
     paintDrawerOpen: false,
     selectedOptions: new Set(),
@@ -3360,15 +3367,23 @@
       state.wheelBundleId = bundles[0].id;
     }
 
+    const wbTitle = document.getElementById("wheelBundleTitle");
+    if (wbTitle) {
+      wbTitle.textContent = is2027Mode()
+        ? "轮毂 + 制动卡钳配置（2027款标配 21寸+四活塞 · 支持免费降级 19寸 或 升级 22寸六活塞）"
+        : "轮毂 + Brembo 制动卡钳套装（2026款官方打包三选一）";
+    }
+
     container.innerHTML = bundles.map((wb) => {
       const active = state.wheelBundleId === wb.id;
+      const label = wb.priceLabel || (wb.price === 0 ? "¥0" : "+" + fmtCurrency(wb.price));
       return `
         <button type="button" class="wheel-bundle-card ${active ? "active" : ""}" data-wheel-bundle="${wb.id}">
           <div>
             <strong>${wb.name}</strong>
             <span class="wb-desc">${wb.desc}</span>
           </div>
-          <span class="wb-price">${wb.price === 0 ? "¥0" : "+" + fmtCurrency(wb.price)}</span>
+          <span class="wb-price">${label}</span>
         </button>
       `;
     }).join("");
@@ -3521,7 +3536,6 @@
       if ((trim.standardOptions || []).includes(opt.id)) return false;
       if (opt.requiresKW && !trim.supportsKW) return false;
       if (batmanActive && opt.id === "contrastRoof") return false;
-      if (batmanActive && opt.id === "greenBelt") return false;
       return true;
     });
 
@@ -4146,6 +4160,8 @@
       if (wb && wb.price > 0) {
         taxableOptionsSum += wb.price;
         pickedOptionNames.push(`${wb.name}(${fmtCurrency(wb.price)})`);
+      } else if (wb && wb.id === "w19_downgrade") {
+        pickedOptionNames.push(`19英寸舒适长续航轮毂(免费降级 ¥0)`);
       }
     }
 
