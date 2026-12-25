@@ -4659,7 +4659,7 @@
     const landingTitle = document.getElementById("sumLandingTitle");
     const landingFormula = document.getElementById("sumLandingFormula");
     const landingNote = document.getElementById("sumLandingNote");
-    const noThrLabel = is2027 ? "小订+首发直减" : "官方直减";
+    const noThrLabel = is27 ? "小订+首发直减" : "官方直减";
     const noThrNote = noThresholdDiscount > 0 ? `已含${noThrLabel} -${fmtCurrency(noThresholdDiscount)}` : `未计入${noThrLabel}`;
 
     if (plan.isCash) {
