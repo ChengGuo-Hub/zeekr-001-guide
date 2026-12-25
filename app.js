@@ -5422,6 +5422,7 @@
       .filter(Boolean);
     const navAnchors = Array.from(document.querySelectorAll(".nav-links a"));
     const mtabAnchors = Array.from(document.querySelectorAll(".mobile-tabbar .mtab-item"));
+    const sideTocAnchors = Array.from(document.querySelectorAll("#sideTocNav .stn-item[data-toc]"));
 
     if ("IntersectionObserver" in window && sections.length) {
       const obs = new IntersectionObserver(
@@ -5435,12 +5436,52 @@
               mtabAnchors.forEach((a) => {
                 a.classList.toggle("active", a.dataset.mtab === id);
               });
+              sideTocAnchors.forEach((a) => {
+                a.classList.toggle("active", a.dataset.toc === id);
+              });
             }
           });
         },
         { rootMargin: "-25% 0px -60% 0px" }
       );
       sections.forEach((sec) => obs.observe(sec));
+    }
+
+    // 左侧下方超窄快速导航栏：实时滚动进度条 + 移动端折叠展开交互
+    const sideTocNav = document.getElementById("sideTocNav");
+    const sideTocMobileBtn = document.getElementById("sideTocMobileBtn");
+    const sideTocProgressBar = document.getElementById("sideTocProgressBar");
+
+    const updateSideTocProgress = () => {
+      if (!sideTocProgressBar) return;
+      const doc = document.documentElement;
+      const scrollMax = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / scrollMax));
+      sideTocProgressBar.style.height = `${Math.max(10, Math.round(ratio * 100))}%`;
+    };
+    updateSideTocProgress();
+    window.addEventListener("scroll", updateSideTocProgress, { passive: true });
+    window.addEventListener("resize", updateSideTocProgress, { passive: true });
+
+    if (sideTocNav && sideTocMobileBtn) {
+      const setTocOpen = (open) => {
+        sideTocNav.classList.toggle("is-mobile-open", open);
+        sideTocMobileBtn.setAttribute("aria-expanded", String(open));
+      };
+      sideTocMobileBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setTocOpen(!sideTocNav.classList.contains("is-mobile-open"));
+      });
+      document.addEventListener("click", (e) => {
+        if (sideTocNav.classList.contains("is-mobile-open") && !sideTocNav.contains(e.target)) {
+          setTocOpen(false);
+        }
+      });
+      sideTocNav.querySelectorAll(".stn-item").forEach((link) => {
+        link.addEventListener("click", () => {
+          setTocOpen(false);
+        });
+      });
     }
   }
 
