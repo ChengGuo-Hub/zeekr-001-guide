@@ -1595,8 +1595,8 @@
           date: "2026-12-24",
           tag: "标配升级",
           tagType: "green",
-          title: "21寸+四活塞/副驾零重力/4680W音响全系下放 + 新增「哑光岩灰」与「冰川灰」",
-          summary: "常规版标配 21英寸轮毂+四活塞卡钳（支持免费降级 19寸长续航轮毂，或升级 22寸锻造+Brembo六活塞），全系标配副驾零重力、全车 3D 按摩、29扬 4680W 音响、Thor-U 700TOPS 智驾；9款车漆新增哑光岩灰、5款免费内饰新增冰川灰，四驱版支持原厂选装 KW 绞牙避震。"
+          title: "21寸+四活塞/4680W音响全系下放 · 零重力/伊姆斯躺椅互斥选配 & 9车漆5内饰",
+          summary: "常规版标配 21英寸轮毂+四活塞卡钳（支持免费降级 19寸，或升级 22寸锻造+Brembo六活塞）、全车 3D 按摩、29扬 4680W 音响与 Thor-U 700TOPS 智驾；提供「副驾零重力座椅」与后排「伊姆斯躺椅」互斥选配（二选一），四驱版可选原厂 KW 绞牙避震（选后取消标配双腔空悬），并支持 001 FR 同款碳纤维尾翼/后视镜选装。"
         },
         {
           id: "news-20261225-price-guess",
@@ -1657,17 +1657,17 @@
           summary: "标配 95度12C金砖(760km) · 后驱CCD · 选103度麒麟达810km(电耗13.6度)",
           highlights: [
             "对比26款减配为单电机后驱+95度金砖，起步价预计显著低于 26.98 万",
-            "标配 95kWh 12C 金砖（5.5min快充 · 760km），可选 103kWh 麒麟（810km）",
-            "标配 21寸轮毂+四活塞卡钳（可免费降19寸），副驾零重力+全车3D按摩+4680W音响",
-            "全系标配激光雷达 + 700TOPS Thor-U 智驾 + 全系可选蝙蝠侠限量套装"
+            "标配 95kWh 12C 金砖（1.32MW 5.5min快充 · 760km），可选 103kWh 麒麟（810km）",
+            "标配 21寸轮毂+四活塞卡钳（可免费降19寸）、全车3D按摩 + 29扬 4680W 音响",
+            "支持选配「副驾零重力」或「伊姆斯躺椅」（互斥二选一）及全系可选蝙蝠侠限量套装"
           ],
           standardOptions: [],
           wheelStandardTop: false,
           supportsKW: false,
           includedBadges: [
-            "全栈 900V 兆瓦智充（95度 12C 最快 5.5 分钟）+ 车内 220V / 6kW 外放电",
+            "全栈 900V 兆瓦智充（峰值 1.32MW · 95度 12C 最快 5.5 分钟）+ 220V/6kW 外放电",
             "标配 21英寸轮毂 + 四活塞卡钳（支持免费降级 19寸长续航轮毂）",
-            "副驾零重力座椅 + 全车座椅 3D 深层按摩 + 29扬 4680W 音响",
+            "全车座椅 3D 深层按摩 + 前后通风加热 + 29扬 4680W 音响 + 39.3寸 AR-HUD",
             "激光雷达 + 英伟达 Thor-U 700TOPS 智驾 + CCD 电磁减振 + 智能魔毯"
           ],
           insFactor: 0.94,
@@ -1698,10 +1698,10 @@
           wheelStandardTop: false,
           supportsKW: true,
           includedBadges: [
-            "680kW 双电机四驱（2.83s 破百）+ 闭式双腔空气悬架（85mm行程）",
+            "680kW 双电机四驱（2.83s 破百）+ 闭式双腔空气悬架（85mm行程，选KW绞牙将取消）",
             "标配 21英寸轮毂 + 四活塞卡钳（可免费降 19寸 或 升级 22寸六活塞）",
-            "全栈 900V 兆瓦智充 + 副驾零重力 + 全车 3D 按摩 + 4680W 音响",
-            "激光雷达 + Thor-U 700TOPS + 支持原厂选装 KW 绞牙避震"
+            "全栈 900V 兆瓦智充 + 全车 3D 按摩 + 29扬 4680W 音响 + 39.3寸 AR-HUD",
+            "激光雷达 + Thor-U 700TOPS + 支持选配零重力/伊姆斯躺椅(二选一)及 KW 绞牙"
           ],
           insFactor: 1.05,
           insNote: "27款四驱 Ultra · 925马力四驱+双腔空悬系数"
@@ -1731,10 +1731,10 @@
           wheelStandardTop: false,
           supportsKW: true,
           includedBadges: [
-            "原厂标配：浩瀚星空顶 + LV 分区调光天幕",
+            "原厂标配：浩瀚星空顶（500颗星光）+ 水墨色 LV 分区调光天幕（10区10挡）",
             "原厂标配：智能感应自动门（4门无框 + 脚踢尾门）",
-            "原厂标配：16英寸 3.5K 向日葵旋转中控屏 + 8英寸后排娱乐屏",
-            "680kW 四驱 2.83s + 闭式双腔空气悬架 + 21寸四活塞 + 4680W 音响 + 副驾零重力"
+            "原厂标配：16英寸 3.5K 向日葵旋转中控屏 + 8英寸 2K 后排娱乐控制屏",
+            "680kW 四驱 2.83s + 闭式双腔空气悬架（选KW绞牙将取消）+ 21寸四活塞 + 4680W 音响"
           ],
           insFactor: 1.13,
           insNote: "27款四驱 Ultra+ · 自动门/星空顶/双腔空悬高配系数"
@@ -1994,13 +1994,34 @@
       ],
       options: [
         {
+          id: "zeroGravity",
+          name: "副驾零重力座椅（与伊姆斯躺椅互斥）",
+          desc: "前排副驾 146° 靠背最大躺角 + 120° 腰部零压角，一键深睡零压姿态（⚠️ 与后排「伊姆斯躺椅」不能同时选配；参考价待 1.8 公布）",
+          price: 6000,
+          taxable: true,
+          priceTbd: true,
+          exclusiveGroup: "comfortSeat",
+          mutexAlert: true
+        },
+        {
+          id: "eamesSeat",
+          name: "「伊姆斯躺椅」模式（与副驾零重力互斥）",
+          desc: "后排 125° 最大座椅躺角 + 4向电动超长腿托 + 2向电动脚踏 + 1002mm 腿部空间（⚠️ 与「副驾零重力座椅」不能同时选配；参考价待 1.8 公布）",
+          price: 6000,
+          taxable: true,
+          priceTbd: true,
+          exclusiveGroup: "comfortSeat",
+          mutexAlert: true
+        },
+        {
           id: "kwCoilover",
-          name: "原厂 KW 高性能绞牙避震（Ultra / Ultra+ 四驱专属）",
-          desc: "001 FR 同源原厂定制 KW 绞牙避震（16段回弹/12段压缩/35mm高度可调，待 1.8 公布正式选装价，暂参考）",
+          name: "原厂 KW 高性能绞牙避震（Ultra / Ultra+ 四驱专属 · 取消空悬）",
+          desc: "001 FR 同源原厂定制 KW 绞牙避震（16段回弹/12段压缩/35mm高度可调；⚠️ 选装后将取消原厂标配的闭式双腔空气悬架，参考价待 1.8 公布）",
           price: 20000,
           taxable: true,
           priceTbd: true,
-          requiresKW: true
+          requiresKW: true,
+          cancelsAirSusp: true
         },
         {
           id: "contrastRoof",
@@ -2008,6 +2029,22 @@
           desc: "个性双色车身外观（极夜黑/蝙蝠侠套装自带暗黑风格无需重复选装）",
           price: 2000,
           taxable: true
+        },
+        {
+          id: "carbonWing",
+          name: "001 FR 同款碳纤维风刃滑翔运动尾翼",
+          desc: "官方碳纤维运动尾翼，高速可为车身增加至多 134kg 下压力（选蝙蝠侠 Plus 版时已包含，不重复计费）",
+          price: 14000,
+          taxable: true,
+          includedInBatmanPlus: true
+        },
+        {
+          id: "carbonMirror",
+          name: "001 FR 同款碳纤维轻量化外后视镜壳体",
+          desc: "官方轻量化真碳纤维后视镜壳体（选蝙蝠侠 Plus 版时已包含，不重复计费）",
+          price: 8000,
+          taxable: true,
+          includedInBatmanPlus: true
         },
         {
           id: "autoDoor",
@@ -2019,8 +2056,8 @@
         },
         {
           id: "skyRoof",
-          name: "浩瀚星空顶 + LV 分区调光天幕",
-          desc: "新一代 LV 分区智能调光天幕 + 星空氛围（Ultra+ 原厂标配；常规选装参考，待 1.8 公布最终价）",
+          name: "浩瀚星空顶 + 水墨色 LV 分区调光天幕",
+          desc: "500颗独立星光 + 10区10挡调光天幕（Ultra+ 原厂标配；常规选装参考，待 1.8 公布最终价）",
           price: 20000,
           taxable: true,
           priceTbd: true
@@ -2157,8 +2194,8 @@
       diff: true,
       values: [
         "不支持",
-        "支持原厂选装（16段回弹/12段压缩/35mm高度）",
-        "支持原厂选装（16段回弹/12段压缩/35mm高度）"
+        "支持原厂选装（⚠️ 选装后取消标配闭式双腔空气悬架）",
+        "支持原厂选装（⚠️ 选装后取消标配闭式双腔空气悬架）"
       ],
       goldIdx: [1, 2]
     },
@@ -2175,13 +2212,23 @@
 
     { group: "座舱豪华与个性化选装", category: "luxury" },
     {
-      label: "零重力座椅与按摩音响",
+      label: "座椅舒适选配（零重力 / 伊姆斯互斥）",
       category: "luxury",
       diff: false,
       values: [
-        "全系标配：副驾零重力(146°躺角) + 全车3D深层按摩 + 29扬4680W音响",
-        "全系标配：副驾零重力(146°躺角) + 全车3D深层按摩 + 29扬4680W音响",
-        "全系标配：副驾零重力(146°躺角) + 全车3D深层按摩 + 29扬4680W音响"
+        "标配全车 3D 深层按摩+通风加热；可选「副驾零重力(146°)」或后排「伊姆斯躺椅(125°+腿托脚踏)」（互斥二选一）",
+        "标配全车 3D 深层按摩+通风加热；可选「副驾零重力(146°)」或后排「伊姆斯躺椅(125°+腿托脚踏)」（互斥二选一）",
+        "标配全车 3D 深层按摩+通风加热；可选「副驾零重力(146°)」或后排「伊姆斯躺椅(125°+腿托脚踏)」（互斥二选一）"
+      ]
+    },
+    {
+      label: "音响与四屏全景交互",
+      category: "luxury",
+      diff: false,
+      values: [
+        "全系标配：29扬 4680W 海豚音剧院级音响 + 39.3寸 20,000尼特 AR-HUD + 8寸 2K 后排屏",
+        "全系标配：29扬 4680W 海豚音剧院级音响 + 39.3寸 20,000尼特 AR-HUD + 8寸 2K 后排屏",
+        "全系标配：29扬 4680W 海豚音剧院级音响 + 39.3寸 20,000尼特 AR-HUD + 16寸 3.5K 旋转屏 + 8寸后排屏"
       ]
     },
     {
@@ -2344,6 +2391,60 @@
     el.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  // 选配互斥 / 取消标配确认弹窗控制器
+  let modalConfirmCallback = null;
+  let modalCancelCallback = null;
+
+  function closeConfigConfirmModal(triggerCancel = false) {
+    const backdrop = document.getElementById("configConfirmModal");
+    if (backdrop) backdrop.hidden = true;
+    document.body.classList.remove("modal-open");
+    const cancelCb = modalCancelCallback;
+    modalConfirmCallback = null;
+    modalCancelCallback = null;
+    if (triggerCancel && typeof cancelCb === "function") cancelCb();
+  }
+
+  function openConfigConfirmModal({
+    icon = "⚠️",
+    tag = "选配规则提示",
+    title = "请确认选配变更",
+    bodyHtml = "",
+    confirmText = "确认选装",
+    cancelText = "取消",
+    isWarn = false,
+    onConfirm = null,
+    onCancel = null
+  }) {
+    const backdrop = document.getElementById("configConfirmModal");
+    const iconEl = document.getElementById("ccmIcon");
+    const tagEl = document.getElementById("ccmTag");
+    const titleEl = document.getElementById("ccmTitle");
+    const bodyEl = document.getElementById("ccmBody");
+    const confirmBtn = document.getElementById("ccmConfirmBtn");
+    const cancelBtn = document.getElementById("ccmCancelBtn");
+    if (!backdrop) {
+      if (typeof onConfirm === "function") onConfirm();
+      return;
+    }
+
+    if (iconEl) iconEl.textContent = icon;
+    if (tagEl) {
+      tagEl.textContent = tag;
+      tagEl.classList.toggle("is-warn", isWarn);
+    }
+    if (titleEl) titleEl.textContent = title;
+    if (bodyEl) bodyEl.innerHTML = bodyHtml;
+    if (confirmBtn) confirmBtn.textContent = confirmText;
+    if (cancelBtn) cancelBtn.textContent = cancelText;
+
+    modalConfirmCallback = onConfirm;
+    modalCancelCallback = onCancel;
+    backdrop.hidden = false;
+    document.body.classList.add("modal-open");
+    confirmBtn?.focus();
   }
 
   async function copyText(text, successMsg) {
@@ -3205,11 +3306,15 @@
     state.batman27Id = pkg.id;
 
     if (pkg.id !== "none") {
-      // 蝙蝠侠套装限定专属极夜黑 / 哑光岩灰，且清除重复的撞色车顶
+      // 蝙蝠侠套装限定专属极夜黑 / 哑光岩灰，且清除重复的撞色车顶；Plus 版自动清除重复的碳纤维尾翼/后视镜壳
       if (!pkg.allowedPaints?.includes(state.paintId)) {
         state.paintId = "matte_rock_gray";
       }
       state.selectedOptions.delete("contrastRoof");
+      if (pkg.includesCarbon) {
+        state.selectedOptions.delete("carbonWing");
+        state.selectedOptions.delete("carbonMirror");
+      }
     }
 
     renderBatmanPicker();
@@ -3332,9 +3437,10 @@
     const bm = getCurrentBatmanPackage();
     const includedByBatman = Boolean(bm && bm.includesWheel);
 
-    // 1) 渲染当前版本原厂已标配的高阶配置摘要条
+    // 1) 渲染当前版本原厂已标配的高阶配置摘要条（若选装了 KW 绞牙避震，实时标出原标配双腔空悬已取消）
     if (includedBar && includedTags) {
       const badges = trim.includedBadges || [];
+      const kwSelected = is2027Mode() && state.selectedOptions.has("kwCoilover") && trim.supportsKW;
       if (badges.length > 0) {
         includedBar.hidden = false;
         if (includedTitle) {
@@ -3344,7 +3450,12 @@
             : "当前版本原厂自带高阶核心配置（无需加装）：";
         }
         includedTags.innerHTML = badges
-          .map((txt) => `<span class="tib-tag">✓ ${txt}</span>`)
+          .map((txt) => {
+            if (kwSelected && txt.includes("闭式双腔空气悬架")) {
+              return `<span class="tib-tag is-cancelled">✕ 闭式双腔空气悬架（已因选装 KW 绞牙避震取消）</span>`;
+            }
+            return `<span class="tib-tag">✓ ${txt}</span>`;
+          })
           .join("");
       } else {
         includedBar.hidden = true;
@@ -3531,11 +3642,12 @@
     const currentPaint = paints.find((p) => p.id === state.paintId) || paints[0];
     const allOptions = getActiveOptions();
 
-    // 过滤当前车型原厂已标配项、非四驱不可选 KW 绞牙、以及蝙蝠侠套装自带的暗黑风格冲突项
+    // 过滤当前车型原厂已标配项、非四驱不可选 KW 绞牙、以及蝙蝠侠套装自带的冲突/已含项
     const availableOptions = allOptions.filter((opt) => {
       if ((trim.standardOptions || []).includes(opt.id)) return false;
       if (opt.requiresKW && !trim.supportsKW) return false;
       if (batmanActive && opt.id === "contrastRoof") return false;
+      if (bm && bm.includesCarbon && opt.includedInBatmanPlus) return false;
       return true;
     });
 
@@ -3566,12 +3678,18 @@
           ? "预计免费 ¥0"
           : `${opt.priceTbd && !is2027PricingPublished() ? "参考 " : ""}+${fmtCurrency(opt.price)}`;
 
+      const rulePill = opt.cancelsAirSusp
+        ? `<em class="opt-rule-pill is-warn">取消标配空悬</em>`
+        : opt.mutexAlert
+          ? `<em class="opt-rule-pill is-mutex">二选一互斥</em>`
+          : "";
+
       return `
         <label class="${cls}">
           <div class="opt-left">
             <input type="checkbox" data-opt-id="${opt.id}" ${isChecked ? "checked" : ""} ${blockedByPaint ? "disabled" : ""} />
             <div>
-              <span class="opt-name">${opt.name}</span>
+              <span class="opt-name">${opt.name}${rulePill}</span>
               <span class="opt-desc">${descText}</span>
             </div>
           </div>
@@ -3580,25 +3698,115 @@
       `;
     }).join("");
 
+    const commitOptionSelection = (id, pickedOpt) => {
+      if (pickedOpt && pickedOpt.exclusiveGroup) {
+        allOptions.forEach((o) => {
+          if (o.exclusiveGroup === pickedOpt.exclusiveGroup && o.id !== id) {
+            state.selectedOptions.delete(o.id);
+          }
+        });
+      }
+      state.selectedOptions.add(id);
+      renderWheelBundleGrid();
+      renderOptionsGrid();
+      recalculate();
+    };
+
     container.querySelectorAll("input[data-opt-id]").forEach((cb) => {
       cb.addEventListener("change", () => {
         if (cb.disabled) return;
         const id = cb.dataset.optId;
         const pickedOpt = allOptions.find((o) => o.id === id);
-        if (cb.checked) {
-          if (pickedOpt && pickedOpt.exclusiveGroup) {
-            allOptions.forEach((o) => {
-              if (o.exclusiveGroup === pickedOpt.exclusiveGroup && o.id !== id) {
-                state.selectedOptions.delete(o.id);
+
+        if (!cb.checked) {
+          state.selectedOptions.delete(id);
+          renderWheelBundleGrid();
+          renderOptionsGrid();
+          recalculate();
+          if (pickedOpt?.cancelsAirSusp) {
+            showToast("已取消 KW 绞牙避震，恢复原厂标配闭式双腔空气悬架");
+          }
+          return;
+        }
+
+        // 规则弹窗 1：选装 KW 高性能绞牙避震将取消原厂标配闭式双腔空气悬架
+        if (pickedOpt && pickedOpt.cancelsAirSusp) {
+          cb.checked = false;
+          openConfigConfirmModal({
+            icon: "⚠️",
+            tag: "底盘变更提醒",
+            title: "选装 KW 高性能绞牙避震将取消标配空悬",
+            isWarn: true,
+            confirmText: "确认选装（取消空悬）",
+            cancelText: "取消（保留双腔空悬）",
+            bodyHtml: `
+              <p>您当前所选的 <strong>${trim.shortName}</strong> 原厂标配 <strong>闭式双腔空气悬架（支持 85mm 高度调节及智能魔毯功能）</strong>。</p>
+              <div class="ccm-callout is-warn">
+                <strong>重要提示：</strong>勾选 <strong>原厂 KW 高性能绞牙避震</strong> 后，车辆将<strong>直接替换并取消标配的闭式双腔空气悬架</strong>（不再具备一键车高升降与空悬魔毯功能），改为纯机械赛道级可调绞牙减振器（16段回弹 / 12段压缩 / 35mm车高机械调节）。
+              </div>
+              <p>是否确认取消标配空气悬架并选装 KW 高性能绞牙避震？</p>
+            `,
+            onConfirm: () => {
+              commitOptionSelection(id, pickedOpt);
+              showToast("已选装 KW 高性能绞牙避震（原标配双腔空气悬架已取消）");
+            }
+          });
+          return;
+        }
+
+        // 规则弹窗 2：副驾零重力座椅 与 后排「伊姆斯躺椅」模式不能同时选配
+        if (pickedOpt && pickedOpt.mutexAlert && pickedOpt.exclusiveGroup) {
+          const conflictingOpt = allOptions.find(
+            (o) => o.exclusiveGroup === pickedOpt.exclusiveGroup && o.id !== id && state.selectedOptions.has(o.id)
+          );
+          const otherOpt = allOptions.find(
+            (o) => o.exclusiveGroup === pickedOpt.exclusiveGroup && o.id !== id
+          );
+          cb.checked = false;
+
+          if (conflictingOpt) {
+            openConfigConfirmModal({
+              icon: "🔄",
+              tag: "座椅选配互斥",
+              title: "伊姆斯躺椅与副驾零重力座椅不能同时选配",
+              isWarn: true,
+              confirmText: `确认替换为「${pickedOpt.id === "zeroGravity" ? "副驾零重力" : "伊姆斯躺椅"}」`,
+              cancelText: "保留当前已选项",
+              bodyHtml: `
+                <p>受副驾座椅结构及后排腿托脚踏空间布局限制，<strong>「副驾零重力座椅」</strong>与<strong>「伊姆斯躺椅」模式</strong>属于互斥配置，<strong>无法同时选配</strong>。</p>
+                <div class="ccm-callout">
+                  继续确认后，将自动取消您已选的 <strong>${conflictingOpt.name}</strong>，并切换为 <strong>${pickedOpt.name}</strong>。
+                </div>
+              `,
+              onConfirm: () => {
+                commitOptionSelection(id, pickedOpt);
+                showToast(`已切换为「${pickedOpt.id === "zeroGravity" ? "副驾零重力座椅" : "伊姆斯躺椅模式"}」（已自动取消另一互斥项）`);
+              }
+            });
+          } else {
+            openConfigConfirmModal({
+              icon: "💡",
+              tag: "座椅互斥规则提示",
+              title: "提示：伊姆斯躺椅与副驾零重力不可同时选配",
+              isWarn: false,
+              confirmText: "知道了，确认选装",
+              cancelText: "暂不选装",
+              bodyHtml: `
+                <p>您正在勾选 <strong>${pickedOpt.name}</strong>。</p>
+                <div class="ccm-callout">
+                  <strong>官方互斥规则告知：</strong><strong>「副驾零重力座椅」</strong>与后排<strong>「伊姆斯躺椅」模式</strong>不能同时选配（仅可二选一）。若后续再勾选「${otherOpt ? otherOpt.name : "另一项"}」，系统将提示并自动替换当前选择。
+                </div>
+              `,
+              onConfirm: () => {
+                commitOptionSelection(id, pickedOpt);
+                showToast(`已选装「${pickedOpt.id === "zeroGravity" ? "副驾零重力座椅" : "伊姆斯躺椅模式"}」（与另一项互斥）`);
               }
             });
           }
-          state.selectedOptions.add(id);
-        } else {
-          state.selectedOptions.delete(id);
+          return;
         }
-        renderOptionsGrid();
-        recalculate();
+
+        commitOptionSelection(id, pickedOpt);
       });
     });
   }
@@ -4195,10 +4403,12 @@
     activeOptions.forEach((opt) => {
       if ((trim.standardOptions || []).includes(opt.id)) return;
       if (opt.requiresKW && !trim.supportsKW) return;
-      if (batmanActive && (opt.id === "contrastRoof" || opt.id === "greenBelt")) return;
+      if (batmanActive && opt.id === "contrastRoof") return;
+      if (bm && bm.includesCarbon && opt.includedInBatmanPlus) return;
       if (opt.id === "contrastRoof" && !(trim.standardOptions || []).includes("paint") && !currentPaint.allowContrastRoof) return;
       if (state.selectedOptions.has(opt.id)) {
-        pickedOptionNames.push(`${opt.name}(${opt.price === 0 ? "免费" : fmtCurrency(opt.price)})`);
+        const extraTag = opt.cancelsAirSusp ? "·取消原标配空悬" : "";
+        pickedOptionNames.push(`${opt.name}(${opt.price === 0 ? "免费" : fmtCurrency(opt.price)}${extraTag})`);
         if (opt.taxable) taxableOptionsSum += opt.price;
         else nonTaxableOptionsSum += opt.price;
       }
@@ -4439,6 +4649,9 @@
         interiorLabel,
         batmanActive ? `🦇 ${bm.shortName}` : "常规外观"
       ];
+      if (state.selectedOptions.has("zeroGravity")) tags.push("副驾零重力座椅");
+      if (state.selectedOptions.has("eamesSeat")) tags.push("伊姆斯躺椅模式");
+      if (state.selectedOptions.has("kwCoilover") && trim.supportsKW) tags.push("⚙ KW绞牙(取消空悬)");
       dashPresetTags.innerHTML = tags.map((t) => `<span class="dps-tag">${t}</span>`).join("");
       if (dashTbdNote) {
         dashTbdNote.textContent = pub27
@@ -4835,6 +5048,27 @@
     // 分享本页
     document.getElementById("sharePageBtn")?.addEventListener("click", () => {
       copyText(window.location.href, "已复制本攻略网页链接，可直接发给车友浏览！");
+    });
+
+    // 选配互斥 / 取消空悬确认弹窗交互绑定
+    document.getElementById("ccmConfirmBtn")?.addEventListener("click", () => {
+      const cb = modalConfirmCallback;
+      closeConfigConfirmModal(false);
+      if (typeof cb === "function") cb();
+    });
+    document.getElementById("ccmCancelBtn")?.addEventListener("click", () => {
+      closeConfigConfirmModal(true);
+    });
+    document.getElementById("configConfirmModal")?.addEventListener("click", (e) => {
+      if (e.target && e.target.id === "configConfirmModal") {
+        closeConfigConfirmModal(true);
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      const modal = document.getElementById("configConfirmModal");
+      if (e.key === "Escape" && modal && !modal.hidden) {
+        closeConfigConfirmModal(true);
+      }
     });
 
     // 新旧款车型年代全局切换（顶部年代栏 + 计算器内切换胶囊 + 旧款提示条按钮）

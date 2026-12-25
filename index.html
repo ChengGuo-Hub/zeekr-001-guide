@@ -6,7 +6,7 @@
   <title>极氪 001 购车全攻略｜2027款小订最新动态・蝙蝠侠套装选配・新旧款配置对比・落地计算器</title>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta name="description" content="极氪001新旧款全攻略：2027款已开启小订（2000抵7000）、蝙蝠侠限量套装双方案、95度12C/103度810km、9车漆5内饰选配预设、1月8日10点大定/19点上市直播倒计时，支持一键切换2026款焕新版配置与每日刷新的国补/区补/车险金融落地计算器。" />
-  <link rel="stylesheet" href="styles.css?v=2026122502" />
+  <link rel="stylesheet" href="styles.css?v=2026122503" />
 </head>
 <body>
   <!-- 顶部吸顶导航 -->
@@ -68,7 +68,7 @@
               <span class="pob-benefit-pill" id="presaleBenefitPill">2,000元意向金 抵 7,000元尾款</span>
             </div>
             <p class="pob-highlights" id="presaleOpenDesc">
-              常规版型精简为 <strong>Max / Ultra / Ultra+</strong> 三档，全系标配 <strong>95度 12C 金砖电池（5.5分钟快充）</strong> 与 <strong>副驾零重力</strong>，同步推出全系可选 <strong>蝙蝠侠限量套装（标准版 / Plus版）</strong>。
+              常规版型精简为 <strong>Max / Ultra / Ultra+</strong> 三档，全系标配 <strong>95度 12C 金砖电池（5.5分钟快充）</strong> 与 <strong>21寸轮毂+四活塞</strong>，可选 <strong>副驾零重力/伊姆斯躺椅(二选一)</strong> 与全系可选 <strong>蝙蝠侠限量套装（标准版 / Plus版）</strong>。
             </p>
           </div>
           <div class="cd-status-bar">
@@ -1375,9 +1375,29 @@
     </nav>
   </div>
 
+  <!-- 选配互斥 / 取消标配确认弹窗（伊姆斯躺椅 vs 副驾零重力互斥、KW绞牙取消双腔空悬提示） -->
+  <div class="config-modal-backdrop" id="configConfirmModal" role="dialog" aria-modal="true" aria-labelledby="ccmTitle" hidden>
+    <div class="config-modal-card">
+      <div class="ccm-head">
+        <span class="ccm-icon" id="ccmIcon">⚠️</span>
+        <div>
+          <span class="ccm-tag" id="ccmTag">选配规则提示</span>
+          <h3 id="ccmTitle">选配互斥确认</h3>
+        </div>
+      </div>
+      <div class="ccm-body" id="ccmBody">
+        选配内容提示
+      </div>
+      <div class="ccm-foot">
+        <button type="button" class="btn-ghost ccm-btn-cancel" id="ccmCancelBtn">取消</button>
+        <button type="button" class="btn-primary ccm-btn-confirm" id="ccmConfirmBtn">确认选装</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 全局 Toast 提示 -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=2026122502"></script>
+  <script src="app.js?v=2026122503"></script>
 </body>
 </html>
