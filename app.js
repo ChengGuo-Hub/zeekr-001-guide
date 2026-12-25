@@ -5475,7 +5475,57 @@
     }
   }
 
+  function initThemeSwitcher() {
+    const dock = document.getElementById("themeSwitcherDock");
+    if (!dock) return;
+    const buttons = Array.from(dock.querySelectorAll("[data-theme-pick]"));
+    const STORAGE_KEY = "zeekr001_page_theme";
+
+    const applyTheme = (mode, silent) => {
+      const normalized = mode === "batman" ? "batman" : "normal";
+      if (normalized === "batman") {
+        document.documentElement.setAttribute("data-theme", "batman");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      buttons.forEach((btn) => {
+        const isOn = btn.dataset.themePick === normalized;
+        btn.classList.toggle("active", isOn);
+        btn.setAttribute("aria-pressed", String(isOn));
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY, normalized);
+      } catch (e) {}
+      if (!silent) {
+        showToast(
+          normalized === "batman"
+            ? "已切换为「DC 蝙蝠侠黑黄主题」"
+            : "已切回「普通默认风格」"
+        );
+      }
+    };
+
+    const initial =
+      document.documentElement.getAttribute("data-theme") === "batman"
+        ? "batman"
+        : "normal";
+    applyTheme(initial, true);
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.themePick;
+        const curr =
+          document.documentElement.getAttribute("data-theme") === "batman"
+            ? "batman"
+            : "normal";
+        if (next === curr) return;
+        applyTheme(next, false);
+      });
+    });
+  }
+
   function init() {
+    initThemeSwitcher();
     initHeroGallery();
     startCountdowns();
     render2027IntelligenceHub();

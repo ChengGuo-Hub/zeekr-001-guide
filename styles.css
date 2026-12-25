@@ -5472,3 +5472,629 @@ body.modal-open {
     text-align: center;
   }
 }
+
+
+/* =====================================================================
+   右下角悬浮风格切换器（普通 / 蝙蝠侠） & DC 蝙蝠侠黑黄一体化全站主题
+   ===================================================================== */
+
+.brand-batman-badge {
+  display: none;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #f5c400;
+  color: #06070a;
+  line-height: 1.3;
+}
+
+.floating-theme-dock {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 98;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ftd-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #64748b;
+  padding: 0 5px 0 9px;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.ftd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.22s ease;
+}
+
+.ftd-btn:hover {
+  color: #0f172a;
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.ftd-btn.active[data-theme-pick="normal"] {
+  background: #0f172a;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.24);
+}
+
+.ftd-bat-icon {
+  width: 17px;
+  height: 10px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+/* ---------- DC 蝙蝠侠黑黄全站主题变量与无缝背景 ---------- */
+html[data-theme="batman"] {
+  color-scheme: dark;
+  --bg-page: #06070a;
+  --bg-alt: rgba(10, 12, 18, 0.56);
+  --bg-card: rgba(14, 17, 25, 0.86);
+  --bg-dark: #050608;
+  --bg-dark-elevated: #0e1118;
+  --bg-dark-card: #121620;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-on-dark: #f8fafc;
+  --text-on-dark-muted: #9ca3af;
+
+  --accent: #f5c400;
+  --accent-hover: #ffd400;
+  --accent-soft: rgba(245, 196, 0, 0.14);
+  --accent-border: rgba(245, 196, 0, 0.42);
+
+  --gold: #ffd400;
+  --gold-soft: rgba(245, 196, 0, 0.16);
+  --green: #34d399;
+  --green-soft: rgba(52, 211, 153, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+
+  --border-light: rgba(245, 196, 0, 0.18);
+  --border-strong: rgba(245, 196, 0, 0.34);
+  --border-dark: rgba(245, 196, 0, 0.22);
+
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-md: 0 12px 34px rgba(0, 0, 0, 0.58);
+}
+
+html[data-theme="batman"] body {
+  background-color: #06070a;
+  background-image: url("assets/batman-page-bg.jpg");
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--text-primary);
+}
+
+html[data-theme="batman"] .brand-batman-badge {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 右下角悬浮切换器 · 蝙蝠侠黑黄形态 */
+html[data-theme="batman"] .floating-theme-dock {
+  background: rgba(8, 10, 14, 0.92);
+  border-color: rgba(245, 196, 0, 0.65);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72), 0 0 22px rgba(245, 196, 0, 0.24);
+}
+
+html[data-theme="batman"] .ftd-label {
+  color: #9ca3af;
+}
+
+html[data-theme="batman"] .ftd-btn {
+  color: #cbd5e1;
+}
+
+html[data-theme="batman"] .ftd-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="batman"] .ftd-btn.active[data-theme-pick="batman"] {
+  background: linear-gradient(135deg, #ffd400, #e5ad00);
+  color: #06070a;
+  box-shadow: 0 2px 14px rgba(245, 196, 0, 0.48);
+}
+
+/* 顶栏与通用主按钮（黄底黑字高对比） */
+html[data-theme="batman"] .site-header {
+  background: rgba(6, 7, 10, 0.88);
+  border-bottom-color: rgba(245, 196, 0, 0.24);
+}
+
+html[data-theme="batman"] .nav-links a:hover,
+html[data-theme="batman"] .nav-links a.active {
+  color: #ffd400;
+  background: rgba(245, 196, 0, 0.14);
+}
+
+html[data-theme="batman"] .btn-primary {
+  background: linear-gradient(135deg, #ffd400, #e5ad00);
+  color: #06070a;
+  font-weight: 800;
+  box-shadow: 0 6px 20px rgba(245, 196, 0, 0.26);
+}
+
+html[data-theme="batman"] .btn-primary:hover {
+  background: linear-gradient(135deg, #ffe038, #f5c400);
+  box-shadow: 0 10px 26px rgba(245, 196, 0, 0.42);
+}
+
+html[data-theme="batman"] .btn-outline-light {
+  border-color: rgba(245, 196, 0, 0.44);
+  color: #fef08a;
+  background: rgba(6, 7, 10, 0.48);
+}
+
+html[data-theme="batman"] .btn-outline-light:hover {
+  background: rgba(245, 196, 0, 0.14);
+  border-color: #ffd400;
+  color: #ffffff;
+}
+
+html[data-theme="batman"] .btn-tiny {
+  background: rgba(16, 20, 29, 0.9);
+  border-color: rgba(245, 196, 0, 0.34);
+  color: #f8fafc;
+}
+
+html[data-theme="batman"] .btn-tiny:hover {
+  border-color: #ffd400;
+  color: #ffd400;
+}
+
+html[data-theme="batman"] code {
+  background: rgba(245, 196, 0, 0.14);
+  color: #fde68a;
+}
+
+/* Hero 首屏全幅 DC 蝙蝠侠壁纸（零白边，底部平滑衔接暗夜底纹） */
+html[data-theme="batman"] .hero-section {
+  background:
+    linear-gradient(180deg, rgba(5, 6, 8, 0.18) 0%, rgba(5, 6, 8, 0.08) 54%, rgba(6, 7, 10, 0.96) 100%),
+    url("assets/batman-hero-bg.jpg") center 24% / cover no-repeat;
+  border-bottom: 1px solid rgba(245, 196, 0, 0.18);
+}
+
+html[data-theme="batman"] .hero-bg-grid {
+  opacity: 0.25;
+  background-image: linear-gradient(rgba(245, 196, 0, 0.04) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(245, 196, 0, 0.04) 1px, transparent 1px);
+}
+
+html[data-theme="batman"] .live-pill {
+  background: rgba(8, 10, 14, 0.72);
+  border-color: rgba(245, 196, 0, 0.42);
+  color: #fef08a;
+}
+
+html[data-theme="batman"] .live-dot {
+  background: #ffd400;
+  box-shadow: 0 0 0 4px rgba(245, 196, 0, 0.28);
+}
+
+html[data-theme="batman"] .countdown-card {
+  background: rgba(8, 10, 15, 0.62);
+  border-color: rgba(245, 196, 0, 0.36);
+}
+
+html[data-theme="batman"] .countdown-presale {
+  background: linear-gradient(145deg, rgba(245, 196, 0, 0.12), rgba(8, 10, 15, 0.72));
+  border-color: rgba(245, 196, 0, 0.48);
+}
+
+html[data-theme="batman"] .cd-tag-orange,
+html[data-theme="batman"] .cd-tag-green {
+  background: rgba(245, 196, 0, 0.18);
+  color: #ffd400;
+  border-color: rgba(245, 196, 0, 0.44);
+}
+
+html[data-theme="batman"] .cd-unit {
+  background: rgba(5, 6, 8, 0.78);
+  border-color: rgba(245, 196, 0, 0.24);
+}
+
+html[data-theme="batman"] .cd-num,
+html[data-theme="batman"] .hl-val,
+html[data-theme="batman"] .hl-val small,
+html[data-theme="batman"] .msb-price,
+html[data-theme="batman"] .trim-price,
+html[data-theme="batman"] .pp-price {
+  color: #ffd400;
+}
+
+html[data-theme="batman"] .clf-badge {
+  background: #f5c400;
+  color: #06070a;
+}
+
+html[data-theme="batman"] .hero-eyebrow {
+  color: #f5c400;
+}
+
+html[data-theme="batman"] .hero-img-frame {
+  border-color: rgba(245, 196, 0, 0.46);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.68), 0 0 28px rgba(245, 196, 0, 0.14);
+}
+
+html[data-theme="batman"] .hero-thumb.active {
+  border-color: #ffd400;
+}
+
+html[data-theme="batman"] .tl-node.tl-active .tl-dot,
+html[data-theme="batman"] .tl-node.tl-done .tl-dot {
+  background: #ffd400;
+  box-shadow: 0 0 10px rgba(245, 196, 0, 0.55);
+}
+
+/* 各大区域容器透明/半透明衔接，确保 100vw 两侧完全融入蝙蝠水印壁纸、绝无白边 */
+html[data-theme="batman"] .section,
+html[data-theme="batman"] .news2027-section {
+  background: transparent;
+}
+
+html[data-theme="batman"] .section-alt {
+  background: rgba(8, 10, 16, 0.42);
+  border-top: 1px solid rgba(245, 196, 0, 0.12);
+  border-bottom: 1px solid rgba(245, 196, 0, 0.12);
+}
+
+html[data-theme="batman"] .model-year-bar-section {
+  background: rgba(8, 10, 16, 0.72);
+  border-bottom: 1px solid rgba(245, 196, 0, 0.2);
+}
+
+html[data-theme="batman"] .section-eyebrow {
+  color: #f5c400;
+}
+
+/* 暗夜玻璃卡片族（全面覆盖原白色卡片，保证高对比与统一黑黄美学） */
+html[data-theme="batman"] .myb-tab,
+html[data-theme="batman"] .myb-sync-status,
+html[data-theme="batman"] .news-card,
+html[data-theme="batman"] .price-pred-card,
+html[data-theme="batman"] .pp-row-card,
+html[data-theme="batman"] .price-notice-pill,
+html[data-theme="batman"] .info-strip-note,
+html[data-theme="batman"] .trim-card,
+html[data-theme="batman"] .table-card,
+html[data-theme="batman"] .decision-card,
+html[data-theme="batman"] .calc-block,
+html[data-theme="batman"] .guide-module,
+html[data-theme="batman"] .gm-card,
+html[data-theme="batman"] .xhs-toolbar,
+html[data-theme="batman"] .xhs-card,
+html[data-theme="batman"] .mobile-specs-wrap,
+html[data-theme="batman"] .mspec-row-card,
+html[data-theme="batman"] .config-modal-card,
+html[data-theme="batman"] .classic-banner {
+  background: rgba(14, 17, 25, 0.86);
+  border-color: rgba(245, 196, 0, 0.22);
+  color: #f8fafc;
+  backdrop-filter: blur(8px);
+}
+
+html[data-theme="batman"] .myb-tab:hover,
+html[data-theme="batman"] .trim-card:hover,
+html[data-theme="batman"] .news-card:hover,
+html[data-theme="batman"] .xhs-card:hover {
+  border-color: rgba(245, 196, 0, 0.56);
+  background: rgba(18, 22, 32, 0.92);
+}
+
+html[data-theme="batman"] .myb-tab.active,
+html[data-theme="batman"] .trim-card.is-featured,
+html[data-theme="batman"] .trim-card.is-selected {
+  border-color: rgba(245, 196, 0, 0.72);
+  background: linear-gradient(160deg, rgba(245, 196, 0, 0.11), rgba(13, 16, 24, 0.92));
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(245, 196, 0, 0.12);
+}
+
+html[data-theme="batman"] .myb-sync-status strong {
+  color: #6ee7b7;
+}
+
+html[data-theme="batman"] .myb-sync-status small {
+  color: #a7f3d0;
+}
+
+html[data-theme="batman"] .nc-tag {
+  background: rgba(245, 196, 0, 0.16);
+  color: #ffd400;
+  border: 1px solid rgba(245, 196, 0, 0.32);
+}
+
+html[data-theme="batman"] .nc-tag-green {
+  background: rgba(52, 211, 153, 0.16);
+  color: #6ee7b7;
+  border-color: rgba(52, 211, 153, 0.34);
+}
+
+html[data-theme="batman"] .trim-card-badge,
+html[data-theme="batman"] .th-badge,
+html[data-theme="batman"] .tib-tag,
+html[data-theme="batman"] .wc-badge,
+html[data-theme="batman"] .irr-inline-tag {
+  background: rgba(245, 196, 0, 0.16);
+  color: #ffd400;
+  border-color: rgba(245, 196, 0, 0.36);
+}
+
+html[data-theme="batman"] .trim-pick-btn,
+html[data-theme="batman"] .btn-load-more,
+html[data-theme="batman"] .copy-script-btn,
+html[data-theme="batman"] .mini-btn {
+  background: rgba(22, 26, 38, 0.92);
+  border-color: rgba(245, 196, 0, 0.36);
+  color: #fde68a;
+}
+
+html[data-theme="batman"] .trim-pick-btn:hover,
+html[data-theme="batman"] .btn-load-more:hover,
+html[data-theme="batman"] .copy-script-btn:hover,
+html[data-theme="batman"] .mini-btn:hover {
+  background: #f5c400;
+  border-color: #f5c400;
+  color: #06070a;
+}
+
+/* 筛选胶囊、标签页与开关 */
+html[data-theme="batman"] .pill,
+html[data-theme="batman"] .toggle-chip,
+html[data-theme="batman"] .sort-pill,
+html[data-theme="batman"] .guide-tab,
+html[data-theme="batman"] .year-pill,
+html[data-theme="batman"] .exc-tab,
+html[data-theme="batman"] .mspec-trim-pill,
+html[data-theme="batman"] .calc-year-switcher,
+html[data-theme="batman"] .mspec-mode-tabs {
+  background: rgba(16, 20, 30, 0.88);
+  border-color: rgba(245, 196, 0, 0.24);
+  color: #cbd5e1;
+}
+
+html[data-theme="batman"] .pill:hover,
+html[data-theme="batman"] .sort-pill:hover,
+html[data-theme="batman"] .guide-tab:hover,
+html[data-theme="batman"] .year-pill:hover,
+html[data-theme="batman"] .exc-tab:hover,
+html[data-theme="batman"] .mspec-trim-pill:hover {
+  border-color: rgba(245, 196, 0, 0.56);
+  color: #ffd400;
+}
+
+html[data-theme="batman"] .pill.active,
+html[data-theme="batman"] .sort-pill.active,
+html[data-theme="batman"] .guide-tab.active,
+html[data-theme="batman"] .year-pill.active,
+html[data-theme="batman"] .exc-tab.active,
+html[data-theme="batman"] .cys-btn.active,
+html[data-theme="batman"] .mspec-mode-btn.active,
+html[data-theme="batman"] .mspec-trim-pill.active {
+  background: linear-gradient(135deg, #ffd400, #e5ad00);
+  border-color: #ffd400;
+  color: #06070a;
+  font-weight: 800;
+}
+
+/* 配置对比表格（暗夜高对比 + 固定首列无透底） */
+html[data-theme="batman"] .spec-table thead th,
+html[data-theme="batman"] .spec-table thead .sticky-col {
+  background: #10141e;
+  color: #ffd400;
+  border-color: rgba(245, 196, 0, 0.22);
+}
+
+html[data-theme="batman"] .spec-table td,
+html[data-theme="batman"] .spec-table .sticky-col {
+  background: #0d1018;
+  color: #e2e8f0;
+  border-color: rgba(245, 196, 0, 0.12);
+}
+
+html[data-theme="batman"] .spec-table tbody tr:hover td,
+html[data-theme="batman"] .spec-table tbody tr:hover .sticky-col {
+  background: #161b28;
+}
+
+html[data-theme="batman"] .spec-table tbody tr.row-group td,
+html[data-theme="batman"] .spec-table tbody tr.row-group .sticky-col {
+  background: #141925;
+  color: #ffd400;
+}
+
+/* 计算器控件、单选卡、输入框与下拉框 */
+html[data-theme="batman"] .trim-radio-btn,
+html[data-theme="batman"] .paint-toggle-btn,
+html[data-theme="batman"] .paint-drawer,
+html[data-theme="batman"] .paint-option-btn,
+html[data-theme="batman"] .wheel-bundle-card,
+html[data-theme="batman"] .option-item,
+html[data-theme="batman"] .plan-card,
+html[data-theme="batman"] .early-payoff-toggle,
+html[data-theme="batman"] .subsidy-panel,
+html[data-theme="batman"] .insurance-box,
+html[data-theme="batman"] .tax-info-card,
+html[data-theme="batman"] .warranty-toggle-card,
+html[data-theme="batman"] .battery-picker-section,
+html[data-theme="batman"] .interior-opt-btn,
+html[data-theme="batman"] .policy-live-strip,
+html[data-theme="batman"] .trim-included-bar,
+html[data-theme="batman"] .readonly-calc-box,
+html[data-theme="batman"] .policy-source-bar,
+html[data-theme="batman"] .city-quote-strip,
+html[data-theme="batman"] .ins-source-box,
+html[data-theme="batman"] .subsidy-remark,
+html[data-theme="batman"] .insurance-remark,
+html[data-theme="batman"] .policy-pane-tip {
+  background: rgba(18, 22, 32, 0.88);
+  border-color: rgba(245, 196, 0, 0.22);
+  color: #f1f5f9;
+}
+
+html[data-theme="batman"] .trim-radio-btn:hover,
+html[data-theme="batman"] .paint-toggle-btn:hover,
+html[data-theme="batman"] .paint-option-btn:hover,
+html[data-theme="batman"] .wheel-bundle-card:hover,
+html[data-theme="batman"] .option-item:hover,
+html[data-theme="batman"] .plan-card:hover,
+html[data-theme="batman"] .interior-opt-btn:hover {
+  background: rgba(24, 29, 42, 0.94);
+  border-color: rgba(245, 196, 0, 0.56);
+}
+
+html[data-theme="batman"] .trim-radio-btn.active,
+html[data-theme="batman"] .paint-option-btn.active,
+html[data-theme="batman"] .paint-toggle-btn.is-open,
+html[data-theme="batman"] .paint-toggle-btn.is-paid,
+html[data-theme="batman"] .wheel-bundle-card.active,
+html[data-theme="batman"] .option-item.is-selected,
+html[data-theme="batman"] .plan-card.active,
+html[data-theme="batman"] .warranty-toggle-card.is-checked,
+html[data-theme="batman"] .interior-opt-btn.active,
+html[data-theme="batman"] .readonly-calc-box.is-highlight {
+  background: linear-gradient(155deg, rgba(245, 196, 0, 0.16), rgba(16, 20, 30, 0.94));
+  border-color: rgba(245, 196, 0, 0.78);
+  color: #ffffff;
+}
+
+html[data-theme="batman"] .option-item.is-disabled,
+html[data-theme="batman"] .option-item.is-disabled:hover {
+  background: rgba(12, 15, 22, 0.52);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #64748b;
+}
+
+html[data-theme="batman"] .input-with-unit,
+html[data-theme="batman"] .styled-select,
+html[data-theme="batman"] input[type="number"],
+html[data-theme="batman"] input[type="text"],
+html[data-theme="batman"] select {
+  background: #0a0d14;
+  border-color: rgba(245, 196, 0, 0.30);
+  color: #f8fafc;
+}
+
+html[data-theme="batman"] .input-with-unit input {
+  background: transparent;
+  color: #ffd400;
+}
+
+html[data-theme="batman"] select option {
+  background: #0d1018;
+  color: #f8fafc;
+}
+
+/* 攻略模块、话术卡片、小红书统计条、移动端 PK 与弹窗 */
+html[data-theme="batman"] .perk-list li,
+html[data-theme="batman"] .rule-callout,
+html[data-theme="batman"] .script-box,
+html[data-theme="batman"] .checklist-grid label,
+html[data-theme="batman"] .pw-item,
+html[data-theme="batman"] .wc-card,
+html[data-theme="batman"] .danger-card,
+html[data-theme="batman"] .danger-list li,
+html[data-theme="batman"] .xhs-pitfall,
+html[data-theme="batman"] .xhs-stats-bar,
+html[data-theme="batman"] .mspec-pk-col,
+html[data-theme="batman"] .mspec-row-card.is-diff,
+html[data-theme="batman"] .ccm-callout,
+html[data-theme="batman"] .ccm-foot,
+html[data-theme="batman"] .ccm-btn-cancel {
+  background: rgba(18, 22, 33, 0.88);
+  border-color: rgba(245, 196, 0, 0.22);
+  color: #e2e8f0;
+}
+
+html[data-theme="batman"] .wc-recommended {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(15, 36, 30, 0.72);
+}
+
+html[data-theme="batman"] .wc-caution,
+html[data-theme="batman"] .danger-card {
+  border-color: rgba(248, 113, 113, 0.42);
+  background: rgba(40, 16, 20, 0.72);
+}
+
+html[data-theme="batman"] .step-badge {
+  background: #f5c400;
+  color: #06070a;
+  font-weight: 800;
+}
+
+html[data-theme="batman"] .site-footer {
+  background: rgba(5, 6, 9, 0.92);
+  border-top: 1px solid rgba(245, 196, 0, 0.22);
+}
+
+html[data-theme="batman"] .mobile-bottom-dock {
+  background: rgba(8, 10, 15, 0.95);
+  border-top-color: rgba(245, 196, 0, 0.28);
+}
+
+html[data-theme="batman"] .mtab-item.active {
+  color: #ffd400;
+}
+
+html[data-theme="batman"] .toast {
+  background: rgba(10, 12, 18, 0.96);
+  border: 1px solid rgba(245, 196, 0, 0.55);
+  color: #fef08a;
+}
+
+/* 移动端避让底部 6 Tab 导航栏 */
+@media (max-width: 768px) {
+  .brand-batman-badge {
+    display: none !important;
+  }
+  .floating-theme-dock {
+    right: 12px;
+    bottom: 124px;
+    padding: 4px;
+  }
+  .ftd-label {
+    display: none;
+  }
+  .ftd-btn {
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+  html[data-theme="batman"] body {
+    background-attachment: scroll;
+  }
+}
