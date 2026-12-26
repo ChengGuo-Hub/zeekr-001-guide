@@ -1537,8 +1537,8 @@
   // ------------------------------------------------------------------
   const DEFAULT_LIVE_DATA = {
     meta: {
-      lastUpdated: "2026-12-25",
-      lastUpdatedTime: "2026-12-25 19:20 CST",
+      lastUpdated: "2026-12-26",
+      lastUpdatedTime: "2026-12-26 09:30 CST",
       refreshCadence: "每日自动同步",
       priceStatus: "presale_tbd",
       priceStatusLabel: "小订中 · 1.8 公布真价"
@@ -2092,9 +2092,9 @@
       ]
     },
     policies: {
-      policyLastChecked: "2026-12-25",
+      policyLastChecked: "2026-12-26",
       purchaseTaxNote: "2026–2027 购置税减半（5%，封顶减 ¥15,000），纯电免车船税。",
-      nationalSubsidyNote: "国补置换 8%(封顶1.5万) / 报废 12%(封顶2万)，2027 新细则出台后自动刷新。",
+      nationalSubsidyNote: "2026 置换 8%(封顶1.5万) / 报废 12%(封顶2万) 需 12.31 前开票（京沪浙申报延至 1.10）；2027 新细则出台后自动刷新。",
       nationalRates: {
         tradeInRate: 0.08,
         tradeInCap: 15000,
@@ -2102,7 +2102,7 @@
         scrapCap: 20000,
         effectiveLabel: "2026现行标准（2027新政自动同步）"
       },
-      insuranceLastChecked: "2026-12-25",
+      insuranceLastChecked: "2026-12-26",
       insuranceNote: "交强险 ¥950 + 城市车损系数估算，支持手填。"
     }
   };
@@ -4625,7 +4625,7 @@
       dashPresetTags.innerHTML = tags.map((t) => `<span class="dps-tag">${t}</span>`).join("");
       if (dashTbdNote) {
         dashTbdNote.textContent = pub27
-          ? `✅ 已同步 2027款官方首发真价（数据更新：${LIVE_DATA.meta?.lastUpdated || "2026-12-25"}）`
+          ? `✅ 已同步 2027款官方首发真价（数据更新：${LIVE_DATA.meta?.lastUpdated || "2026-12-26"}）`
           : "⏳ 2027款正式首发价待 1月8日 公布，当前为配置预设试算；官宣后每日自动刷新真价";
         dashTbdNote.classList.toggle("is-published", pub27);
       }

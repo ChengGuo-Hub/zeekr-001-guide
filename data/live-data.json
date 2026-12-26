@@ -1,12 +1,12 @@
 {
   "meta": {
     "schemaVersion": "2.2",
-    "lastUpdated": "2026-12-25",
-    "lastUpdatedTime": "2026-12-25 19:20 CST",
+    "lastUpdated": "2026-12-26",
+    "lastUpdatedTime": "2026-12-26 09:30 CST",
     "refreshCadence": "每日自动同步",
     "priceStatus": "presale_tbd",
     "priceStatusLabel": "小订中 · 1.8 公布真价",
-    "dataSummary": "已更新小订独立勾选(-¥5,000)与预计首发权益(保险¥6,000+尾款¥7,000)，并精简全站文案与排版。"
+    "dataSummary": "2026-12-26 每日自动核验：2027款小订进行中（售价待 1.8 公布）；2026 国补发票死线 12.31（京沪浙线上申报延至 1.10），2027 新细则出台后自动刷新。"
   },
   "schedule": {
     "presaleStarted": true,
@@ -558,9 +558,9 @@
     ]
   },
   "policies": {
-    "policyLastChecked": "2026-12-25",
+    "policyLastChecked": "2026-12-26",
     "purchaseTaxNote": "2026–2027 购置税减半（5%，封顶减 ¥15,000），纯电免车船税。",
-    "nationalSubsidyNote": "国补置换 8%(封顶1.5万) / 报废 12%(封顶2万)，2027 新细则出台后自动刷新。",
+    "nationalSubsidyNote": "2026 置换 8%(封顶1.5万) / 报废 12%(封顶2万) 需 12.31 前开票（京沪浙申报延至 1.10）；2027 新细则出台后自动刷新。",
     "nationalRates": {
       "tradeInRate": 0.08,
       "tradeInCap": 15000,
@@ -568,7 +568,7 @@
       "scrapCap": 20000,
       "effectiveLabel": "2026现行标准（2027新政自动同步）"
     },
-    "insuranceLastChecked": "2026-12-25",
+    "insuranceLastChecked": "2026-12-26",
     "insuranceNote": "交强险 ¥950 + 城市车损系数估算，支持手填。"
   }
 }
