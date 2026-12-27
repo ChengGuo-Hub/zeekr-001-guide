@@ -62,7 +62,7 @@
         "tag": "选配变化",
         "tagType": "green",
         "title": "标配 21寸四活塞，新增 9 车漆 / 5 内饰",
-        "summary": "21寸+四活塞标配（可免费降 19寸 / 升 22寸六活塞）；副驾零重力与伊姆斯躺椅二选一互斥；四驱可选 KW 绞牙（取消标配空悬）。"
+        "summary": "21寸+四活塞与副驾零重力(¥0)均标配；选伊姆斯躺椅将取消零重力；四驱可选 KW 绞牙（取消标配空悬）。"
       },
       {
         "id": "news-batman",
@@ -458,10 +458,11 @@
       {
         "id": "zeroGravity",
         "name": "副驾零重力座椅",
-        "desc": "前排 146° 躺角 + 120° 零压角（不可与伊姆斯同选）",
-        "price": 6000,
+        "desc": "全系默认标配（¥0）· 前排 146° 躺角 + 120° 零压角（仅选伊姆斯时取消）",
+        "price": 0,
         "taxable": true,
-        "priceTbd": true,
+        "priceTbd": false,
+        "defaultSelected": true,
         "exclusiveGroup": "comfortSeat",
         "mutexAlert": true
       },

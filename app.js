@@ -1596,7 +1596,7 @@
           tag: "选配变化",
           tagType: "green",
           title: "标配 21寸四活塞，新增 9 车漆 / 5 内饰",
-          summary: "21寸+四活塞标配（可免费降 19寸 / 升 22寸六活塞）；副驾零重力与伊姆斯躺椅二选一互斥；四驱可选 KW 绞牙（取消标配空悬）。"
+          summary: "21寸+四活塞与副驾零重力(¥0)均标配；选伊姆斯躺椅将取消零重力；四驱可选 KW 绞牙（取消标配空悬）。"
         },
         {
           id: "news-batman",
@@ -1992,10 +1992,11 @@
         {
           id: "zeroGravity",
           name: "副驾零重力座椅",
-          desc: "前排 146° 躺角 + 120° 零压角（不可与伊姆斯同选）",
-          price: 6000,
+          desc: "全系默认标配（¥0）· 前排 146° 躺角 + 120° 零压角（仅选伊姆斯时取消）",
+          price: 0,
           taxable: true,
-          priceTbd: true,
+          priceTbd: false,
+          defaultSelected: true,
           exclusiveGroup: "comfortSeat",
           mutexAlert: true
         },
@@ -2182,9 +2183,9 @@
       category: "luxury",
       diff: false,
       values: [
-        "标配 3D 按摩；零重力 / 伊姆斯互斥二选一",
-        "标配 3D 按摩；零重力 / 伊姆斯互斥二选一",
-        "标配 3D 按摩；零重力 / 伊姆斯互斥二选一"
+        "标配副驾零重力(¥0)+3D按摩；选伊姆斯取消零重力",
+        "标配副驾零重力(¥0)+3D按摩；选伊姆斯取消零重力",
+        "标配副驾零重力(¥0)+3D按摩；选伊姆斯取消零重力"
       ]
     },
     {
@@ -2284,7 +2285,7 @@
     wheelBundleId: "w21_brembo4_std",
     paintId: "white",
     paintDrawerOpen: false,
-    selectedOptions: new Set(),
+    selectedOptions: new Set(["zeroGravity"]),
     planId: "loan5_free2",
     earlyPayoffAt2Y: false,
     downPaymentPct: 20,
@@ -2783,8 +2784,13 @@
     const dashPresetStrip = document.getElementById("dashPresetStrip");
     if (dashPresetStrip) dashPresetStrip.hidden = !is27;
 
-    // 重置并校验车漆/轮毂/选装兼容性
+    // 重置并校验车漆/轮毂/选装兼容性（2027款默认自动选中免费标配的副驾零重力座椅）
     state.selectedOptions.clear();
+    if (is27) {
+      getActiveOptions().forEach((opt) => {
+        if (opt.defaultSelected) state.selectedOptions.add(opt.id);
+      });
+    }
     const paints = getActivePaints();
     if (!paints.some((p) => p.id === state.paintId)) {
       state.paintId = "white";
@@ -3329,6 +3335,16 @@
     // 清除已变更为原厂标配或不兼容的选装
     (trim.standardOptions || []).forEach((optId) => state.selectedOptions.delete(optId));
     if (!trim.supportsKW) state.selectedOptions.delete("kwCoilover");
+    // 2027款默认必选标配零重力座椅（除非已选互斥的伊姆斯躺椅）
+    if (is2027Mode()) {
+      const opts = getActiveOptions();
+      opts.forEach((opt) => {
+        if (opt.defaultSelected && opt.exclusiveGroup) {
+          const hasPeer = opts.some((o) => o.exclusiveGroup === opt.exclusiveGroup && o.id !== opt.id && state.selectedOptions.has(o.id));
+          if (!hasPeer) state.selectedOptions.add(opt.id);
+        }
+      });
+    }
     if ((trim.standardOptions || []).includes("paint")) {
       state.paintId = "white";
       state.paintDrawerOpen = false;
@@ -3625,7 +3641,7 @@
       const priceDisp = blockedByPaint
         ? "不可选"
         : opt.price === 0
-          ? "预计免费 ¥0"
+          ? (opt.defaultSelected ? "标配 ¥0" : "免费 ¥0")
           : `${opt.priceTbd && !is2027PricingPublished() ? "参考 " : ""}+${fmtCurrency(opt.price)}`;
 
       const rulePill = opt.cancelsAirSusp
@@ -3669,12 +3685,35 @@
         const pickedOpt = allOptions.find((o) => o.id === id);
 
         if (!cb.checked) {
+          // 默认标配的互斥项（如2027款副驾零重力座椅 ¥0）仅在改选互斥项（伊姆斯躺椅）时取消，不允许单独取消勾选
+          if (pickedOpt && pickedOpt.defaultSelected && pickedOpt.exclusiveGroup) {
+            cb.checked = true;
+            state.selectedOptions.add(id);
+            showToast(`「${pickedOpt.name}」为全系标配（¥0）默认勾选，仅选装「伊姆斯躺椅」模式时才会取消`);
+            return;
+          }
+
           state.selectedOptions.delete(id);
+
+          // 取消互斥项（如取消伊姆斯躺椅）后，自动恢复同组默认标配项（副驾零重力座椅）
+          let restoredDefault = null;
+          if (pickedOpt && pickedOpt.exclusiveGroup) {
+            const defaultPeer = allOptions.find(
+              (o) => o.exclusiveGroup === pickedOpt.exclusiveGroup && o.id !== id && o.defaultSelected
+            );
+            if (defaultPeer) {
+              state.selectedOptions.add(defaultPeer.id);
+              restoredDefault = defaultPeer;
+            }
+          }
+
           renderWheelBundleGrid();
           renderOptionsGrid();
           recalculate();
           if (pickedOpt?.cancelsAirSusp) {
             showToast("已取消 KW 绞牙避震，恢复原厂标配闭式双腔空气悬架");
+          } else if (restoredDefault) {
+            showToast(`已取消「${pickedOpt.name}」，自动恢复默认标配「${restoredDefault.name}（¥0）」`);
           }
           return;
         }
