@@ -12,9 +12,12 @@ description: 极氪 001 购车全攻略静态网页（GitHub Pages）的开发�
 ## 1. 工程概览与线上信息
 
 - **GitHub 仓库**：`https://github.com/ChengGuo-Hub/zeekr-001-guide`（默认分支 `main`）
-- **公网访问地址**：`https://chengguo-hub.github.io/zeekr-001-guide/`
-- **技术栈**：纯原生零构建静态网页（`index.html` + `styles.css` + `app.js` + `assets/`），零第三方前端框架与构建依赖，直接打开或通过 GitHub Actions 部署至 GitHub Pages。
-- **自动部署工作流**：`.github/workflows/deploy.yml`（推送到 `main` 自动触发，通常 12–30 秒完成）。
+- **首选公网访问地址（国内/微信/酒店 Wi-Fi 优先分享）**：`https://zeeker001-waitingnews.top/`（注意拼写为 `zeeker`；腾讯云 EdgeOne Makers 免费版 + 腾讯云 DNSPod 解析，全球不含大陆免备案节点 + 自动续签免费 HTTPS，规避 `*.github.io` 在酒店/企业网络下触发 `ERR_CONNECTION_RESET`）
+- **备用公网访问地址**：`https://chengguo-hub.github.io/zeekr-001-guide/`（GitHub Pages）
+- **技术栈**：纯原生零构建静态网页（`index.html` + `styles.css` + `app.js` + `assets/`），零第三方前端框架与构建依赖，推送 `main` 后双端自动部署。
+- **自动部署通道**：
+  - **腾讯云 EdgeOne Makers**：监听 `main` 分支自动拉取部署（`Other` 纯静态、根目录 `./`、无构建命令，约 15–20 秒上线，默认无长缓存 `max-age=0`）。
+  - **GitHub Pages**：`.github/workflows/deploy.yml`（推送到 `main` 自动触发，通常 12–30 秒完成）。
 
 ### 核心文件与代码地图
 
@@ -106,6 +109,6 @@ description: 极氪 001 购车全攻略静态网页（GitHub Pages）的开发�
    - `git push origin main`
 4. **盯紧 GitHub Actions 部署完成**：
    - 使用 `gh run list -R ChengGuo-Hub/zeekr-001-guide -L 1` 获取最新 Run ID，并执行 `gh run watch <runId> -R ChengGuo-Hub/zeekr-001-guide --exit-status` 等待绿色通过。
-5. **线上核验与防缓存链接交付**：
-   - 请求 `https://chengguo-hub.github.io/zeekr-001-guide/?v=YYYYMMDDNN` 与 `app.js?v=YYYYMMDDNN` 确认 HTTP 200 且包含本次改动关键字。
-   - 回复用户时提供带 `?v=YYYYMMDDNN#calculator` 的直达公网链接。
+5. **双端线上核验与防缓存链接交付**：
+   - 核验首选域名 `https://zeeker001-waitingnews.top/?v=YYYYMMDDNN` 与 `app.js?v=YYYYMMDDNN`（以及备用 `https://chengguo-hub.github.io/zeekr-001-guide/?v=YYYYMMDDNN`）均返回 HTTP 200 且包含本次改动关键字。
+   - 回复用户时**优先提供 `https://zeeker001-waitingnews.top/?v=YYYYMMDDNN`**（可附带 GitHub Pages 备用地址）。
