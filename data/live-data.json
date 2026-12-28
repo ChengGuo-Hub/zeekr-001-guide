@@ -1,12 +1,12 @@
 {
   "meta": {
     "schemaVersion": "2.2",
-    "lastUpdated": "2026-12-27",
-    "lastUpdatedTime": "2026-12-27 09:30 CST",
+    "lastUpdated": "2026-12-28",
+    "lastUpdatedTime": "2026-12-28 09:30 CST",
     "refreshCadence": "每日自动同步",
     "priceStatus": "presale_tbd",
     "priceStatusLabel": "小订中 · 1.8 公布真价",
-    "dataSummary": "2026-12-27 每日自动核验：2027款展车已到店小订中（售价待 1.8 公布）；2027 购置税减半及纯电乘用车免车船税已锁定，2027 国补细则待印发。"
+    "dataSummary": "2026-12-28 每日自动核验：2027款小订进行中（售价待 1.8 公布）；2027 国补细则尚未印发（2026 发票死线 12.31），深圳 2027 新能源绿牌指标申领指引已确认续期。"
   },
   "schedule": {
     "presaleStarted": true,
@@ -559,9 +559,9 @@
     ]
   },
   "policies": {
-    "policyLastChecked": "2026-12-27",
+    "policyLastChecked": "2026-12-28",
     "purchaseTaxNote": "2026–2027 购置税减半（5%，封顶减 ¥15,000），纯电乘用车 2027 续免车船税。",
-    "nationalSubsidyNote": "2026 置换 8%(封顶1.5万) / 报废 12%(封顶2万) 需 12.31 前开票（多地申报延至 1.10）；商务部确认 2027 延续并优化，细则出台后自动刷新。",
+    "nationalSubsidyNote": "2026 置换 8%(封顶1.5万) / 报废 12%(封顶2万) 需 12.31 前开票（多地线上申报至 1.10）；2027 新细则尚未印发，出台后自动刷新。",
     "nationalRates": {
       "tradeInRate": 0.08,
       "tradeInCap": 15000,
@@ -569,7 +569,7 @@
       "scrapCap": 20000,
       "effectiveLabel": "2026现行标准（2027新政自动同步）"
     },
-    "insuranceLastChecked": "2026-12-27",
+    "insuranceLastChecked": "2026-12-28",
     "insuranceNote": "交强险 ¥950 + 城市车损系数估算，支持手填。"
   }
 }
