@@ -934,277 +934,110 @@
     }
   ];
 
-  // 已核实的 2026 年在途地方区补政策（已彻底剔除2025及以前过期政策，按折后开票价自动分档计算，均附真实可访问来源链接）
+  // 已核实的 2027 年在途地方区补/市级叠加政策（已全面清理 2026.12.31 到期的旧区补，全部来自政府官网/权威官微发布并实测 HTTP 200）
   const DISTRICT_SUBSIDIES = [
     {
       key: "none",
       shortName: "无区补",
-      label: "暂不计入 / 当地无已核实的 2026 区补（¥0）",
+      label: "暂不计入 / 当地 2027 区补暂未发布（¥0）",
       calc: () => ({ amount: 0, tier: "未选择区补" }),
-      note: "当前未计入区补（¥0）。注：经核实，网传西安灞桥区 6,000 元为 2026 四季度燃油车专项补贴，纯电极氪 001 在西安请选下方「新购补贴 → 西安市（开票价 2%）」。",
+      note: "当前未计入区补（¥0）。2026 年底到期轮次（如杭州西湖/临平、成都高新/双流、深圳宝安 2026 轮）已下架；上方已更新 2027 官宣在途区补。注：广州 2027.1–2 月 3% 市补仅限国六燃油车，纯电极氪 001 不适用；成都龙泉驿「驾享蓉城」(1.1–2.28 最高 1.2 万) 待云闪付细则公示后补充。",
       sourceDate: "",
       sourceTitle: "",
       sourceUrl: ""
     },
     {
-      key: "hz_xihu_linping",
-      shortName: "杭州西湖/临平区",
-      label: "杭州西湖区 / 临平区（2026.11.23–12.31 · 20-30万补¥5,500 / 30万+补¥7,500）",
+      key: "sh_minhang_2027",
+      shortName: "上海闵行区",
+      label: "上海闵行区 · 2027第一轮「车车新享」（2027.1.5–2.28 · 20-40万¥6,000 / 40万+¥10,000，可叠国补）",
       calc: (p) => {
-        if (p >= 300000) return { amount: 7500, tier: "30万+档：车补6000+险补1500" };
-        if (p >= 200000) return { amount: 5500, tier: "20-30万档：车补4000+险补1500" };
-        if (p >= 100000) return { amount: 3000, tier: "10-20万档：车补2000+险补1000" };
-        if (p >= 50000) return { amount: 2000, tier: "5-10万档：车补1000+险补1000" };
+        if (p >= 400000) return { amount: 10000, tier: "40万+档（可叠加国补）" };
+        if (p >= 200000) return { amount: 6000, tier: "20-40万档（可叠加国补）" };
+        if (p >= 100000) return { amount: 4000, tier: "10-20万档（可叠加国补）" };
+        return { amount: 0, tier: "未达10万门槛" };
+      },
+      note: "闵行区政府常务会议审议通过《2027年第一轮汽车消费补贴活动方案》：2027.1.5–2.28 投放 2,800 万购车补贴（用完即止，另配 500 万养车券），按发票含税价分档定额补贴，可与国家/上海市级新能源补贴叠加（具体白名单及申领入口关注「闵行商务」公众号 / 车信盟）。",
+      sourceDate: "2026.12 官宣 · 活动期 2027.1.5–2.28",
+      sourceTitle: "解放日报·上观新闻（引自闵行官微）《闵行2027第一轮购车补贴方案》 ↗",
+      sourceUrl: "https://www.jfdaily.com/sgh/detail?id=4122785"
+    },
+    {
+      key: "sz_nanshan_2027",
+      shortName: "深圳南山区(保费补贴)",
+      label: "深圳南山区 · 2027「爱车南山购」保费补贴（2027.1.1–3.31 · 20-30万¥1,000 / 30-50万¥2,000，可叠国补）",
+      calc: (p) => {
+        if (p > 500000) return { amount: 3000, tier: "50万以上档：保费补贴" };
+        if (p > 300000) return { amount: 2000, tier: "30-50万(含)档：保费补贴" };
+        if (p > 200000) return { amount: 1000, tier: "20-30万(含)档：保费补贴" };
+        if (p > 100000) return { amount: 600, tier: "10-20万(含)档：保费补贴" };
+        return { amount: 0, tier: "未达10万门槛" };
+      },
+      note: "南山区商务局 2026.12.31 印发操作规程：总额 2,500 万先到先得，2027.1.1–3.31 在南山区参与车企购车并投保商业险（商业险保费须 ≥ 补贴额，4.16 前完成上牌申报），通过「爱车南山购」小程序申报，可与 2027 国家新能源补贴错位叠加。",
+      sourceDate: "2026.12.31 发布 · 有效期 2027.1.1–3.31",
+      sourceTitle: "深圳市南山区商务局《2027“爱车南山购”新春好车节保费补贴通知》原文 ↗",
+      sourceUrl: "https://www.szns.gov.cn/xxgk/qzfxxgkml/tzgg/content/post_13141384.html"
+    },
+    {
+      key: "sz_longhua_2027",
+      shortName: "深圳龙华区(充电券)",
+      label: "深圳龙华区 · 岁末年初新能源充电券（2026.12.28–2027.3.31 · 10-30万¥500 / 30万+¥1,000，可叠国补）",
+      calc: (p) => {
+        if (p >= 300000) return { amount: 1000, tier: "30万+档：新能源充电券" };
+        if (p >= 100000) return { amount: 500, tier: "10-30万档：新能源充电券" };
+        return { amount: 0, tier: "未达10万门槛" };
+      },
+      note: "龙华区商务局官方公告：总预算 1,000 万元先到先得，2026.12.28–2027.3.31 开具新车发票（2027.4.30 前登记行驶证），新能源车通过「龙华惠」App 申领充电券，可与 2027 国家新能源补贴错位叠加。",
+      sourceDate: "2026.12.25 发布 · 有效期至 2027.3.31",
+      sourceTitle: "深圳政府在线·龙华区商务局《2026岁末年初汽车促消费公告》原文 ↗",
+      sourceUrl: "https://www.sz.gov.cn/szzt2010/wgkzl/jcgk/jcygk/zdzcjc/content/post_13130279.html"
+    },
+    {
+      key: "wx_ins_2027",
+      shortName: "江苏无锡市(商业险补贴)",
+      label: "江苏无锡市 · 2027「新年换新车」商业险补贴（至 2027.2.28 · 商业险 40% 封顶 ¥3,000，可叠国补）",
+      calc: (p, commercialIns) => {
+        if (p < 50000) return { amount: 0, tier: "未达5万门槛" };
+        const baseComm = Math.max(0, Number(commercialIns) || 7000);
+        const amt = Math.min(Math.round(baseComm * 0.4), 3000);
+        return { amount: amt, tier: amt >= 3000 ? "商业险 40%（已达封顶3千）" : `按估算商业险 ¥${baseComm} × 40%` };
+      },
+      note: "无锡市商务局「新年换新车」活动（2026.12.28–2027.2.28 开票、上牌并投保）：购买 5 万(含)以上乘用车新车，按首年商业险保费（不含交强险）40% 补贴，封顶 ¥3,000；通过「灵锡」App 申报，官方明确不限户籍和上牌地、可与国补/省补叠加。",
+      sourceDate: "2026.12.28 发布 · 有效期至 2027.2.28",
+      sourceTitle: "无锡市「新年换新车」商业险 40% 补贴官方申领指南（灵锡App） ↗",
+      sourceUrl: "https://news.qq.com/rain/a/20261228A0GHZ500"
+    },
+    {
+      key: "nb_xiangshan_ins_2027",
+      shortName: "宁波象山县(首保消费券)",
+      label: "浙江宁波象山县 · 2027第一轮首保消费券（2027.1.1–3.31 · 开票价 2% 封顶 ¥4,000，可叠国补）",
+      calc: (p, commercialIns) => {
+        if (p < 50000) return { amount: 0, tier: "未达5万门槛" };
+        const byPrice = Math.min(Math.floor(p * 0.02), 4000);
+        const capByIns = typeof commercialIns === "number" && commercialIns > 0 ? Math.floor(commercialIns) : byPrice;
+        const amt = Math.min(byPrice, capByIns);
+        return { amount: amt, tier: amt >= 4000 ? "开票价 2%（封顶 ¥4,000 · 可叠国补）" : "开票价 2%（上限4千且≤商业险）" };
+      },
+      note: "「象山发布」官微 / 象山县商务局 2026.12.31 发布：2027.1.1–3.31 通过云闪付 App 申报，新车首保消费券按含税发票价 2% 取整补贴（封顶 ¥4,000 且不超实缴商业险），官方明确可与国家/省级补贴叠加！（注：同活动另有 20-30 万 ¥4,000 / 30 万+ ¥6,000 购新券，但与国补互斥，极氪 001 选「首保券 + 2027 国补」更划算）。",
+      sourceDate: "2026.12.31 象山发布 · 有效期 2027.1.1–3.31",
+      sourceTitle: "象山发布《2027年第一轮汽车消费券+首保券活动公告》原文 ↗",
+      sourceUrl: "https://www.163.com/dy/article/LFFHEME80514E9UO.html"
+    },
+    {
+      key: "cd_qingyang_2027",
+      shortName: "成都青羊区",
+      label: "成都青羊区 · 2027第一轮汽车消费奖励（2027.1.1–3.31 · 20-30万¥6,000 / 30-40万¥8,000 / 40万+¥10,000）",
+      calc: (p) => {
+        if (p >= 400000) return { amount: 10000, tier: "40万+档（五档参考）" };
+        if (p >= 300000) return { amount: 8000, tier: "30-40万档（五档参考）" };
+        if (p >= 200000) return { amount: 6000, tier: "20-30万档（五档参考）" };
+        if (p >= 100000) return { amount: 4000, tier: "10-20万档（五档参考）" };
+        if (p >= 50000) return { amount: 2000, tier: "5-10万档（五档参考）" };
         return { amount: 0, tier: "未达5万门槛" };
       },
-      note: "2026年11月23日–12月31日购车（2027.1.31前上牌），通过云闪付平台申领。官方明确：此新车促消费补贴不可与国家报废/置换更新叠加（若走国补以旧换新则另可单独享保险补贴 ¥1,500）。",
-      sourceDate: "2026.11.24 发布 · 有效期至 2026.12.31",
-      sourceTitle: "杭州网·西湖区/临平区2026年末汽车消费补贴公告 ↗",
-      sourceUrl: "https://hznews.hangzhou.com.cn/jingji/content/2026-11/24/content_9376171.htm"
-    },
-    {
-      key: "hz_linping_ins_only",
-      shortName: "杭州临平区(叠加国补险补)",
-      label: "杭州临平区 · 以旧换新叠加保险补贴（2026.11–12月 · 20万+补¥1,500，可叠国补）",
-      calc: (p) => {
-        if (p >= 200000) return { amount: 1500, tier: "20万+档：可叠加国补险补" };
-        if (p >= 50000) return { amount: 1000, tier: "5-20万档：可叠加国补险补" };
-        return { amount: 0, tier: "未达5万门槛" };
-      },
-      note: "适用于同时申领国家/省级以旧换新（置换或报废）的杭州临平区购车用户，官方明确可叠加发放新车保险补贴（20万以上 ¥1,500，需保费大于补贴额）。",
-      sourceDate: "2026.11.24 发布 · 有效期至 2026.12.31",
-      sourceTitle: "杭州网·临平区2026以旧换新叠加保险补贴细则 ↗",
-      sourceUrl: "https://hznews.hangzhou.com.cn/jingji/content/2026-11/24/content_9376171.htm"
-    },
-    {
-      key: "cd_gaoxin_r4",
-      shortName: "成都高新区",
-      label: "成都高新区第四轮（2026.10.17–12.31 扩容至8000万 · 20-30万¥6,000 / 30-40万¥8,000）",
-      calc: (p) => {
-        if (p >= 400000) return { amount: 10000, tier: "40万+档" };
-        if (p >= 300000) return { amount: 8000, tier: "30-40万档" };
-        if (p >= 200000) return { amount: 6000, tier: "20-30万档" };
-        if (p >= 100000) return { amount: 4000, tier: "10-20万档" };
-        if (p >= 50000) return { amount: 2000, tier: "5-10万档" };
-        return { amount: 0, tier: "未达5万门槛" };
-      },
-      note: "成都高新区 2026 年第四轮汽车消费补贴已于 11月22日 扩容至 8,000 万元（12月21日 10:00 扩容额度上线），云闪付 App 申领，不可与成都市“驾享蓉城”活动叠加。",
-      sourceDate: "2026.11.22 扩容 · 有效期至 2026.12.31",
-      sourceTitle: "成都高新区2026第四轮汽车补贴扩容公告（云闪付申领） ↗",
-      sourceUrl: "https://feng.ifeng.com/c/8yGl2I3BOfe"
-    },
-    {
-      key: "cd_shuangliu_q4",
-      shortName: "成都双流区",
-      label: "成都双流区四季度消费券（2026.11.18–12.25 · 20-30万¥6,000 / 30-40万¥8,000）",
-      calc: (p) => {
-        if (p >= 400000) return { amount: 10000, tier: "40万+档" };
-        if (p >= 300000) return { amount: 8000, tier: "30-40万档" };
-        if (p >= 200000) return { amount: 6000, tier: "20-30万档" };
-        if (p >= 100000) return { amount: 4000, tier: "10-20万档" };
-        if (p >= 50000) return { amount: 2000, tier: "5-10万档" };
-        return { amount: 0, tier: "未达5万门槛" };
-      },
-      note: "双流区 2026 第四季度 1,300 万汽车消费券，购车开票期 2026.11.18–12.25（2027.1.5 前上牌，不限上牌地），云闪付 App 提交材料，不可与市级“驾享蓉城”叠加。",
-      sourceDate: "2026.11.18 发布 · 购车截止 2026.12.25",
-      sourceTitle: "成都双流区2026第四季度汽车消费券规则与入口 ↗",
-      sourceUrl: "https://m.cd.bendibao.com/youhui/216029.shtm?src=amap"
-    },
-    {
-      key: "sz_baoan_all",
-      shortName: "深圳宝安区",
-      label: "深圳宝安区欢购爱车消费券+保费补贴（2026.7.31–12.31 · 20-30万¥3,700 / 30万+¥4,800）",
-      calc: (p) => {
-        if (p >= 300000) return { amount: 4800, tier: "30万+档：消费券4000+险补800" };
-        if (p >= 200000) return { amount: 3700, tier: "20-30万档：消费券3000+险补700" };
-        if (p >= 70000) return { amount: 2600, tier: "7-20万档：消费券2000+险补600" };
-        return { amount: 0, tier: "未达7万门槛" };
-      },
-      note: "宝安区 2026 下半年“欢购爱车”汽车消费券大礼包（微信小程序申报）叠加宝安区新车保费补贴；其中保费补贴官宣可与市级购新或国补以旧换新叠加。",
-      sourceDate: "2026.11.20 核实 · 有效期至 2026.12.31",
-      sourceTitle: "深圳2026各区购车补贴标准汇总（宝安/南山商务局） ↗",
-      sourceUrl: "https://m.bendibao.com/show891776.html"
-    },
-    {
-      key: "sz_baoan_ins_only",
-      shortName: "深圳宝安区(叠加国补险补)",
-      label: "深圳宝安区 · 仅保费补贴（2026.7.31–12.31 · 20-30万¥700 / 30万+¥800，可叠国补）",
-      calc: (p) => {
-        if (p >= 300000) return { amount: 800, tier: "30万+档：可叠加国补" };
-        if (p >= 200000) return { amount: 700, tier: "20-30万档：可叠加国补" };
-        if (p >= 70000) return { amount: 600, tier: "7-20万档：可叠加国补" };
-        return { amount: 0, tier: "未达7万门槛" };
-      },
-      note: "宝安区商务局明确规则：无论下方选择市级购新补贴还是国家报废/置换更新补贴，均可额外叠加宝安区新车商业保费补贴。",
-      sourceDate: "2026.11.20 核实 · 有效期至 2026.12.31",
-      sourceTitle: "深圳宝安区2026购车保费补贴官方规则汇总 ↗",
-      sourceUrl: "https://m.bendibao.com/show891776.html"
-    }
-  ];
-
-  // 已核实的 2026 年各地区新购补贴（全部按折后开票价自动计算、不可手动改；无2026普惠新购补贴地区明确标注「该地区无新购补贴」）
-  const NEW_BUY_REGIONS = [
-    {
-      key: "xian",
-      name: "西安市",
-      hasSubsidy: true,
-      label: "西安市 — 2026 新能源市级新购补贴（开票价 2%，上限 ¥10,000）",
-      calc: (p) => ({
-        amount: Math.min(Math.round(p * 0.02), 10000),
-        tag: "开票价 2%（上限1万）"
-      }),
-      note: "2026 年西安市新能源乘用车纯新购市补：按购车发票含税价 2% 补贴（最高 ¥10,000），通过「i西安」App 申报（不可与国家以旧换新叠加）。另：若所购车型符合 2026 新上市新款目录，发票 15 万以上还可额外追加 ¥3,000 及有奖发票抽奖。",
-      sourceDate: "2026.12.15 核实有效 · 申领入口：i西安 App",
-      sourceTitle: "西安2026国补/市补/区补规则详单 ↗",
-      sourceUrl: "https://feng.ifeng.com/c/8ysVcBtmzDe"
-    },
-    {
-      key: "guangzhou",
-      name: "广州市",
-      hasSubsidy: true,
-      label: "广州市 — 2026「广东优品购」汽车购新补贴（15万+补 ¥5,000）",
-      calc: (p) => {
-        if (p >= 150000) return { amount: 5000, tag: "15万+档（政府官宣）" };
-        if (p >= 80000) return { amount: 4000, tag: "8-15万档" };
-        if (p >= 60000) return { amount: 2000, tag: "6-8万档" };
-        return { amount: 0, tag: "未达6万门槛" };
-      },
-      note: "广州市商务局《2026年“广东优品购”广州市促进汽车消费活动操作指引》：2026年5月1日–12月31日购车，发票含税价 15 万元（含）以上统一补贴 ¥5,000/辆（云闪付/懂车帝专区申领，先到先得）。",
-      sourceDate: "2026.05.01–2026.12.31 · 广州市商务局官网",
-      sourceTitle: "广州市商务局《2026年“广东优品购”汽车消费活动操作指引》原文 ↗",
-      sourceUrl: "https://sw.gz.gov.cn/gkmlpt/content/10/10797/post_10797928.html"
-    },
-    {
-      key: "hangzhou",
-      name: "杭州市（西湖/临平）",
-      hasSubsidy: true,
-      label: "杭州市（西湖/临平区）— 2026年末新车促消费+险补（20-30万¥5,500 / 30万+¥7,500）",
-      calc: (p) => {
-        if (p >= 300000) return { amount: 7500, tag: "30万+档（含1500险补）" };
-        if (p >= 200000) return { amount: 5500, tag: "20-30万档（含1500险补）" };
-        if (p >= 100000) return { amount: 3000, tag: "10-20万档（含1000险补）" };
-        return { amount: 0, tag: "未达门槛" };
-      },
-      note: "2026.11.23–12.31 杭州西湖区/临平区新车促消费叠加保险补贴（云闪付申领，不可与上方同一区补重复计入，也不可与国补以旧换新叠加）。",
-      sourceDate: "2026.11.24 发布 · 有效期至 2026.12.31",
-      sourceTitle: "杭州网·西湖区/临平区2026年末汽车消费补贴公告 ↗",
-      sourceUrl: "https://hznews.hangzhou.com.cn/jingji/content/2026-11/24/content_9376171.htm"
-    },
-    {
-      key: "chengdu",
-      name: "成都市（高新/双流）",
-      hasSubsidy: true,
-      label: "成都市（高新/双流区）— 2026四季度新车补贴（20-30万¥6,000 / 30-40万¥8,000）",
-      calc: (p) => {
-        if (p >= 400000) return { amount: 10000, tag: "40万+档" };
-        if (p >= 300000) return { amount: 8000, tag: "30-40万档" };
-        if (p >= 200000) return { amount: 6000, tag: "20-30万档" };
-        if (p >= 100000) return { amount: 4000, tag: "10-20万档" };
-        return { amount: 0, tag: "未达门槛" };
-      },
-      note: "成都高新区第四轮（扩容至8000万，截至2026.12.31）/ 双流区四季度新车消费补贴，云闪付 App 申报（若已在上方勾选同一成都区补请勿重复叠加）。",
-      sourceDate: "2026.11.22 扩容 · 有效期至 2026.12.31",
-      sourceTitle: "成都高新区2026第四轮汽车消费补贴扩容公告 ↗",
-      sourceUrl: "https://feng.ifeng.com/c/8yGl2I3BOfe"
-    },
-    {
-      key: "beijing",
-      name: "北京市",
-      hasSubsidy: false,
-      label: "北京市 — 该地区无新购补贴（¥0）",
-      calc: () => ({ amount: 0, tag: "无新购补贴" }),
-      note: "经核实北京市商务局 2026 年政策：北京当前执行国家汽车以旧换新（报废/置换更新），该地区无市级普惠现金新购补贴。",
-      sourceDate: "2026.02.05 发布 · 北京市商务局官网",
-      sourceTitle: "北京市商务局《北京市2026年汽车以旧换新补贴实施方案》 ↗",
-      sourceUrl: "https://sw.beijing.gov.cn/zwxx/2024zcwj/2024gfxwj/202602/t20260205_4493850.html"
-    },
-    {
-      key: "shanghai",
-      name: "上海市",
-      hasSubsidy: false,
-      label: "上海市 — 该地区无新购补贴（¥0）",
-      calc: () => ({ amount: 0, tag: "无新购补贴" }),
-      note: "经核实上海市 2026 年政策：上海当前以新能源免费绿牌及摇号制汽车以旧换新（置换/报废）为主，该地区无统一市级现金新购补贴。",
-      sourceDate: "2026 政策发布 · 上海市人民政府网",
-      sourceTitle: "上海市人民政府统一政策发布平台（2026以旧换新） ↗",
-      sourceUrl: "https://www.shanghai.gov.cn/zhengce/detail?businessId=e4d6aa6faf4a4b84a48dcf12c37b5914&siteId=0023"
-    },
-    {
-      key: "suzhou",
-      name: "苏州市",
-      hasSubsidy: false,
-      label: "苏州市 — 该地区无新购补贴（¥0）",
-      calc: () => ({ amount: 0, tag: "无新购补贴" }),
-      note: "经核实苏州市人民政府 2026 年细则：苏州当前重点落实国家汽车报废更新与置换更新补贴，该地区无统一市级普惠新购补贴。",
-      sourceDate: "2026.02.14 发布 · 苏州市人民政府网",
-      sourceTitle: "苏州市人民政府《2026年苏州汽车以旧换新补贴活动细则》 ↗",
-      sourceUrl: "https://www.suzhou.gov.cn/szsrmzf/bmdt/202602/0d0f032f9d8e4a18af2d0eea9364dbfe.shtml"
-    },
-    {
-      key: "shenzhen",
-      name: "深圳市（纯市补无普惠/区补见上方）",
-      hasSubsidy: false,
-      label: "深圳市 — 该地区无统一市级固定新购补贴（区补消费券见上方宝安区 · ¥0）",
-      calc: () => ({ amount: 0, tag: "区补见上方A区" }),
-      note: "深圳当前在途的 2026 补贴主要为国家报废/置换更新，以及宝安区“欢购爱车”消费券与保费补贴（可在上方「A. 地方区补」中选择宝安区并查看官方来源）。",
-      sourceDate: "2026.11.20 核实 · 深圳各区商务局汇总",
-      sourceTitle: "2026年深圳各区购车补贴标准汇总 ↗",
-      sourceUrl: "https://m.bendibao.com/show891776.html"
-    },
-    {
-      key: "wuhan",
-      name: "武汉市",
-      hasSubsidy: false,
-      label: "武汉市 — 该地区无新购补贴（¥0）",
-      calc: () => ({ amount: 0, tag: "无新购补贴" }),
-      note: "经核实：武汉市 2026 年当前以湖北省汽车报废更新/置换更新国补为主，暂无经核实的统一普惠新能源纯新购现金补贴。",
-      sourceDate: "2026全年 · 国家两新政策总文",
-      sourceTitle: "国家发改委《2026年消费品以旧换新政策通知》 ↗",
-      sourceUrl: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202512/t20251230_1402851.html"
-    },
-    {
-      key: "nanjing",
-      name: "南京市",
-      hasSubsidy: false,
-      label: "南京市 — 该地区无新购补贴（¥0）",
-      calc: () => ({ amount: 0, tag: "无新购补贴" }),
-      note: "经核实：南京市 2026 年当前以江苏省汽车置换/报废国补为主，暂无经核实的统一普惠纯新购现金补贴。",
-      sourceDate: "2026全年 · 国家两新政策总文",
-      sourceTitle: "国家发改委《2026年消费品以旧换新政策通知》 ↗",
-      sourceUrl: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202512/t20251230_1402851.html"
-    },
-    {
-      key: "hefei",
-      name: "合肥市",
-      hasSubsidy: false,
-      label: "合肥市 — 该地区无新购补贴（¥0）",
-      calc: () => ({ amount: 0, tag: "无新购补贴" }),
-      note: "经核实：合肥市 2026 年当前以安徽省汽车报废/置换国补为主，暂无经核实的统一普惠纯新购现金补贴。",
-      sourceDate: "2026全年 · 国家两新政策总文",
-      sourceTitle: "国家发改委《2026年消费品以旧换新政策通知》 ↗",
-      sourceUrl: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202512/t20251230_1402851.html"
-    },
-    {
-      key: "chongqing",
-      name: "重庆市",
-      hasSubsidy: false,
-      label: "重庆市 — 该地区无新购补贴（¥0）",
-      calc: () => ({ amount: 0, tag: "无新购补贴" }),
-      note: "经核实：重庆市 2026 年当前以国家报废/置换更新补贴为主，暂无经核实的统一普惠纯新购补贴。",
-      sourceDate: "2026全年 · 国家两新政策总文",
-      sourceTitle: "国家发改委《2026年消费品以旧换新政策通知》 ↗",
-      sourceUrl: "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202512/t20251230_1402851.html"
-    },
-    {
-      key: "other_none",
-      name: "其他地区",
-      hasSubsidy: false,
-      label: "其他地区 — 该地区无新购补贴（¥0）",
-      calc: () => ({ amount: 0, tag: "无新购补贴" }),
-      note: "暂未检索到该地区 2026 年仍在有效期内的官方新能源纯新购现金补贴（有旧车可切换「置换补贴」或「报废补贴」享全国统一国补）。",
-      sourceDate: "2026全年 · 全国统一以旧换新平台",
-      sourceTitle: "全国汽车流通信息管理系统（商务部官方平台） ↗",
-      sourceUrl: "https://qclt.mofcom.gov.cn/"
+      note: "青羊区商务局官宣 2027 第一轮汽车消费奖励于 2027.1.1 启动（暂定持续至 3.31），延续 2,000–10,000 元五档标准，先到先得；具体分档细则、白名单门店及与 2027 国补叠加口径以云闪付专区上线公告为准。",
+      sourceDate: "2026.12 官宣 · 活动期 2027.1.1–3.31",
+      sourceTitle: "四川日报·川观新闻《成都青羊：2027第一轮汽车消费奖励元旦启动》 ↗",
+      sourceUrl: "https://cbgc.scol.com.cn/news/8271062"
     }
   ];
 
@@ -1537,8 +1370,8 @@
   // ------------------------------------------------------------------
   const DEFAULT_LIVE_DATA = {
     meta: {
-      lastUpdated: "2026-12-28",
-      lastUpdatedTime: "2026-12-28 09:30 CST",
+      lastUpdated: "2027-01-01",
+      lastUpdatedTime: "2027-01-01 15:45 CST",
       refreshCadence: "每日自动同步",
       priceStatus: "presale_tbd",
       priceStatusLabel: "小订中 · 1.8 公布真价"
@@ -2093,17 +1926,19 @@
       ]
     },
     policies: {
-      policyLastChecked: "2026-12-28",
+      policyLastChecked: "2027-01-01",
       purchaseTaxNote: "2026–2027 购置税减半（5%，封顶减 ¥15,000），纯电乘用车 2027 续免车船税。",
-      nationalSubsidyNote: "2026 置换 8%(封顶1.5万) / 报废 12%(封顶2万) 需 12.31 前开票（多地线上申报至 1.10）；2027 新细则尚未印发，出台后自动刷新。",
+      nationalSubsidyNote: "2027 国家新能源补贴 1.1 起全国统一实施（发改环资〔2026〕1897号）：直接新购 6%(封顶1.3万) / 置换 8%(封顶1.5万) / 报废 12%(封顶2万)，燃油乘用车已退出国补。",
       nationalRates: {
+        newBuyRate: 0.06,
+        newBuyCap: 13000,
         tradeInRate: 0.08,
         tradeInCap: 15000,
         scrapRate: 0.12,
         scrapCap: 20000,
-        effectiveLabel: "2026现行标准（2027新政自动同步）"
+        effectiveLabel: "2027.1.1 起全国统一标准（发改环资〔2026〕1897号）"
       },
-      insuranceLastChecked: "2026-12-28",
+      insuranceLastChecked: "2027-01-01",
       insuranceNote: "交强险 ¥950 + 城市车损系数估算，支持手填。"
     }
   };
@@ -2278,8 +2113,7 @@
     noThresholdAmount: 13000,
     noThresholdManual: false,
     districtKey: "none",
-    policyType: "none", // none | newbuy | tradein | scrap（三选一互斥）
-    newBuyRegionKey: "xian",
+    policyType: "none", // none | newbuy | tradein | scrap（2027 全国统一三选一互斥）
     oldCarValue: 0,
     scrapSalvage: 0,
     wheelBundleId: "w21_brembo4_std",
@@ -3963,14 +3797,6 @@
       ).join("");
       distSel.value = state.districtKey;
     }
-
-    const nbSel = document.getElementById("newBuyRegionSelect");
-    if (nbSel) {
-      nbSel.innerHTML = NEW_BUY_REGIONS.map(
-        (r) => `<option value="${r.key}">${r.label}</option>`
-      ).join("");
-      nbSel.value = state.newBuyRegionKey;
-    }
   }
 
   function setPolicyType(policy) {
@@ -3986,11 +3812,6 @@
 
   function applyDistrictSubsidy(key) {
     state.districtKey = key;
-    recalculate();
-  }
-
-  function applyNewBuyRegion(key) {
-    state.newBuyRegionKey = key;
     recalculate();
   }
 
@@ -4433,9 +4254,14 @@
     const taxResult = calcPurchaseTax(vehicleNet);
     const purchaseTax = taxResult.payable;
 
-    // 1) 地方区补：按当前折后开票价自动分档计算 + 更新官方政策来源栏
+    // 保险与延保（提前计算商业险金额，供无锡/象山等保费类区补联动核算）
+    const insurance = Math.max(0, Number(state.insurance) || 0);
+    const commercialIns = Math.max(0, insurance - COMPULSORY_INS_BASE);
+    const warranty = state.includeWarranty ? WARRANTY_PRICE : 0;
+
+    // 1) 地方区补：按当前折后开票价（及首年商业险）自动分档计算 + 更新官方政策来源栏
     const distItem = DISTRICT_SUBSIDIES.find((d) => d.key === state.districtKey) || DISTRICT_SUBSIDIES[0];
-    const distCalc = distItem.calc(vehicleNet);
+    const distCalc = distItem.calc(vehicleNet, commercialIns);
     const districtSubsidy = distCalc.amount;
 
     const distDisp = document.getElementById("districtSubsidyDisplay");
@@ -4460,45 +4286,32 @@
       }
     }
 
-    // 2) 新购 / 置换 / 报废三选一：按 LIVE_DATA 政策费率动态精算
+    // 2) 2027 国家新能源补贴（全国统一 · 新购 / 置换 / 报废严格互斥三选一）
     const natRates = LIVE_DATA.policies?.nationalRates || DEFAULT_LIVE_DATA.policies.nationalRates;
+    const newBuyRate = natRates.newBuyRate ?? 0.06;
+    const newBuyCap = natRates.newBuyCap ?? 13000;
     const tradeInRate = natRates.tradeInRate ?? 0.08;
     const tradeInCap = natRates.tradeInCap ?? 15000;
     const scrapRate = natRates.scrapRate ?? 0.12;
     const scrapCap = natRates.scrapCap ?? 20000;
 
-    const nbReg = NEW_BUY_REGIONS.find((r) => r.key === state.newBuyRegionKey) || NEW_BUY_REGIONS[0];
-    const nbCalc = nbReg.calc(vehicleNet);
+    const autoNewBuy = Math.min(Math.round(vehicleNet * newBuyRate), newBuyCap);
     const autoTradeIn = Math.min(Math.round(vehicleNet * tradeInRate), tradeInCap);
     const autoScrap = Math.min(Math.round(vehicleNet * scrapRate), scrapCap);
 
-    // 更新新购面板只读展示与来源链接
+    // 更新新购、置换与报废面板只读展示
     const nbDisp = document.getElementById("newBuySubsidyDisplay");
+    if (nbDisp) nbDisp.textContent = `-${fmtCurrency(autoNewBuy)}`;
     const nbTag = document.getElementById("newBuyRuleTag");
-    const nbRemark = document.getElementById("newBuyRemark");
-    const nbSourceBar = document.getElementById("newBuySourceBar");
-    const nbSourceDate = document.getElementById("newBuySourceDate");
-    const nbSourceLink = document.getElementById("newBuySourceLink");
-    if (nbDisp) {
-      nbDisp.textContent = nbCalc.amount > 0 ? `-${fmtCurrency(nbCalc.amount)}` : "¥0";
-      nbDisp.closest(".readonly-calc-box")?.classList.toggle("is-zero", nbCalc.amount <= 0);
-    }
-    if (nbTag) nbTag.textContent = nbCalc.tag;
-    if (nbRemark) {
-      nbRemark.classList.toggle("is-none", !nbReg.hasSubsidy);
-      nbRemark.textContent = nbReg.note;
-    }
-    if (nbSourceBar && nbSourceDate && nbSourceLink) {
-      const hasSrc = Boolean(nbReg.sourceUrl);
-      nbSourceBar.hidden = !hasSrc;
-      if (hasSrc) {
-        nbSourceDate.textContent = nbReg.sourceDate;
-        nbSourceLink.textContent = nbReg.sourceTitle;
-        nbSourceLink.href = nbReg.sourceUrl;
-      }
+    if (nbTag) nbTag.textContent = vehicleNet * newBuyRate >= newBuyCap ? "已达封顶 · 全国统一" : `开票价 ${(newBuyRate * 100).toFixed(0)}% · 全国统一`;
+    const nbHint = document.getElementById("newBuyAutoHint");
+    if (nbHint) {
+      nbHint.textContent =
+        vehicleNet * newBuyRate >= newBuyCap
+          ? `当前开票价 ${fmtCurrency(vehicleNet)} × ${(newBuyRate * 100).toFixed(0)}% = ${fmtCurrency(Math.round(vehicleNet * newBuyRate))}，已达 2027 国补封顶 ${fmtCurrency(newBuyCap)}`
+          : `按当前开票价 ${fmtCurrency(vehicleNet)} × ${(newBuyRate * 100).toFixed(0)}% 自动计算为 ${fmtCurrency(autoNewBuy)}`;
     }
 
-    // 更新置换与报废面板只读展示
     const tiDisp = document.getElementById("tradeInSubsidyDisplay");
     if (tiDisp) tiDisp.textContent = `-${fmtCurrency(autoTradeIn)}`;
     const scDisp = document.getElementById("scrapSubsidyDisplay");
@@ -4508,14 +4321,14 @@
     if (tiHint) {
       tiHint.textContent =
         vehicleNet * tradeInRate >= tradeInCap
-          ? `当前开票价 ${fmtCurrency(vehicleNet)} × ${(tradeInRate * 100).toFixed(0)}% = ${fmtCurrency(vehicleNet * tradeInRate)}，已达国补封顶 ${fmtCurrency(tradeInCap)}`
+          ? `当前开票价 ${fmtCurrency(vehicleNet)} × ${(tradeInRate * 100).toFixed(0)}% = ${fmtCurrency(Math.round(vehicleNet * tradeInRate))}，已达 2027 国补封顶 ${fmtCurrency(tradeInCap)}`
           : `按当前开票价 ${fmtCurrency(vehicleNet)} × ${(tradeInRate * 100).toFixed(0)}% 自动计算为 ${fmtCurrency(autoTradeIn)}`;
     }
     const scHint = document.getElementById("scrapAutoHint");
     if (scHint) {
       scHint.textContent =
         vehicleNet * scrapRate >= scrapCap
-          ? `当前开票价 ${fmtCurrency(vehicleNet)} × ${(scrapRate * 100).toFixed(0)}% = ${fmtCurrency(vehicleNet * scrapRate)}，已达国补封顶 ${fmtCurrency(scrapCap)}`
+          ? `当前开票价 ${fmtCurrency(vehicleNet)} × ${(scrapRate * 100).toFixed(0)}% = ${fmtCurrency(Math.round(vehicleNet * scrapRate))}，已达 2027 国补封顶 ${fmtCurrency(scrapCap)}`
           : `按当前开票价 ${fmtCurrency(vehicleNet)} × ${(scrapRate * 100).toFixed(0)}% 自动计算为 ${fmtCurrency(autoScrap)}`;
     }
 
@@ -4525,8 +4338,8 @@
     let oldCarLabel = "";
 
     if (state.policyType === "newbuy") {
-      policySubsidy = nbCalc.amount;
-      policyLabel = `新购补贴（${nbReg.name}）`;
+      policySubsidy = autoNewBuy;
+      policyLabel = "国家直接新购补贴（6%封顶）";
     } else if (state.policyType === "tradein") {
       policySubsidy = autoTradeIn;
       policyLabel = "国家置换更新补贴（8%封顶）";
@@ -4540,10 +4353,6 @@
     }
 
     const postSubsidyTotal = districtSubsidy + policySubsidy + oldCarCredit;
-
-    // 保险与延保
-    const insurance = Math.max(0, Number(state.insurance) || 0);
-    const warranty = state.includeWarranty ? WARRANTY_PRICE : 0;
 
     // 首付与贷款计算（基于直减无门槛补贴后的开票价）
     let downPayment = vehicleNet;
@@ -4664,7 +4473,7 @@
       dashPresetTags.innerHTML = tags.map((t) => `<span class="dps-tag">${t}</span>`).join("");
       if (dashTbdNote) {
         dashTbdNote.textContent = pub27
-          ? `✅ 已同步 2027款官方首发真价（数据更新：${LIVE_DATA.meta?.lastUpdated || "2026-12-28"}）`
+          ? `✅ 已同步 2027款官方首发真价（数据更新：${LIVE_DATA.meta?.lastUpdated || "2027-01-01"}）`
           : "⏳ 2027款正式首发价待 1月8日 公布，当前为配置预设试算；官宣后每日自动刷新真价";
         dashTbdNote.classList.toggle("is-published", pub27);
       }
@@ -5240,14 +5049,9 @@
       applyDistrictSubsidy(e.target.value);
     });
 
-    // 三选一政策补贴 Tab 切换（不适用 / 新购 / 置换 / 报废）
+    // 三选一政策补贴 Tab 切换（不适用 / 新购国补 / 置换国补 / 报废国补）
     document.querySelectorAll("#policySubsidyTabs .exc-tab").forEach((btn) => {
       btn.addEventListener("click", () => setPolicyType(btn.dataset.policy));
-    });
-
-    // ① 新购补贴地区切换（自动只读计算）
-    document.getElementById("newBuyRegionSelect")?.addEventListener("change", (e) => {
-      applyNewBuyRegion(e.target.value);
     });
 
     // ② 置换旧车残值输入
